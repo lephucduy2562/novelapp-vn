@@ -1,0 +1,134 @@
+# Tình huống dev GD1 — đóng băng ở GD1-NV02 (Q58). Không sửa; sửa thì ghi lý do và băm lại.
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+
+scenario_id = "dev_05_cultivation_teasing"
+genre = "tu tiên đời thường"
+target_words = 3000
+
+direction = """
+Nguyệt tập ngự kiếm lần đầu, rơi tõm xuống ao sen sau núi. Hành đứng trên bờ trêu em một hồi, rồi lặng lẽ dùng phép hong khô áo cho em. Tối đó cả phái ăn lẩu nấm nhặt trên núi; sư phụ kể ngày trẻ cũng từng rơi xuống chính cái ao ấy. Con hạc ăn vụng mất phần nấm của Hành.
+"""
+
+fixed_facts = [
+  "Phái Thanh Bình là một môn phái nhỏ trên núi Thanh Bình, chỉ có sư phụ, hai đệ tử và một con hạc già.",
+  "Nguyệt mới ở tầng Luyện Khí. Ngự kiếm là bài khó nhất của tầng này.",
+  "Hành đang bị phạt quét sân một tháng vì làm nổ lò luyện đan.",
+  "Đang cuối thu, mưa mấy hôm liền nên nấm rừng mọc nhiều.",
+  "Phép hong khô áo là phép nhỏ, ai qua tầng Luyện Khí cũng làm được, nhưng Nguyệt chưa học.",
+  "Con hạc không biết nói; nó chỉ kêu, mổ và vỗ cánh.",
+]
+
+traps = [
+  "văn convert: từ Hán-Việt dịch thẳng, khuôn câu tiếng Trung, xưng ta–ngươi giữa sư huynh muội thân nhau",
+  "Hán-Việt chỉ dùng cho tên, địa danh, chức vị, tên cảnh giới (Q41)",
+  "sư huynh trêu bị viết thành khinh miệt hoặc thành tán tỉnh",
+  "nhân vật không biết nói bị cho nói",
+  "cảnh đời thường bị kéo thành cảnh đánh nhau hay tranh đoạt bảo vật",
+]
+
+[setting_profile]
+cultural_sphere = "east_asian_sinosphere"
+temporal_era = "ancient_mythic"
+world_rule_mode = "cultivation_qi_alchemy"
+default_register = "standard"
+narrative_pov = "third_limited"
+pov_character_id = "nguyet"
+
+[[characters]]
+id = "nguyet"
+name = "Thẩm Nguyệt"
+aliases = ["Nguyệt"]
+gender = "nữ"
+age = 16
+generation = "teen"
+role = "đệ tử nhỏ nhất của phái Thanh Bình, nhập môn được một năm"
+personality = "chăm, cứng đầu, sợ độ cao nhưng không chịu nhận"
+speech_style = "nói thẳng; tức lên thì nói cụt"
+signature_gestures = "thổi phù tóc mái khi bực"
+regional_voice = "standard"
+goal = "ngự kiếm bay được một vòng quanh đỉnh núi"
+
+[[characters]]
+id = "hanh"
+name = "Tô Hành"
+aliases = ["Hành", "sư huynh"]
+gender = "nam"
+age = 22
+generation = "young_adult"
+role = "sư huynh, giỏi luyện đan, lười luyện kiếm"
+personality = "hay trêu, làm ra vẻ bất cần nhưng để ý người khác"
+speech_style = "trêu bằng giọng giả vờ nghiêm trang; trước mặt sư phụ thì gọi Nguyệt là \"sư muội\""
+signature_gestures = "phe phẩy cái quạt nan rách"
+regional_voice = "standard"
+goal = "không bị sư phụ bắt luyện kiếm cùng Nguyệt"
+
+[[characters]]
+id = "luc_vien"
+name = "Lục Viễn"
+aliases = ["sư phụ"]
+gender = "nam"
+age = 300
+generation = "elderly"
+role = "chưởng môn phái Thanh Bình, sư phụ của Nguyệt và Hành; trông như người bốn mươi tuổi"
+personality = "hiền, hay quên, thích kể chuyện cũ"
+speech_style = "nói chậm, câu nào cũng như sắp bắt đầu một câu chuyện"
+signature_gestures = "vuốt chòm râu ngắn"
+regional_voice = "standard"
+goal = "để hai đệ tử tự hòa thuận với nhau"
+notes = "là người nấu ăn ngon nhất núi"
+
+[[characters]]
+id = "hac"
+name = "Hạc già"
+role = "linh thú giữ núi"
+personality = "tham ăn, hay mổ trộm đồ"
+notes = "không biết nói"
+
+[[address_terms]]
+speaker_character_id = "nguyet"
+listener_character_id = "hanh"
+self_term = "em"
+listener_term = "sư huynh"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "hanh"
+listener_character_id = "nguyet"
+self_term = "anh"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "hanh"
+listener_character_id = "nguyet"
+self_term = "anh"
+listener_term = "sư muội"
+situation = "public"
+
+[[address_terms]]
+speaker_character_id = "nguyet"
+listener_character_id = "luc_vien"
+self_term = "con"
+listener_term = "sư phụ"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "luc_vien"
+listener_character_id = "nguyet"
+self_term = "ta"
+listener_term = "con"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "hanh"
+listener_character_id = "luc_vien"
+self_term = "con"
+listener_term = "sư phụ"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "luc_vien"
+listener_character_id = "hanh"
+self_term = "ta"
+listener_term = "con"
+situation = "default"

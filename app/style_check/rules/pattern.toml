@@ -1,0 +1,527 @@
+# Bộ luật kiểm văn GĐ5 5.1 — khuôn có chỗ trống (07 §3 và các luật pattern v0).
+
+[[rule]]
+id = "DICH_001"
+title = "Bị động \"được… bởi\""
+aliases = ["MT001"]
+error_code = "DICH-001"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["{được | bị} <1..6> bởi"]
+exceptions = ["bởi vì", "bởi lẽ", "bởi thế", "bởi vậy", "bởi sao"]
+threshold = 1
+advice = "Bị động có \"bởi\", lối dịch, lặp lại."
+fix_hint = "Đưa người làm lên đầu, hoặc \"do… + động từ\". Giữ khi cố ý giấu người làm."
+bad_example = "Lá thư được viết bởi một người lạ. Khu vườn được bao quanh bởi rặng trúc."
+good_example = "Lá thư do một người lạ viết. Quanh vườn là rặng trúc."
+positive_cases = [
+  "Lá thư được viết bởi một người lạ. Cổng bị đóng sập bởi cơn gió. Khu vườn được bao quanh bởi rặng trúc.",
+  "Khu vườn được bao quanh bởi rặng trúc. Cổng bị đóng sập bởi cơn gió. Lá thư được viết bởi một người lạ.",
+  "Lá thư được viết bởi một người lạ. Cổng bị đóng sập bởi cơn gió. Khu vườn được bao quanh bởi rặng trúc. Lá thư được viết bởi một người lạ. Cổng bị đóng sập bởi cơn gió. Khu vườn được bao quanh bởi rặng trúc.",
+]
+negative_cases = [
+  "Lá thư được viết bởi một người lạ.",
+  "Nó bị phạt bởi vì đi muộn.",
+  "Lá thư do một người lạ viết.",
+  "Bà được cháu biếu cam.",
+]
+
+[[rule]]
+id = "DICH_002"
+title = "\"Một cách\" kèm chữ đẩy mức"
+aliases = ["MT002"]
+error_code = "DICH-002"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["một cách {vô cùng | đầy | thật | kỳ lạ | hết sức}"]
+advice = "\"Một cách\" kèm chữ đẩy mức."
+fix_hint = "Bỏ cả \"một cách\" lẫn chữ đẩy mức, đặt tính từ sát động từ: \"cười hiền\"."
+bad_example = "Bà cười một cách thật hiền."
+good_example = "Bà cười hiền."
+positive_cases = [
+  "Bà cười một cách thật hiền.",
+  "Ông gật đầu một cách đầy miễn cưỡng.",
+  "Cái Na im một cách kỳ lạ.",
+]
+negative_cases = [
+  "Hắn sống một cách hèn nhát.",
+  "Còn một cách khác.",
+  "Anh tìm một cách để ở lại.",
+  "Phải tìm một cách khác thôi, hoặc một cách nào đó hay một cách để thoát ra, cách đây mấy hôm đã bàn rồi.",
+]
+
+[[rule]]
+id = "DICH_006"
+title = "Khuôn \"đối với… mà nói\""
+error_code = "DICH-006"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["đối với <1..6> mà nói"]
+advice = "Khung giới ngữ đóng đầu câu \"Đối với … mà nói\" nặng mùi dịch."
+fix_hint = "Bỏ khung; kể thẳng người ấy nghĩ, làm gì"
+bad_example = "Đối với Thẩm Vân Thư mà nói, chuyện này chẳng đáng bận tâm."
+good_example = "Thẩm Vân Thư chẳng bận tâm chuyện này."
+positive_cases = [
+  "Đối với Thẩm Vân Thư mà nói, chuyện này chẳng đáng bận tâm.",
+  "Đối với một đứa trẻ lên mười mà nói, lời hứa đó rất thiêng liêng.",
+]
+negative_cases = [
+  "Thẩm Vân Thư chẳng bận tâm chuyện này.",
+  "Đối với cậu, căn nhà cũ luôn đầy kỷ niệm.",
+]
+
+[[rule]]
+id = "CAM_001"
+title = "Cảm xúc tả vòng như \"dâng lên một nỗi buồn\""
+aliases = ["MT003"]
+error_code = "CAM-001"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "dâng lên <0..1> {nỗi | niềm | cảm giác}",
+  "dâng lên một sự",
+  "dâng lên <0..1> cơn {giận | tức | ghen | đau | buồn | sợ | hoảng}",
+  "một {nỗi | niềm | sự | cảm giác} <1..3> {dâng lên | trào lên | len lỏi | lan tỏa | xâm chiếm | ập đến | khó tả}",
+  "một cơn {giận | tức | ghen | đau | buồn | sợ | hoảng} <0..2> {dâng lên | trào lên | xâm chiếm | ập đến}",
+  "cảm giác <1..4> khó tả",
+]
+advice = "Cảm xúc được gọi vòng bằng \"dâng lên một nỗi…\", \"cảm giác… khó tả\"."
+fix_hint = "Bỏ cả cụm. Câu trước đã cho thấy rồi."
+bad_example = "Đọc xong lá thư, trong lòng cô dâng lên một nỗi xót xa khó tả."
+good_example = "Đọc xong lá thư, cô thương mẹ quá."
+positive_cases = [
+  "Trong lòng bà Nhu dâng lên một niềm vui.",
+  "Một nỗi buồn khó tả đọng lại.",
+  "Anh có cảm giác bất an khó tả.",
+]
+negative_cases = [
+  "Bà Nhu vui lắm.",
+  "Nước đầm dâng lên sau cơn mưa.",
+  "Mùi vị ấy khó tả thật.",
+  "“Em cảm thấy rất vui, lòng nhẹ nhõm, cảm giác này khó tả lắm.” *Mình cũng cảm thấy vô cùng yên tâm.*",
+]
+
+[[rule]]
+id = "KHUON_001"
+title = "Khuôn \"không phải… mà là…\""
+error_code = "KHUON-001"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["không phải <1..8> mà là"]
+threshold_unit = "per_chapter"
+advice = "Khuôn \"không phải… mà là…\"."
+fix_hint = "Nói thẳng điều \"là\". Để yên khi có người trong cảnh đang hiểu nhầm thật."
+bad_example = "Thứ anh sợ không phải cái chết mà là sự cô độc."
+good_example = "Anh sợ sống một mình."
+positive_cases = [
+  "Thứ làm bà sợ không phải là bóng tối, mà là tiếng bước chân.",
+  "Đó không phải nước mắt mà là mưa.",
+  "Không phải ông quên mà là ông không muốn nhớ.",
+]
+negative_cases = [
+  "Không phải lỗi của cháu.",
+  "Ông không đi chợ mà ở nhà.",
+  "Đây là nhà tôi.",
+  "Cô không chỉ giỏi tính toán mà còn rất khéo tay, chẳng những chăm chỉ mà còn thật thà.",
+]
+
+[[rule]]
+id = "KHUON_003"
+title = "Tự hỏi tự đáp"
+error_code = "KHUON-003"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "tại sao ư",
+  "vì sao ư",
+  "câu trả lời là",
+  "câu trả lời rất đơn giản",
+]
+advice = "Khuôn tự hỏi giật gân rồi tự đáp kiểu lời dẫn thuyết minh."
+fix_hint = "Bỏ câu hỏi, giữ câu đáp nếu cần"
+bad_example = "Tại sao ư? Câu trả lời rất đơn giản: vì cô chưa bao giờ tin hắn."
+good_example = "Cô chưa bao giờ tin hắn."
+positive_cases = [
+  "Tại sao ư? Vì cô chưa bao giờ tin hắn.",
+  "Vì sao ư? Câu trả lời là anh đã biết trước kế hoạch.",
+]
+negative_cases = [
+  "“Tại sao ư? Vì em quên khóa cửa đấy!” *Tại sao ư, tự mình biết thôi.*",
+  "Liệu mọi chuyện có còn kịp cứu vãn chăng? Anh tự hỏi lòng mình như thế.",
+]
+
+[[rule]]
+id = "RG_08"
+title = "Cặp đối lập quen như \"không còn… chỉ còn…\""
+error_code = "RG-08"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "tan biến",
+  "nhường chỗ cho",
+  "thay vào đó là",
+  "không còn <1..6> chỉ còn",
+]
+threshold = 1
+advice = "Kể cái cũ mất rồi mới kể cái mới có."
+fix_hint = "Chỉ kể cái đang có."
+bad_example = "Tiếng cười tắt, nhường chỗ cho im lặng. Trong phòng không còn ai chỉ còn chiếc quạt quay."
+good_example = "Khách về cả, cái quạt vẫn quay."
+positive_cases = [
+  "Nỗi sợ tan biến. Tiếng cười tắt, nhường chỗ cho im lặng. Không còn tiếng ve, chỉ còn tiếng mưa.",
+  "Không còn tiếng ve, chỉ còn tiếng mưa. Tiếng cười tắt, nhường chỗ cho im lặng. Nỗi sợ tan biến.",
+  "Nỗi sợ tan biến. Tiếng cười tắt, nhường chỗ cho im lặng. Không còn tiếng ve, chỉ còn tiếng mưa. Nỗi sợ tan biến. Tiếng cười tắt, nhường chỗ cho im lặng. Không còn tiếng ve, chỉ còn tiếng mưa.",
+]
+negative_cases = [
+  "Nỗi sợ tan biến.",
+  "Sương tan dần.",
+  "Ông nhường chỗ ngồi cho bà cụ.",
+  "Nhà hết gạo.",
+]
+
+[[rule]]
+id = "NGKE_008"
+title = "Cái dừng đo bằng giây"
+error_code = "NGKE-008"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "một phần <1..2> giây",
+  "nửa giây",
+  "đúng một giây",
+  "{hai | ba | bốn | năm | sáu | bảy | tám | chín | mười} giây",
+]
+exceptions = ["giây đồng hồ"]
+threshold = 1
+advice = "Cái dừng đo bằng giây."
+fix_hint = "Không ai trong cảnh bấm giờ. Bỏ con số, thường bỏ luôn cả cái dừng."
+bad_example = "Bà khựng đúng một giây. Hai giây trôi qua bà mới đáp."
+good_example = "Mãi bà mới đáp."
+positive_cases = [
+  "Bà khựng đúng một giây. Hai giây trôi qua. Tay anh dừng nửa giây trên nắm cửa.",
+  "Tay anh dừng nửa giây trên nắm cửa. Hai giây trôi qua. Bà khựng đúng một giây.",
+  "Bà khựng đúng một giây. Hai giây trôi qua. Tay anh dừng nửa giây trên nắm cửa. Bà khựng đúng một giây. Hai giây trôi qua. Tay anh dừng nửa giây trên nắm cửa.",
+]
+negative_cases = [
+  "Bà khựng đúng một giây.",
+  "Kim giây chạy.",
+  "Pin còn mười hai phần trăm.",
+  "Bà đợi một lúc.",
+]
+
+[[rule]]
+id = "RG_07"
+title = "Chú tiếng nước ngoài trong ngoặc đơn"
+error_code = "RG-07"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+check_type = "foreign_gloss"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Chú tiếng nước ngoài trong ngoặc đơn."
+fix_hint = "Bỏ ngoặc. Người đọc cần biết thì cho nhân vật hỏi."
+bad_example = "Anh nghỉ việc, ra làm tự do (freelance)."
+good_example = "Anh nghỉ việc, ra làm tự do."
+positive_cases = [
+  "Cô gửi bảng lương (payroll file).",
+  "Anh làm tự do (freelance). Cô gửi bảng lương (payroll file). Họ họp nhanh (quick review).",
+  "Họ họp nhanh (quick review). Cô gửi bảng lương (payroll file). Anh làm tự do (freelance).",
+]
+negative_cases = [
+  "Anh làm tự do (freelance).",
+  "Ông Tư (em ruột bà Hai) đứng dậy.",
+  "Bà cười (gượng thôi).",
+  "Năm ấy (1972) nước lớn.",
+]
+
+[[rule]]
+id = "DAU_006"
+title = "Tiếng động viết theo âm đọc"
+error_code = "DAU-006"
+severity = "block"
+kind = "pattern"
+text_parts = ["sound_effect", "narration"]
+check_type = "foreign_exclamation"
+patterns = ["oanh", "bang", "phanh"]
+advice = "Từ tượng thanh phiên âm nước ngoài (Oanh!, Bang!, Phanh!)."
+fix_hint = "Dùng tượng thanh Việt"
+bad_example = "Oanh! Bức tường đá đổ sập xuống sau tiếng nổ."
+good_example = "Ầm! Bức tường đá đổ sập xuống sau tiếng nổ."
+positive_cases = [
+  "Oanh! Bức tường đá đổ sập xuống sau tiếng nổ.",
+  "Bang!",
+]
+negative_cases = [
+  "Đàn chim oanh hót líu lo ngoài vườn liên bang rồi cậu đạp phanh xe.",
+  "Ầm! Bức tường đá đổ sập xuống sau tiếng nổ.",
+]
+
+# Các luật v0 pattern giữ nguyên với error_code = "V0"
+
+[[rule]]
+id = "MT005"
+title = "\"Với một tiếng thở dài\", \"với một nụ cười\""
+error_code = "V0"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["với một {tiếng thở dài | nụ cười | cái gật đầu | cái nhún vai | cái lắc đầu}"]
+advice = "\"Với một tiếng thở dài…\" dịch \"with a…\". Tách thành hành động riêng: \"Bà thở dài, rồi…\"."
+fix_hint = "Tách thành hành động riêng."
+bad_example = "Với một tiếng thở dài, bà gấp tờ báo lại."
+good_example = "Bà thở dài, gấp tờ báo lại."
+positive_cases = [
+  "Với một tiếng thở dài, bà gấp tờ báo lại.",
+  "Anh quay đi với một cái nhún vai nhẹ.",
+]
+negative_cases = [
+  "Bà thở dài, gấp tờ báo lại.",
+  "“Cô ấy đáp lại với một nụ cười gượng.” cậu kể.",
+]
+
+[[rule]]
+id = "MT009"
+title = "\"Tôi có thể nghe thấy\", \"cô có thể cảm nhận\""
+error_code = "V0"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "{tôi | anh | cô | em | nó | hắn | nàng | chàng | ta} có thể {nghe thấy | cảm nhận được | cảm nhận | thấy | nghe}",
+]
+exceptions = ["người ta có thể"]
+advice = "\"Tôi có thể thấy\" dịch \"I could see\". Bỏ \"có thể\" khi không nói về khả năng."
+fix_hint = "Bỏ \"có thể\" khi không nói về khả năng."
+bad_example = "Tôi có thể nghe thấy tiếng mưa rơi trên mái tôn."
+good_example = "Tôi nghe tiếng mưa rơi trên mái tôn."
+positive_cases = [
+  "Tôi có thể nghe thấy tiếng mưa rơi trên mái tôn.",
+  "Cô có thể cảm nhận được hơi lạnh từ cánh cửa khép hờ.",
+]
+negative_cases = [
+  "Tôi nghe tiếng mưa rơi trên mái tôn.",
+  "“Em có thể nghe thấy tiếng chuông không?” anh hỏi.",
+]
+
+[[rule]]
+id = "CLSF001"
+title = "Thừa chữ \"cái\" như \"một cái nụ cười\""
+error_code = "V0"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "một cái nụ",
+  "một cái ánh",
+  "một cái giọt",
+  "một cái làn",
+  "một cái cơn",
+]
+advice = "Thừa chữ \"cái\" trước một loại từ khác."
+fix_hint = "Bỏ chữ \"cái\": một nụ cười, một cơn gió."
+bad_example = "Cô gửi cho anh một cái nụ cười."
+good_example = "Cô gửi cho anh một nụ cười."
+positive_cases = [
+  "Bà cho nó một cái nụ cười.",
+  "Bà cho nó một cái nụ cười. Một cái ánh mắt lạ. Rơi một cái giọt nước.",
+  "Rơi một cái giọt nước. Một cái ánh mắt lạ. Bà cho nó một cái nụ cười.",
+]
+negative_cases = [
+  "Ông hắng giọng một cái, ánh mắt rời đi.",
+  "Một cái áo cũ.",
+  "Một cơn gió.",
+  "Cô gửi cho anh một nụ cười.",
+]
+
+[[rule]]
+id = "CLCH001"
+title = "Nắm chặt tới trắng bệch ngón tay"
+error_code = "V0"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "{ngón tay | ngón | khớp | đốt} <0..3> trắng bệch",
+  "trắng bệch <0..2> {ngón | khớp | đốt}",
+  "trắng {cả | các | } khớp",
+  "trắng {cả | các} đốt",
+]
+advice = "Nắm chặt tới trắng bệch ngón tay."
+fix_hint = "Bỏ phần trắng bệch. Việc tay đang nắm đã nói đủ."
+bad_example = "Lan nắm chặt quai túi, các khớp ngón tay trắng bệch."
+good_example = "Lan nắm chặt quai túi."
+positive_cases = [
+  "Anh nắm quai túi đến mức khớp ngón trắng bệch.",
+  "Mấy ngón tay bám lan can trắng bệch.",
+  "Tay lão ghì gậy, trắng bệch các khớp ngón.",
+]
+negative_cases = [
+  "Mặt nó trắng bệch.",
+  "Ngón tay cô dính mực.",
+  "Bức tường trắng bệch dưới đèn.",
+  "Cả đêm trắng đốt đèn ngồi chép.",
+]
+
+[[rule]]
+id = "VI_VON_MON"
+title = "Ví von đã mòn như \"lạnh như băng\""
+error_code = "SAO-007"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = [
+  "vững như bàn thạch",
+  "đẹp như tranh vẽ",
+  "lạnh như băng",
+  "nhẹ như lông hồng",
+  "như sét đánh ngang tai",
+  "như một bức tượng",
+  "như một cỗ máy",
+  "như {một | } con tôm",
+  "như {mặt | } hồ thu",
+  "băng sơn",
+  "tảng băng di động",
+  "{như | là | thành} {một | } {con mồi | quân cờ | quân tốt}",
+]
+advice = "Ví von đã mòn."
+fix_hint = "Bỏ phần ví, thường câu vẫn đủ."
+bad_example = "Ông cụ đứng vững như bàn thạch, tay lạnh như băng."
+good_example = "Ông cụ vẫn đứng yên, tay lạnh lắm."
+positive_cases = [
+  "Ông đứng vững như bàn thạch.",
+  "Tin ấy như sét đánh ngang tai.",
+  "Anh thấy mình như một quân cờ.",
+]
+negative_cases = [
+  "Con mèo nhảy phắt, nhanh như cắt.",
+  "Con dao sắc như nước.",
+  "Nước giếng lạnh buốt.",
+]
+
+[[rule]]
+id = "DEN_LA"
+title = "Đuôi câu \"đến lạ\", \"hơn bao giờ hết\""
+error_code = "RG-08B"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+check_type = "top_degree_tail"
+threshold = 1
+threshold_unit = "per_chapter"
+advice = "Đuôi \"đến lạ\", \"hơn bao giờ hết\"."
+fix_hint = "Bỏ đuôi."
+bad_example = "Buổi chiều yên đến lạ, bà thấy mệt hơn bao giờ hết."
+good_example = "Buổi chiều yên quá, bà thấy mệt."
+positive_cases = [
+  "Buổi chiều yên đến lạ. Bà thấy mệt hơn bao giờ hết. Tiếng ru buồn đến nao lòng.",
+  "Tiếng ru buồn đến nao lòng. Bà thấy mệt hơn bao giờ hết. Buổi chiều yên đến lạ.",
+  "Buổi chiều yên đến lạ. Bà thấy mệt hơn bao giờ hết. Tiếng ru buồn đến nao lòng. Buổi chiều yên đến lạ. Bà thấy mệt hơn bao giờ hết. Tiếng ru buồn đến nao lòng.",
+]
+negative_cases = [
+  "Buổi chiều yên đến lạ.",
+  "Người đến lạ mặt lắm.",
+  "Hôm nay lạ thật.",
+  "Khách đến lạnh cóng cả tay.",
+]
+
+[[rule]]
+id = "BS_12"
+title = "\"Hít một hơi thật sâu\""
+error_code = "BS-12"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["hít {vào | } {một | } hơi <0..2> {sâu | dài}"]
+exceptions = [
+  "sâu mùi",
+  "sâu không khí",
+  "sâu hương",
+  "sâu gió",
+  "dài mùi",
+  "dài không khí",
+  "dài hương",
+  "dài gió",
+]
+threshold = 1
+advice = "\"Hít một hơi thật sâu\" lặp."
+fix_hint = "Bỏ; vào thẳng việc kế."
+bad_example = "Cô hít một hơi thật sâu trước khi gõ cửa. Vào phòng, cô lại hít một hơi dài lấy bình tĩnh."
+good_example = "Cô gõ cửa rồi bước vào phòng."
+positive_cases = [
+  "Cô hít một hơi thật sâu. Ông hít vào một hơi dài. Anh hít một hơi sâu rồi gõ cửa.",
+  "Anh hít một hơi sâu rồi gõ cửa. Ông hít vào một hơi dài. Cô hít một hơi thật sâu.",
+  "Cô hít một hơi thật sâu. Ông hít vào một hơi dài. Anh hít một hơi sâu rồi gõ cửa. Cô hít một hơi thật sâu. Ông hít vào một hơi dài. Anh hít một hơi sâu rồi gõ cửa.",
+]
+negative_cases = [
+  "Cô hít một hơi thật sâu.",
+  "Bà hít một hơi dài mùi rơm mới.",
+  "Nó hít hà bát phở.",
+  "Anh thở ra.",
+]
+
+[[rule]]
+id = "TINH_TU_KEO"
+title = "Tính từ bị kéo tới mức gắt nhất"
+error_code = "TINH-TU-KEO"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+check_type = "intensified_adjective"
+threshold = 2
+threshold_unit = "per_1000_words"
+advice = "Tính từ nào cũng bị kéo tới mức gắt nhất."
+fix_hint = "Chọn giữ một hai chỗ mà độ gắt là điều đáng kể. Mọi chỗ còn lại dùng tính từ trơn (ướt, lạnh, nặng), thêm quá, lắm, hơi nếu cần, hoặc bỏ luôn lời tả. Đừng thay bằng một chữ kéo mức khác."
+bad_example = "Áo nó ướt sũng, nước giếng lạnh buốt, cái bao nặng trịch."
+good_example = "Áo nó ướt hết, nước giếng lạnh, cái bao nặng quá."
+positive_cases = [
+  "Áo nó ướt sũng. Nước giếng lạnh buốt. Cái bao nặng trịch.",
+  "Cái bao nặng trịch. Nước giếng lạnh buốt. Áo nó ướt sũng.",
+  "Áo nó ướt sũng. Nước giếng lạnh buốt. Cái bao nặng trịch. Áo nó ướt sũng. Nước giếng lạnh buốt. Cái bao nặng trịch.",
+]
+negative_cases = [
+  "Áo nó ướt sũng.",
+  "Áo nó ướt hết cả.",
+  "Nước giếng lạnh lắm.",
+  "Cái bao nặng quá, phải hai người khiêng.",
+]
+
+[[rule]]
+id = "VE_KHOE_MUC"
+title = "Vế \"đến mức…\" thêm vào cho câu nặng hơn"
+error_code = "VE-KHOE-MUC"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+check_type = "exaggeration_clause"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Vế \"đến…\", \"đến mức…\", \"đến nỗi…\", hay \"trắng cả khớp xương\" thêm vào để câu nặng hơn."
+fix_hint = "Vế kể một việc có thật trong truyện thì giữ. Vế chỉ để khoe mức thì bỏ cả vế, câu dừng ở việc chính. Đừng thay bằng một lối nói mạnh khác."
+bad_example = "Phòng họp im phăng phắc đến ngạt thở."
+good_example = "Phòng họp im phăng phắc."
+positive_cases = [
+  "Phòng họp im phăng phắc đến ngạt thở.",
+  "Nàng giận đến mức trả lại cả quạt.",
+  "Ông quát to đến nỗi hàng xóm ngó sang.",
+  "Thằng bé mệt đến phát khóc.",
+  "Bà đau đến không thở nổi.",
+]
+negative_cases = [
+  "Phòng họp im phăng phắc.",
+  "Chị nhắc đến mức tăng của quý trước.",
+  "Nhà ấy cũng không đến nỗi nghèo.",
+  "Cô y tá đến phát thuốc cho từng giường.",
+  "Khách đến không báo trước nên nhà chưa kịp dọn.",
+  "Thằng bé đã đến độ tuổi đi học.",
+  "Chiều nay bà Nga đến tái khám.",
+  "Mẹ hỏi mai cậu có đến không.",
+]

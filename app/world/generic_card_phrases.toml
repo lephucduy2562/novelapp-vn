@@ -1,0 +1,10 @@
+# Danh sách cụm từ chung chung cần nhắc khi AI gợi ý thẻ nhân vật (GĐ5 5.10 — C3).
+# Mỗi mục được so sau chuẩn hóa NFC, không phân biệt hoa thường, không bỏ dấu, theo ranh giới âm tiết.
+
+phrases = [
+  "rất xinh",
+  "khí chất",
+  "cuốn hút",
+  "đầy mâu thuẫn",
+  "phức tạp",
+]

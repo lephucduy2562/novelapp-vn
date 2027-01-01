@@ -1,0 +1,217 @@
+version = 5
+card_label = "Hồ sơ nhân vật"
+scene_trace_limit = 3
+
+[[fields]]
+key = "identity"
+label = "Thông tin cơ bản"
+hint = "Ghi gì: Họ tên, tên gọi khác, tuổi, nghề nghiệp hay thân phận bền vững, nhịp sống thường ngày ở mức khung; chỉ ghi điều còn đúng khi truyện đã đi xa. Không ghi: Gia cảnh, ở với ai, chỗ ở, chuyện vừa xảy ra lúc mở truyện, tính cách suy ra từ nghề, hay chi tiết đời thường vụn."
+tiers = ["main", "support"]
+send_mode = "always"
+max_chars = { main = 1500, support = 1000 }
+
+[[fields]]
+key = "knowledge_voice"
+label = "Vốn sống và cách thể hiện"
+hint = "Ghi gì: Những gì người ngoài thấy được: nơi lớn lên, học vấn, việc làm lâu dài và làm được tới đâu, trách nhiệm không buông được, nguồn lực và giới hạn thật, vài mảng hiểu biết rõ nhất; cách nói năng và thể hiện viết thành xu hướng bằng thường, dễ, trừ phi. Không ghi: Liệt kê chi tiết hẹp hay điều không biết, câu thoại mẫu, cử chỉ cơ thể, nhãn nhịp nói, kịch bản gặp ai nói gì, hoặc lý do bên trong."
+tiers = ["main", "support"]
+send_mode = "always"
+max_chars = { main = 2500, support = 1500 }
+
+[[fields]]
+key = "inner_nature"
+label = "Tính nết và điều theo đuổi"
+hint = "Ghi gì: Viết liền một đoạn về những gì bên trong: điều thật sự bận tâm và điều theo đuổi lâu dài, khi hai điều va vào nhau khó buông bên nào hơn, nỗi sợ mất mát lớn nhất, cách hiểu chuyện xảy ra với mình, tự coi mình là người thế nào, ranh giới thật và một hai nết xấu đời thường. Không ghi: Cử chỉ cơ thể, ngòi nổ cảm xúc hay kịch bản phản ứng viết sẵn, lời tự phân tích tâm lý, hoặc từ khuếch đại."
+tiers = ["main", "support"]
+send_mode = "pov_only"
+max_chars = { main = 3000, support = 1500 }
+
+[[fields]]
+key = "appearance"
+label = "Ngoại hình"
+hint = "Ghi gì: Nhân vật nữ ghi chân dung đầy đủ và cách ăn mặc theo hoàn cảnh; nhân vật nam hay chưa chọn giới tính ghi vài dòng về vóc dáng, khuôn mặt, ấn tượng chung và cách ăn mặc thường ngày; tả bằng điều nhìn thấy được và chỗ riêng biệt để nhận ra. Không ghi: Tính từ khen chê chung chung, so sánh ẩn dụ, từ phán xét, một nét bị lặp quá mạnh, hay cử chỉ."
+tiers = ["main", "support"]
+send_mode = "select"
+max_chars = { main = 600, support = 400 }
+max_chars_female = { main = 2500, support = 2000 }
+
+[[fields]]
+key = "backstory"
+label = "Chuyện cũ"
+hint = "Ghi gì: Một đến ba biến cố hoặc quãng đời trước khi mở truyện còn để lại dấu lên hoàn cảnh, nỗi đau hay ân oán hiện tại, viết thành sự việc đã xảy ra với ai và lúc nào; được để trống. Không ghi: Chuyện vừa xảy ra, bí mật chỉ lộ ở hồi sau, câu kết luận tính cách, tiểu sử theo mốc năm, hay tự bịa khi tác giả chưa cho."
+tiers = ["main", "support"]
+send_mode = "select"
+max_chars = { main = 2000, support = 1000 }
+
+[snapshot]
+label = "Phác họa ngắn"
+hint = "Ghi gì: Ba ý ngắn lấy từ trang văn hoặc dàn ý: người này là ai và đang làm dở việc riêng gì lúc xuất hiện; một hai nét dáng vẻ nhìn thấy ngay; cách nói năng và giới hạn hiểu biết tại chỗ."
+max_chars = 400
+
+[tiers.main]
+label = "Chính"
+
+[tiers.support]
+label = "Phụ"
+
+[tiers.extra]
+label = "Thoáng qua"
+
+[state]
+label = "Tình trạng hiện tại"
+note = "App tự cập nhật sau mỗi chương; trái với hồ sơ thì AI theo phần này"
+world_knowhow_section_label = "Hiểu biết đời thường"
+world_knowhow_section_note = "Những việc đời thường truyện đã cho thấy nhân vật biết hoặc không biết, kèm câu làm chứng trong chương."
+
+[state.attrs]
+location = "Nơi ở hiện tại"
+body = "Sức khỏe, thương tích"
+possession = "Vật mang theo, sở hữu"
+mood = "Tâm trạng"
+preoccupation = "Mối bận tâm"
+role = "Thân phận, chức vị"
+appearance = "Diện mạo hiện tại"
+habit = "Thói quen"
+skill = "Kỹ năng"
+world_knowhow = "Hiểu biết đời thường"
+other = "Khác"
+
+[goal]
+label = "Mục tiêu đang theo đuổi"
+note = "Việc người này đang nhắm tới lúc này (điều theo đuổi lâu dài ghi ở hồ sơ)"
+
+[goal.status_labels]
+achieved = "Đã đạt"
+failed = "Thất bại"
+abandoned = "Từ bỏ"
+
+[relation]
+label = "Thẻ đôi quan hệ"
+note = "Chỉ cần lập cho những cặp có dây dưa trực tiếp trong truyện. Mỗi thẻ ghi hai người nhìn nhau thế nào từ cả hai phía, kèm cách xưng hô."
+shared_history_label = "Điểm xuất phát và lịch sử chung"
+shared_history_hint = "Ghi gì: Hai người quen biết hoặc bắt đầu dây dưa với nhau từ đâu, chuyện gì đã thật sự xảy ra giữa họ trước nay; nếu mới biết mặt chưa có chuyện riêng thì ghi rõ chưa có gì. Không ghi: Chuyện cũ của riêng một người, hay thái độ hiện tại của từng phía."
+bond_role_label = "Quan hệ và vai vế"
+bond_role_hint = "Ghi gì: Người này là gì của người kia, ai ở thế trên hay thế dưới, ai mang ơn, nể trọng hay lệ thuộc ai về mặt nào; phần này bền, ít đổi."
+attitude_label = "Thái độ và khúc mắc hiện tại"
+attitude_hint = "Ghi gì: Đứng trước người kia thì người này lộ mặt nào, thương ghét nể sợ ra sao, đang vướng mắc hay giấu nhau chuyện gì; chỉ ghi phía người này bằng hai ba câu. Không ghi: Câu gộp chung cả hai người, hay kịch bản hễ gặp chuyện gì thì phản ứng ra sao."
+address_label = "Xưng hô"
+
+[card_suggest]
+role_word_threshold = 3
+role_words = [
+  "người chị",
+  "người anh",
+  "người em",
+  "đứa em",
+  "người mẹ",
+  "người cha",
+  "người bố",
+  "người con",
+  "đứa con",
+  "người vợ",
+  "người chồng",
+  "người trưởng tộc",
+  "người thầy",
+  "người cô",
+  "học trò",
+  "người trò",
+  "bậc thầy",
+  "thầy thuốc",
+  "người lính",
+  "người thợ",
+  "người hầu",
+  "kẻ hầu",
+  "người chủ",
+  "người sếp",
+  "người lãnh đạo",
+  "người bề trên",
+  "bề trên",
+  "kẻ dưới",
+  "người bảo bọc",
+  "ân nhân",
+  "kẻ thù",
+  "người bạn",
+  "người yêu",
+  "người ngoài cuộc",
+]
+open_button_label = "Thiết kế nhân vật"
+review_button_label = "Xem lại bản thiết kế gần nhất"
+modal_title = "Thiết kế nhân vật: {name}"
+review_modal_title = "Bản thiết kế gần nhất: {name}"
+save_first_hint = "Lưu tên nhân vật trước để mở Thiết kế nhân vật."
+author_input_title = "Những gì bạn đã nghĩ về nhân vật này"
+author_input_label = "Ghi chú hoặc bản phác của bạn"
+author_input_hint = "Gõ vài dòng hoặc dán bản phác dài đều được. Chữ bạn dán ở đây chỉ gửi cho lần phân tích này, app không lưu lại."
+author_input_placeholder = "Ví dụ: tuổi tác, xuất thân, nghề nghiệp, tính nết, mối quan hệ với người khác, chuyện vừa xảy ra lúc mở truyện…"
+author_chars_count = "{chars} ký tự"
+run_button_label = "Phân tích và đề xuất"
+running_button_label = "Đang phân tích…"
+log_redacted_placeholder = "(Chữ tác giả gõ hoặc dán, không lưu trong nhật ký: {chars} ký tự)"
+similar_title = "Điểm gần giống với nhân vật đã có"
+similar_hint = "Người này có vài nét gần giống nhân vật đã có. Bạn xem rồi quyết giữ hay đổi."
+similar_item_format = "{character}: {how}"
+directions_title = "Ba hướng hồ sơ và khung mỏng"
+directions_hint = "Chọn một hướng hoặc khung mỏng để xem từng phần. Khi bấm điền, nội dung chỉ chép vào các ô trên biểu mẫu để bạn sửa tiếp rồi mới bấm Lưu."
+option_tab_label = "Hướng {index}"
+thin_tab_label = "Khung mỏng"
+thin_summary = "Chỉ xếp những điều bạn đã viết vào đúng phần, không viết thêm, để truyện bồi dần."
+tab_issue_badge = "Cần xem ({count})"
+empty_field_placeholder = "(Để trống)"
+current_field_prefix = "Chữ đang có: {value}"
+field_length_info = "{chars} / {cap} ký tự"
+over_cap_warning = "{chars} / {cap} ký tự — phần này đang dài, nên rút gọn sau khi điền vào hồ sơ."
+role_word_warning = "Từ chỉ vai lặp nhiều trong hướng này: {items}. Lặp nhiều dễ kéo nhân vật về một vai duy nhất."
+role_word_item_format = "“{word}” ({count} lần)"
+apply_option_button = "Điền hướng này vào hồ sơ"
+apply_thin_button = "Điền khung mỏng vào hồ sơ"
+applied_button_label = "Đã điền vào biểu mẫu"
+applied_toast = "Đã điền vào các ô hồ sơ trên màn. Hãy kiểm tra, sửa nếu cần rồi bấm Lưu."
+filtered_title = "Chất liệu đã lọc hoặc chuyển hóa"
+filtered_hint = "Những chi tiết dễ gây lặp (cử chỉ đóng đinh, kịch bản phản ứng, chi tiết vụn) đã được xử lý như sau:"
+filtered_original_prefix = "Chữ gốc: “{original}”"
+routed_title = "Mục tách sang sổ khác"
+routed_hint = "Các chi tiết không thuộc hồ sơ gốc được tách riêng dưới đây. Bỏ đánh dấu mục chưa muốn lấy, sửa chữ ngay trong ô nếu cần, rồi bấm nhận một lượt."
+accept_routed_button = "Nhận các mục đã chọn"
+accepting_routed_button = "Đang lưu các mục…"
+routed_item_accepted_badge = "Đã nhận"
+accept_routed_none_selected = "Hãy đánh dấu ít nhất một mục để nhận."
+accept_routed_empty_text = "Nội dung mục đã chọn không được để trống."
+accept_routed_toast = "Đã thêm {count} mục vào các sổ liên quan."
+no_suggestion_toast = "Chưa có bản thiết kế nào được lưu cho nhân vật này."
+close_button_label = "Đóng"
+
+[card_suggest.routed_labels]
+state = "Tình trạng hiện tại"
+goal = "Mục tiêu đang theo đuổi"
+fact = "Sự thật theo dõi"
+bond = "Thẻ đôi quan hệ — với {other_name}"
+bond_note = "Ghi chú quan hệ (chưa tạo thẻ đôi)"
+foreshadow = "Phục bút"
+
+[card_suggest.routed_autofill_notes]
+state = "Tự điền: phân loại Khác; hiệu lực từ thời điểm hiện tại của truyện. Sửa chi tiết ở mục Tình trạng hiện tại."
+goal = "Tự điền: trạng thái đang mở, gắn chương mới nhất (nếu đã có chương)."
+fact = "Tự điền: sự thật bí mật, nhãn lấy gọn từ câu đầu, chưa gán ai biết. Bổ sung người biết ở màn Sự thật & Ai biết."
+bond_new = "Tự điền: tạo thẻ đôi với {other_name}, ghi vào Điểm xuất phát và lịch sử chung. Quan hệ, thái độ từng phía và xưng hô bổ sung sau ở màn Thẻ đôi."
+bond_existing = "Cặp với {other_name} đã có thẻ đôi — nhận mục này sẽ nối thêm vào Điểm xuất phát và lịch sử chung, không xóa nội dung cũ."
+bond_invalid_with = "Người được nhắc tới chưa phải một nhân vật có thật trong sách nên mục này chỉ hiện để bạn tham khảo, không tạo thẻ đôi."
+foreshadow = "Tự điền: chi tiết cài (mức phụ, đang mở), gắn cho {name}. Sửa chi tiết ở màn Mạch ngầm."
+
+[proposals]
+bond_new_label = "Thẻ đôi mới"
+bond_new_direction_title = "{from_name} đối với {to_name}"
+bond_new_empty_value = "(Chưa ghi)"
+bond_new_address_note = "Cách hai người xưng hô được duyệt riêng, ở mục \"{address_new_label}\"."
+bond_new_already_exists_note = "Hai người này hiện đã có thẻ đôi."
+bond_new_save_button = "Lưu thẻ đôi"
+bond_new_saved_toast = "Đã tạo thẻ đôi."
+core_draft_label = "Hồ sơ soạn sẵn"
+core_draft_from_act_note = "AI soạn khi gộp {plot_unit_title}"
+core_draft_edit_hint = "Xem và sửa từng phần rồi bấm Lưu hồ sơ. Chưa bấm lưu thì hồ sơ chưa đổi."
+core_draft_empty_preview = "(Chưa có phần nào được soạn sẵn.)"
+core_draft_current_prefix = "Đang có: {value}"
+core_draft_field_length_info = "{chars} / {cap} ký tự"
+core_draft_save_button = "Lưu hồ sơ"
+core_draft_saved_toast = "Đã lưu hồ sơ nhân vật."
+quote_toggle_label = "Xem câu làm chứng"
+ledger_character_pair_label = "Thẻ đôi"

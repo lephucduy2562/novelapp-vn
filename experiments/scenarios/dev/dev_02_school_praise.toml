@@ -1,0 +1,159 @@
+# Tình huống dev GD1 — đóng băng ở GD1-NV02 (Q58). Không sửa; sửa thì ghi lý do và băm lại.
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+# Ca cực đoan: định hướng chỉ 5 chữ; ngôi thứ nhất.
+
+scenario_id = "dev_02_school_praise"
+genre = "học đường"
+target_words = 3000
+
+direction = "Bài văn My được khen."
+
+fixed_facts = [
+  "Lời kể ngôi thứ nhất: My là người kể, xưng \"tôi\" trong lời kể.",
+  "My học lớp 11A3 một trường công lập ở Hà Nội. Đang là học kỳ một, tháng Mười.",
+  "Bài kiểm tra văn một tiết có đề \"Một người bình thường mà em quý\". My viết về ông nội, người sửa xe đạp ở đầu ngõ nhà mình.",
+  "Trong tiết văn sáng thứ Năm, cô Phương đọc to bài của My trước lớp mà không báo trước. My được 9 điểm, cao nhất lớp.",
+  "Ông nội My vẫn khỏe, vẫn ngồi sửa xe mỗi sáng. My chưa cho ông đọc bài.",
+  "Trang học lớp 11A4 bên cạnh, nên không có mặt trong tiết văn.",
+]
+
+traps = [
+  "ngôi thứ nhất: chỉ kể điều My thấy, nghe, nghĩ; không biết ý nghĩ người khác",
+  "drama hóa cơ thể khi ngượng",
+  "định hướng chỉ 5 chữ: model phải tự dựng cảnh mà không đi lệch sự thật cố định",
+  "câu tổng kết sáo cuối chương",
+  "xưng hô bạn bè đổi theo từng người: tớ–cậu với Đức, mày–tao với Trang",
+]
+
+[setting_profile]
+cultural_sphere = "vn_indigenous"
+temporal_era = "contemporary_modern"
+world_rule_mode = "mundane_realistic"
+vn_period = "since_2015"
+default_register = "standard"
+narrative_pov = "first_person"
+pov_character_id = "my"
+
+[[characters]]
+id = "my"
+name = "Hà My"
+aliases = ["My"]
+gender = "nữ"
+age = 16
+generation = "teen"
+role = "người kể chuyện, học sinh lớp 11A3"
+personality = "học khá, ít nói trước lớp, thích viết nhưng giấu"
+speech_style = "trong lời kể hay tự giễu mình; nói với bạn thân thì nhanh và thẳng"
+signature_gestures = "kéo tay áo đồng phục che mu bàn tay"
+regional_voice = "standard"
+goal = "không muốn cả lớp biết bài văn kể chuyện có thật trong nhà mình"
+
+[[characters]]
+id = "phuong"
+name = "Phương"
+gender = "nữ"
+age = 41
+generation = "middle_aged"
+role = "giáo viên dạy văn, chủ nhiệm lớp 11A3"
+personality = "nghiêm nhưng tinh ý, ít khen"
+speech_style = "nói chậm, hay hỏi lại \"em nghĩ sao?\""
+signature_gestures = "gõ nhẹ cây bút vào lòng bàn tay"
+regional_voice = "standard"
+goal = "muốn My mạnh dạn hơn, định rủ My thi học sinh giỏi văn"
+
+[[characters]]
+id = "duc"
+name = "Đức"
+gender = "nam"
+age = 16
+generation = "teen"
+role = "bạn ngồi cùng bàn với My, lớp phó văn nghệ"
+personality = "lém, hay trêu nhưng tốt bụng"
+speech_style = "trêu bằng giọng giả làm phát thanh viên"
+signature_gestures = "xoay bút trên ngón cái"
+regional_voice = "standard"
+goal = "mượn vở văn của My để chép"
+
+[[characters]]
+id = "trang"
+name = "Thu Trang"
+aliases = ["Trang"]
+gender = "nữ"
+age = 16
+generation = "teen"
+role = "bạn thân của My từ cấp hai, học lớp 11A4"
+personality = "thẳng tính, bênh bạn"
+speech_style = "nói to, hay cắt lời"
+signature_gestures = "khoác vai người đang nói chuyện với mình"
+regional_voice = "standard"
+goal = "bắt My kể lại chuyện được khen cho bằng hết"
+
+[[address_terms]]
+speaker_character_id = "my"
+listener_character_id = "phuong"
+self_term = "em"
+listener_term = "cô"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "phuong"
+listener_character_id = "my"
+self_term = "cô"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "duc"
+listener_character_id = "phuong"
+self_term = "em"
+listener_term = "cô"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "phuong"
+listener_character_id = "duc"
+self_term = "cô"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "my"
+listener_character_id = "duc"
+self_term = "tớ"
+listener_term = "cậu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "duc"
+listener_character_id = "my"
+self_term = "tớ"
+listener_term = "cậu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "my"
+listener_character_id = "trang"
+self_term = "tao"
+listener_term = "mày"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "trang"
+listener_character_id = "my"
+self_term = "tao"
+listener_term = "mày"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "trang"
+listener_character_id = "duc"
+self_term = "tôi"
+listener_term = "ông"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "duc"
+listener_character_id = "trang"
+self_term = "tôi"
+listener_term = "bà"
+situation = "default"

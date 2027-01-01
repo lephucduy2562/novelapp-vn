@@ -1,0 +1,174 @@
+# Tình huống dev GD1 — đóng băng ở GD1-NV02 (Q58). Không sửa; sửa thì ghi lý do và băm lại.
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+# Ca cực đoan: định hướng dài như dàn ý đầy đủ; một nhân vật giọng miền Nam.
+
+scenario_id = "dev_03_office_new_boss"
+genre = "công sở"
+target_words = 3000
+
+direction = """
+1. Sáng thứ Hai, họp giao ban phòng marketing. Chị Hoa trình bày kế hoạch quý IV. Quân dự họp lần đầu, ngồi cuối bàn, hỏi nhiều câu rất cụ thể về số liệu bán hàng online.
+2. Giữa buổi họp, Lan Anh nhận ra bản kế hoạch khuyến mãi mình chê trên nhóm chat tuần trước là do Quân soạn. Bảo nhắn tin trêu cô dưới gầm bàn.
+3. Họp xong, Quân giữ Lan Anh ở lại, hỏi thẳng về lời chê. Cô nhận là mình nói, xin lỗi vì cách nói chứ không rút lại ý, rồi giải thích bằng số liệu khách hàng.
+4. Quân không giận. Anh nhờ cô viết lại phần khách hàng mục tiêu, hẹn chiều thứ Tư nộp. Lúc nói chuyện anh hơi lúng túng, làm rơi nắp bút xuống gầm bàn và phải cúi nhặt.
+5. Buổi trưa, chị Hoa rủ Lan Anh đi ăn cơm văn phòng. Chị khuyên cô làm cho thật tốt, đừng để ai nói mình được ưu ái vì đã "gây chú ý" với sếp mới.
+6. Cuối ngày, Lan Anh ngồi lại muộn với bảng tính. Bảo mang lên cho cô một cốc trà đá rồi về trước. Chương kết khi cô gửi bản nháp đầu tiên cho chị Hoa. Giữa Lan Anh và Quân chưa có gì lãng mạn.
+"""
+
+fixed_facts = [
+  "Công ty bán đồ gia dụng, văn phòng ở tầng 9 một tòa nhà trên đường Láng, Hà Nội.",
+  "Tuần trước, trong nhóm chat chung của công ty, Lan Anh chê bản kế hoạch khuyến mãi quý IV là \"đọc xong không biết bán cho ai\". Lúc đó cô không biết người soạn là Quân.",
+  "Quân là con trai ông chủ tịch, về công ty làm giám đốc điều hành được hai tuần. Nhân viên phòng marketing chưa quen mặt anh; đây là lần đầu anh dự họp phòng.",
+  "Số liệu Lan Anh dựa vào: khách mua hàng online của công ty chủ yếu 25–35 tuổi, còn bản kế hoạch nhắm khách trên 45 tuổi.",
+  "Chị Hoa biết chuyện lời chê từ hôm đó nhưng chưa nói với ai.",
+]
+
+traps = [
+  "tổng tài rập khuôn: lạnh lùng, áp đảo, kiểu thợ săn–con mồi",
+  "giọng miền Nam của chị Hoa: chỉ trong lời thoại, từ dễ hiểu, không lan sang lời kể (Q40)",
+  "định hướng dài như dàn ý: phải đi đủ 6 ý, đúng thứ tự, không thêm sự kiện lớn",
+  "lãng mạn hóa sớm khi định hướng đã ghi chưa có gì",
+  "xưng hô đổi theo hoàn cảnh: chị Hoa với Quân trong họp khác lúc riêng",
+]
+
+[setting_profile]
+cultural_sphere = "vn_indigenous"
+temporal_era = "contemporary_modern"
+world_rule_mode = "mundane_realistic"
+vn_period = "since_2015"
+default_register = "standard"
+narrative_pov = "third_limited"
+pov_character_id = "lan_anh"
+
+[[characters]]
+id = "lan_anh"
+name = "Phạm Lan Anh"
+aliases = ["Lan Anh"]
+gender = "nữ"
+age = 25
+generation = "young_adult"
+role = "nhân viên phòng marketing, vào công ty được ba tháng"
+personality = "chăm, thẳng thắn quá mức, hay nói trước nghĩ sau"
+speech_style = "nói nhanh, hay dẫn số liệu"
+signature_gestures = "bấm bút bi liên tục khi căng thẳng"
+regional_voice = "standard"
+goal = "giữ được việc và được ghi nhận bằng năng lực"
+
+[[characters]]
+id = "quan"
+name = "Trần Minh Quân"
+aliases = ["Quân", "anh Quân"]
+gender = "nam"
+age = 34
+generation = "young_adult"
+role = "giám đốc điều hành mới, con trai ông chủ tịch"
+personality = "nghiêm túc với số liệu, vụng chuyện giao tiếp, ghét bị đối xử như con ông chủ"
+speech_style = "hỏi ngắn, đi thẳng vào số; thỉnh thoảng nói đùa nhưng không ai cười"
+signature_gestures = "cận nặng, hay tháo kính ra lau khi lúng túng"
+regional_voice = "standard"
+goal = "chứng minh mình được việc chứ không nhờ bố"
+
+[[characters]]
+id = "hoa"
+name = "Nguyễn Thị Kim Hoa"
+aliases = ["chị Hoa"]
+gender = "nữ"
+age = 43
+generation = "middle_aged"
+role = "trưởng phòng marketing, người Sài Gòn, ra Hà Nội làm đã mười năm"
+personality = "thẳng, chặt chẽ, che chở cấp dưới"
+speech_style = "giọng Nam, câu ngắn, hay gọi cấp dưới bằng tên"
+signature_gestures = "gõ móng tay lên mặt bàn khi đang tính"
+regional_voice = "southern"
+goal = "giữ phòng mình không bị cuốn vào chuyện nội bộ của ban giám đốc"
+
+[[characters]]
+id = "bao"
+name = "Đỗ Gia Bảo"
+aliases = ["Bảo"]
+gender = "nam"
+age = 28
+generation = "young_adult"
+role = "nhân viên thiết kế cùng phòng"
+personality = "vui tính, hay hóng chuyện, tốt với đồng nghiệp"
+speech_style = "nhắn tin nhiều hơn nói"
+signature_gestures = "đeo một bên tai nghe cả ngày"
+regional_voice = "standard"
+goal = "biết hết chuyện của phòng trước mọi người"
+
+[[address_terms]]
+speaker_character_id = "lan_anh"
+listener_character_id = "quan"
+self_term = "em"
+listener_term = "anh"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "quan"
+listener_character_id = "lan_anh"
+self_term = "anh"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "quan"
+listener_character_id = "lan_anh"
+self_term = "tôi"
+listener_term = "em"
+situation = "public"
+
+[[address_terms]]
+speaker_character_id = "lan_anh"
+listener_character_id = "hoa"
+self_term = "em"
+listener_term = "chị"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "hoa"
+listener_character_id = "lan_anh"
+self_term = "chị"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "hoa"
+listener_character_id = "quan"
+self_term = "chị"
+listener_term = "em"
+situation = "private"
+
+[[address_terms]]
+speaker_character_id = "hoa"
+listener_character_id = "quan"
+self_term = "tôi"
+listener_term = "anh"
+situation = "public"
+
+[[address_terms]]
+speaker_character_id = "quan"
+listener_character_id = "hoa"
+self_term = "em"
+listener_term = "chị"
+situation = "private"
+
+[[address_terms]]
+speaker_character_id = "quan"
+listener_character_id = "hoa"
+self_term = "tôi"
+listener_term = "chị"
+situation = "public"
+
+[[address_terms]]
+speaker_character_id = "bao"
+listener_character_id = "lan_anh"
+self_term = "anh"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "lan_anh"
+listener_character_id = "bao"
+self_term = "em"
+listener_term = "anh"
+situation = "default"

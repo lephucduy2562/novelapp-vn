@@ -1,0 +1,9 @@
+data/
+tasks/
+reference/
+.env
+experiments/results/
+experiments/seed_private/
+.venv/
+__pycache__/
+.pytest_cache/

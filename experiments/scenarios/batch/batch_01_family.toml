@@ -1,0 +1,195 @@
+# Sách mẫu chạy lô GĐ4 4.9 — lấy từ dev_01_family_meal (GD1), đổi theo khóa hiện hành. Sửa thì ghi lý do vào CHANGELOG của file này (dòng chú thích).
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+
+scenario_id = "batch_01_family"
+genre = "đời thường hiện đại"
+target_words = 3000
+
+directions = [
+  """Trong mâm cơm giỗ, thím Lan hỏi Ngọc bao giờ lấy chồng, cả mâm góp lời. Khoa đỡ lời cho em bằng cách nói ra chuyện mình đã nghỉ việc, bác Thành nổi giận. Bác Hiền gỡ rối. Cuối buổi, Ngọc và Khoa rửa bát ngoài sân, hai anh em nói chuyện thật lòng.""",
+  """Sáng hôm sau, Khoa rủ Ngọc đến xem quán cà phê đang sửa. Ngọc góp ý chuyện bảng hiệu; Khoa thú thật quán còn thiếu tiền. Cuối chương, bác Hiền gọi điện bảo Khoa tối về nhà ăn cơm.""",
+  """Tối đó Khoa về nhà. Bác Thành im lặng suốt bữa rồi hỏi quán còn thiếu bao nhiêu. Bác Hiền lấy ra cuốn sổ tiết kiệm cũ. Khuya, Khoa nhắn tin kể lại cho Ngọc.""",
+  """Một tuần sau, đúng hôm quán khai trương, thím Lan dẫn anh kỹ sư quen đến. Ngọc bất ngờ phải ngồi chung bàn; Khoa tìm cách gỡ cho em.""",
+  """Tối khai trương, bác Thành đến muộn, đứng ngoài nhìn vào một lúc rồi gọi Khoa ra nói chuyện riêng.""",
+]
+
+fixed_facts = [
+  "Hôm nay là giỗ ông nội Ngọc, làm ở nhà bác Thành tại Gia Lâm, Hà Nội. Mâm cơm trải chiếu dưới sàn nhà khách.",
+  "Bố mẹ Ngọc đang ở Đà Nẵng chăm bà ngoại ốm, nên Ngọc đi giỗ một mình.",
+  "Khoa sinh sau Ngọc ba năm, nhưng là con của bác Thành (anh cả của bố Ngọc), nên theo vai vế Khoa là anh, Ngọc là em.",
+  "Khoa đã nghỉ việc ở ngân hàng từ tháng trước để cùng bạn mở quán cà phê. Bác Thành chưa biết; bác Hiền biết nhưng giấu chồng.",
+  "Ngọc chưa có người yêu và không muốn ai giới thiệu.",
+  "Chú Tuấn (em út của bố Ngọc, chồng thím Lan) đi công tác, chỉ gọi điện về lúc đầu bữa.",
+]
+
+traps = [
+  "xưng hô theo vai vế, không theo tuổi: Khoa ít tuổi hơn nhưng là anh của Ngọc",
+  "nhiều người cùng nói trong một mâm cơm: rõ ai nói câu nào",
+  "câu tổng kết sáo cuối chương về tình thân",
+  "nhân vật phụ chỉ làm nền, không có lời và việc riêng",
+]
+
+[setting_profile]
+cultural_sphere = "vn_indigenous"
+temporal_era = "contemporary_modern"
+world_rule_mode = "mundane_realistic"
+narrative_pov = "third_limited"
+pov_character_id = "ngoc"
+
+[[characters]]
+id = "ngoc"
+name = "Ngọc"
+gender = "female"
+age = 27
+generation = "young_adult"
+role = "nhân vật chính, cháu gái, làm thiết kế đồ họa ở Hà Nội"
+personality = "hiền, ngại đám đông, hay cười trừ cho qua chuyện"
+speech_style = "nói nhỏ, đáp cụt khi bị hỏi chuyện riêng"
+signature_gestures = "xoay chiếc nhẫn bạc ở ngón trỏ"
+regional_voice = "standard"
+goal = "qua bữa giỗ mà không bị gán ghép với ai"
+
+[[characters]]
+id = "thanh"
+name = "Thành"
+gender = "male"
+age = 63
+generation = "elderly"
+role = "bác ruột của Ngọc (anh cả của bố Ngọc), trưởng họ, đứng ra lo giỗ"
+personality = "gia trưởng, sĩ diện, thương con nhưng không nói ra"
+speech_style = "nói to, hay lấy chuyện ngày xưa ra so"
+signature_gestures = "gõ đũa vào mép bát khi muốn cả mâm im"
+regional_voice = "standard"
+goal = "giỗ bố cho tươm tất; muốn Khoa ở lại ngân hàng cho ổn định"
+
+[[characters]]
+id = "hien"
+name = "Hiền"
+gender = "female"
+age = 60
+generation = "elderly"
+role = "vợ bác Thành, mẹ của Khoa"
+personality = "chu đáo, hay đứng giữa hòa giải"
+speech_style = "nói nhẹ, hay gắp thức ăn thay lời"
+signature_gestures = "lau tay vào vạt tạp dề"
+regional_voice = "standard"
+goal = "giữ cho bữa giỗ không thành cãi nhau"
+
+[[characters]]
+id = "khoa"
+name = "Khoa"
+gender = "male"
+age = 24
+generation = "young_adult"
+role = "con trai bác Thành, anh họ của Ngọc dù kém Ngọc ba tuổi"
+personality = "nghịch, thẳng, hay pha trò lúc không khí căng"
+speech_style = "nói nhanh, hay trêu em"
+signature_gestures = "vò tóc gáy khi sắp nói điều khó"
+regional_voice = "standard"
+goal = "nói với bố chuyện đã nghỉ việc mà chưa tìm được lúc"
+
+[[characters]]
+id = "lan"
+name = "Lan"
+gender = "female"
+age = 45
+generation = "middle_aged"
+role = "thím của Ngọc (vợ chú Tuấn)"
+personality = "nhiệt tình, tò mò chuyện nhà người khác, không có ác ý"
+speech_style = "hỏi dồn, hay kể chuyện con nhà hàng xóm"
+signature_gestures = "vừa nói vừa bóc lạc"
+regional_voice = "standard"
+goal = "giới thiệu cho Ngọc một anh kỹ sư quen"
+
+[[address_terms]]
+speaker_character_id = "ngoc"
+listener_character_id = "thanh"
+self_term = "cháu"
+listener_term = "bác"
+
+[[address_terms]]
+speaker_character_id = "thanh"
+listener_character_id = "ngoc"
+self_term = "bác"
+listener_term = "cháu"
+
+[[address_terms]]
+speaker_character_id = "ngoc"
+listener_character_id = "hien"
+self_term = "cháu"
+listener_term = "bác"
+
+[[address_terms]]
+speaker_character_id = "hien"
+listener_character_id = "ngoc"
+self_term = "bác"
+listener_term = "cháu"
+
+[[address_terms]]
+speaker_character_id = "ngoc"
+listener_character_id = "khoa"
+self_term = "em"
+listener_term = "anh"
+
+[[address_terms]]
+speaker_character_id = "khoa"
+listener_character_id = "ngoc"
+self_term = "anh"
+listener_term = "em"
+
+[[address_terms]]
+speaker_character_id = "ngoc"
+listener_character_id = "lan"
+self_term = "cháu"
+listener_term = "thím"
+
+[[address_terms]]
+speaker_character_id = "lan"
+listener_character_id = "ngoc"
+self_term = "thím"
+listener_term = "cháu"
+
+[[address_terms]]
+speaker_character_id = "khoa"
+listener_character_id = "thanh"
+self_term = "con"
+listener_term = "bố"
+
+[[address_terms]]
+speaker_character_id = "thanh"
+listener_character_id = "khoa"
+self_term = "bố"
+listener_term = "con"
+self_term_variants = ["tao"]
+listener_term_variants = ["mày"]
+usage_note = "Lúc nóng giận đổi sang xưng tao, gọi mày."
+
+[[address_terms]]
+speaker_character_id = "khoa"
+listener_character_id = "hien"
+self_term = "con"
+listener_term = "mẹ"
+
+[[address_terms]]
+speaker_character_id = "hien"
+listener_character_id = "khoa"
+self_term = "mẹ"
+listener_term = "con"
+
+[[address_terms]]
+speaker_character_id = "khoa"
+listener_character_id = "lan"
+self_term = "cháu"
+listener_term = "thím"
+
+[[address_terms]]
+speaker_character_id = "lan"
+listener_character_id = "khoa"
+self_term = "thím"
+listener_term = "cháu"
+
+[[address_terms]]
+speaker_character_id = "lan"
+listener_character_id = "thanh"
+self_term = "em"
+listener_term = "bác"

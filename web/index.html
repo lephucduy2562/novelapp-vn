@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Chống nháy phông: gán phông và hiệu ứng trước khi nạp CSS (DESIGN.md §3.3) */
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      var motion = null;
+      try {
+        theme = localStorage.getItem("novelapp_theme");
+        motion = localStorage.getItem("novelapp_motion");
+      } catch (e) {
+        // Trình duyệt chặn localStorage: dùng mặc định
+      }
+      if (theme === "sage") theme = "light";
+      if (theme === "indigo") theme = "dark";
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-motion", motion === "off" ? "off" : "on");
+    })();
+  </script>
+  <title>NovelApp-VN — Không gian sáng tác</title>
+  <link rel="stylesheet" href="css/tokens.css?v=b20157b8">
+  <link rel="stylesheet" href="css/decor.css?v=f9f48099">
+  <link rel="stylesheet" href="css/app.css?v=ab8f4708">
+  <link rel="stylesheet" href="css/landscape.css?v=8ecd2f65">
+  <style id="writing-pane-widths-style"></style>
+  <script src="js/ui_text.js?v=7028888d" defer></script>
+  <script src="js/api.js?v=77246c56" defer></script>
+  <script src="js/login.js?v=ab7aa420" defer></script>
+  <script src="js/world.js?v=6b8bf606" defer></script>
+  <script src="js/characters.js?v=bdd5d206" defer></script>
+  <script src="js/character_presence.js?v=58f4e3dd" defer></script>
+  <script src="js/lore_entries.js?v=d0b8be6f" defer></script>
+  <script src="js/world_history.js?v=659fb73f" defer></script>
+  <script src="js/plot_units.js?v=e16143b3" defer></script>
+  <script src="js/plot_threads.js?v=d40df610" defer></script>
+  <script src="js/foreshadows.js?v=f3e888f0" defer></script>
+  <script src="js/story_facts.js?v=86afa666" defer></script>
+  <script src="js/plot_ledger.js?v=8ce70b4f" defer></script>
+  <script src="js/address_terms.js?v=916512e9" defer></script>
+  <script src="js/story_events.js?v=dc9c8bd5" defer></script>
+  <script src="js/shelf.js?v=2b005290" defer></script>
+  <script src="js/book_setup.js?v=2e6995d7" defer></script>
+  <script src="js/book_setup_world.js?v=967dd050" defer></script>
+  <script src="js/book_setup_plan.js?v=da06be36" defer></script>
+  <script src="js/new_book.js?v=74ff4931" defer></script>
+  <script src="js/start.js?v=0560d0b7" defer></script>
+  <script src="js/book.js?v=92dc373e" defer></script>
+  <script src="js/writing_runs.js?v=d296c7f7" defer></script>
+  <script src="js/outline_review.js?v=986cc2d5" defer></script>
+  <script src="js/editor.js?v=2ad24fbf" defer></script>
+  <script src="js/reader.js?v=1ab08ecd" defer></script>
+  <script src="js/findings.js?v=e69b7de8" defer></script>
+  <script src="js/settings.js?v=32e9570e" defer></script>
+  <script src="js/writing_steps.js?v=b40b53b1" defer></script>
+  <script src="js/writing_live.js?v=5576b1ce" defer></script>
+  <script src="js/tools.js?v=fff06ac5" defer></script>
+  <script src="js/presets.js?v=3b46943d" defer></script>
+  <script src="js/presets_checks.js?v=779afe2b" defer></script>
+  <script src="js/landscape_mountain.js?v=74557ce3" defer></script>
+  <script src="js/landscape_props.js?v=768252a0" defer></script>
+  <script src="js/landscape_painter.js?v=c8820cd0" defer></script>
+  <script src="js/landscape_still.js?v=d5302952" defer></script>
+  <script src="js/landscape_view.js?v=6ecd191e" defer></script>
+  <script src="js/app.js?v=81f3c569" defer></script>
+</head>
+<body>
+  <!-- tranh "Non nước" dưới cùng; màn nào dùng thì gọi LandscapeView.show() -->
+  <canvas id="landscape" aria-hidden="true" hidden></canvas>
+  <!-- bộ lọc xé mép tờ giấy và bộ biểu tượng nét 1,8 px -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="torn-edge" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency=".028 .034" numOctaves="5" seed="9" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+      </filter>
+    </defs>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 14.3c2 .8 3.2 2.8 3.2 5.7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.5 5.4 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.4-3.5-8.5s1.1-6.1 3.5-8.5z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><path d="M6 3.5v17"/><path d="M10 6.5h9M10 12h7M10 17.5h9"/><circle cx="6" cy="6.5" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="6" cy="17.5" r="1.4"/></symbol>
+    <symbol id="i-check-doc" viewBox="0 0 24 24"><path d="M6.5 3.5H14l4 4V20.5H6.5z"/><path d="M9 13.5l2 2 4-4.2"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 5.3a4 4 0 0 0-5.2 5.2L4 16l4 4 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.6-.6-.6-2.6z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M5.6 18.4l1.9-1.9M16.5 7.5l1.9-1.9"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><path d="M4.5 4h4v16h-4zM9.5 4h4v16h-4z"/><path d="M15 5.3l3.7-1 3 15.4-3.7 1z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 7.5L4 11.5l4 4"/><path d="M4 11.5h10a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9 4.5v15"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M3 6.5c3-1 6-.8 9 1 3-1.8 6-2 9-1V19c-3-1-6-.8-9 1-3-1.8-6-2-9-1z"/><path d="M12 7.5V20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 11h4v6H5zM5 11c0-3 1-5 4-6M14 11h4v6h-4zM14 11c0-3 1-5 4-6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><path d="M12 8v4.5l3 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M5.5 15.5h-1v-11h11v1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12a8.2 8.2 0 0 0 16.4 0z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  </svg>
+  <div id="app-shell" class="app-shell">
+    <nav id="app-nav" class="app-nav rail hidden" aria-label="Điều hướng chính">
+      <div class="nav-brand">
+        <span class="seal" aria-hidden="true">Nv</span>
+        <div class="nav-book-head" id="nav-book-head" hidden>
+          <button class="nav-back nav-item" id="btn-rail-to-shelf" type="button">
+            <svg class="nav-icon ic" aria-hidden="true"><use href="#i-books"/></svg>
+            <span class="nav-label">Tủ sách</span>
+          </button>
+          <p class="book-t" id="nav-book-title"></p>
+        </div>
+      </div>
+
+      <div id="nav-book" class="nav-area" hidden>
+        <ul class="nav">
+          <li><button class="nav-item" type="button" data-nav-key="overview"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-book"/></svg><span class="nav-label">Tổng quan</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="write"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-pen"/></svg><span class="nav-label">Viết</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="findings"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-check-doc"/></svg><span class="nav-label">Kiểm tra</span><span id="nav-badge-check" class="count" hidden></span></button></li>
+        </ul>
+        <p class="nav-group" id="nav-group-ledger">Sổ truyện</p>
+        <ul class="nav" aria-labelledby="nav-group-ledger">
+          <li><button class="nav-item" type="button" data-nav-key="characters"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-users"/></svg><span class="nav-label">Nhân vật</span><span id="nav-badge-char" class="nav-dot" hidden></span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="world"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="nav-label">Thế giới</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="plot_ledger"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-route"/></svg><span class="nav-label">Cốt truyện</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="story_events"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-time"/></svg><span class="nav-label">Biên niên</span></button></li>
+        </ul>
+        <ul class="nav nav-low">
+          <li><button class="nav-item" type="button" data-nav-key="ai_calls"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-pulse"/></svg><span class="nav-label">Lần gọi AI</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="presets_book"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-sliders"/></svg><span class="nav-label">Thiết lập</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="settings_book"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="nav-label">Cài đặt</span></button></li>
+        </ul>
+      </div>
+
+      <div id="nav-global" class="nav-area" hidden>
+        <ul class="nav">
+          <li><button class="nav-item" type="button" data-nav-key="shelf"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-books"/></svg><span class="nav-label">Tủ sách</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="tools"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-tool"/></svg><span class="nav-label">Công cụ</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="presets_global"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-sliders"/></svg><span class="nav-label">Thiết lập chung</span></button></li>
+          <li><button class="nav-item" type="button" data-nav-key="settings_global"><svg class="nav-icon ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="nav-label">Cài đặt</span></button></li>
+        </ul>
+        <div class="nav-sep" id="nav-reopen-sep" hidden></div>
+        <button class="nav-item" id="btn-nav-reopen" type="button" data-nav-key="reopen_book" hidden>
+          <svg class="nav-icon ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <span class="nav-label" id="nav-reopen-label"></span>
+        </button>
+        <button id="btn-logout" type="button" class="nav-item nav-logout nav-low">
+          <svg class="nav-icon ic" aria-hidden="true"><use href="#i-logout"/></svg>
+          <span class="nav-label">Đăng xuất</span>
+        </button>
+      </div>
+
+      <div class="rail-foot">
+        <button class="nav-item" id="btn-rail-theme" type="button">
+          <svg class="nav-icon ic" aria-hidden="true"><use href="#i-theme"/></svg>
+          <span class="nav-label" id="rail-theme-t">Nền Sơn mài</span>
+        </button>
+        <button class="nav-item" id="btn-rail-mini" type="button" aria-expanded="true" hidden>
+          <svg class="nav-icon ic" aria-hidden="true"><use href="#i-panel"/></svg>
+          <span class="nav-label" id="rail-mini-t">Thu gọn</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="content-area" class="content-area" data-strip="off">
+      <div class="paper-sheet" aria-hidden="true"></div>
+      <div id="mbar" class="mbar hidden">
+        <button class="btn btn-icon btn-sm" id="btn-open-rail" type="button" aria-label="Mở thanh bên">
+          <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <span class="mbar-t" id="mbar-title">NovelApp</span>
+        <span class="count" id="mbar-count" hidden></span>
+      </div>
+      <div class="narrow-note" id="narrow-note" hidden>
+        <span class="narrow-note-text" id="narrow-note-text">App làm cho màn máy tính. Trên màn hẹp vẫn dùng được, nhưng đọc và viết sẽ chật.</span>
+        <button class="btn btn-sm" id="btn-narrow-ok" type="button">Đã hiểu</button>
+      </div>
+      <div id="page-header" class="page-header hidden">
+        <button id="btn-back" type="button" class="btn btn-ghost hidden">← Quay lại</button>
+        <h1 id="page-title" class="page-title">Tủ sách</h1>
+      </div>
+      <div id="ui-api-error" class="api-error-host" hidden></div>
+      <main id="app-root" class="main-container"></main>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <div class="pop" id="ui-pop" role="dialog" aria-modal="false" hidden>
+    <span class="label-sm" id="ui-pop-t"></span>
+    <div id="ui-pop-b"></div>
+  </div>
+  <div class="menu" id="ui-menu" role="menu" hidden></div>
+  <div class="scrim" id="ui-scrim" hidden></div>
+  <div class="dialog" id="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="ui-dlg-t" hidden></div>
+  <aside class="drawer" id="ui-drawer" role="dialog" aria-modal="true" aria-labelledby="ui-drw-t" hidden></aside>
+
+  <div class="floatbar" id="ui-floatbar" role="toolbar" aria-label="Việc với đoạn đang chọn" hidden></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang kiểm tranh Non nước — NovelApp-VN</title>
+  <!-- Tham số: theme=light|dark, motion=on|off, view=<tên cảnh>, gl=none (máy không có WebGL) | broken (hình không biên dịch được), panel=off -->
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var root = document.documentElement;
+      root.setAttribute("data-theme", p.get("theme") === "dark" ? "dark" : "light");
+      root.setAttribute("data-motion", p.get("motion") === "off" ? "off" : "on");
+      if (p.get("gl") === "none") {
+        var getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (kind) {
+          return kind === "webgl2" ? null : getContext.apply(this, arguments);
+        };
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../web/css/tokens.css">
+  <link rel="stylesheet" href="../web/css/landscape.css">
+  <style>
+    body { margin: 0; min-height: 100vh; font: 14px/1.45 var(--ui-font); color: var(--ink); }
+    #panel { position: fixed; top: 10px; left: 10px; width: 300px; max-height: calc(100vh - 20px); overflow: auto; box-sizing: border-box; padding: 12px; background: var(--card); border: 1px solid var(--line); }
+    #panel h1 { margin: 0 0 6px; font-size: 16px; }
+    #panel h2 { margin: 12px 0 4px; font-size: 13px; }
+    #panel button { margin: 0 4px 4px 0; padding: 3px 8px; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); cursor: pointer; }
+    #panel button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+    #meaning { min-height: 3em; margin: 4px 0; }
+    #status { margin: 0; white-space: pre-line; font-variant-numeric: tabular-nums; }
+    #papers { position: fixed; right: 10px; bottom: 10px; max-width: 620px; padding: 10px; background: var(--card); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; }
+    #papers figure { margin: 0; text-align: center; font-size: 12px; }
+    #papers img { display: block; height: 72px; margin: 0 auto; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="landscape" aria-hidden="true" hidden></canvas>
+  <aside id="panel" data-landscape-quiet>
+    <h1>Trang kiểm tranh Non nước</h1>
+    <p id="status" role="status"></p>
+    <h2>Hình đứng yên</h2>
+    <div id="views"></div>
+    <p id="meaning"></p>
+    <h2>Cảnh động</h2>
+    <div id="scenes"></div>
+    <h2>Tình huống</h2>
+    <div id="cases"></div>
+  </aside>
+  <section id="papers" aria-label="Hình nhỏ đặt trên giấy" data-landscape-quiet></section>
+
+  <script src="../web/js/landscape_mountain.js"></script>
+  <script src="../web/js/landscape_props.js"></script>
+  <script src="../web/js/landscape_painter.js"></script>
+  <script src="../web/js/landscape_still.js"></script>
+  <script src="../web/js/landscape_view.js"></script>
+  <script src="landscape_kit.js"></script>
+</body>
+</html>

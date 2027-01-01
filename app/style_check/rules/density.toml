@@ -1,0 +1,437 @@
+# Bộ luật kiểm văn GĐ5 5.1 — mật độ trên 1.000 chữ hoặc số câu/chương (07 §5).
+# Mọi giá trị threshold dưới đây là ngưỡng tạm.
+
+[[rule]]
+id = "DICH_003"
+title = "Chữ \"sự\", \"việc\" dày"
+aliases = ["MT004"]
+error_code = "DICH-003"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "nominalization"
+exceptions = [
+  "sự thật",
+  "sự việc",
+  "sự kiện",
+  "sự cố",
+  "sự nghiệp",
+  "sự tình",
+  "sự đời",
+  "việc làm",
+  "việc nhà",
+  "việc gì",
+  "việc này",
+  "việc ấy",
+  "việc đó",
+  "công việc",
+  "làm việc",
+  "nhận việc",
+  "chuyển việc",
+  "xin việc",
+  "bỏ việc",
+  "thôi việc",
+  "mất việc",
+  "thực sự",
+  "nhân sự",
+  "chấp sự",
+  "quân sự",
+  "dân sự",
+  "hình sự",
+  "lịch sự",
+  "tâm sự",
+  "quản sự",
+  "hôn sự",
+]
+threshold = 6 # ngưỡng tạm
+threshold_unit = "per_1000_words"
+advice = "Danh hóa động từ, tính từ bằng \"sự\", \"việc\", \"quá trình\" quá dày (> 6‰) làm câu nặng nề."
+fix_hint = "Kể người làm và việc làm"
+bad_example = "Sự xuất hiện của cậu khiến cả nhà bất ngờ."
+good_example = "Cậu về đột ngột, cả nhà ngớ người."
+positive_cases = [
+  "Sự xuất hiện của cậu khiến cả nhà chú ý. Sự im lặng kéo dài sau bữa cơm. Việc chờ đợi làm bà cụ mỏi mệt.",
+  "Quá trình chuẩn bị diễn ra vội vã. Sự lo lắng hiện rõ trên gương mặt người mẹ. Việc thuyết phục con gái không dễ.",
+]
+negative_cases = [
+  "Sự thật là cậu đã về từ sớm, còn sự việc hôm qua chỉ là hiểu lầm. Việc nhà hôm nay đã xong, công việc trên tỉnh cũng ổn.",
+  "Cậu về đột ngột, cả nhà ngớ người nhìn theo.",
+  "Ông quản sự bàn chuyện hôn sự của thiếu gia rất lịch sự, tâm sự thật lòng với thân nhân hai bên.",
+]
+
+[[rule]]
+id = "NHIP_007"
+title = "Câu quá dài"
+error_code = "NHIP-007"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "long_sentence"
+threshold = 6
+threshold_unit = "per_chapter"
+advice = "Nhiều câu trên 45 tiếng."
+fix_hint = "Tách ở chỗ sang việc khác. Câu dài mà đọc một hơi vẫn xuôi thì để nguyên."
+bad_example = "Một câu văn dài năm mươi chữ nối tiếp một câu năm mươi chữ khác, rồi thêm câu thứ ba và câu thứ tư cùng quá bốn mươi lăm chữ."
+good_example = "Ông đặt chén nước xuống bàn. Ngoài sân, tiếng gà gáy trưa vọng lại từ cuối xóm."
+positive_cases = [
+  "Buổi sáng hôm ấy trời mưa rất to khiến con đường đất dẫn ra bến đò đầu làng lầy lội bùn nhão khiến bà Tư phải xắn cao ống quần lội từng bước một qua khoảng sân gạch trơn trượt để kịp mang rổ rau ra chợ sớm bán cho người quen từ hôm trước đã dặn kỹ lắm rồi.\nBuổi trưa trời vẫn chưa tạnh hẳn nên mấy đứa trẻ trong xóm chỉ đứng nép bên hiên nhà ngóng ra ngoài ngõ hẹp xem có ai đi chợ về mua cho ít kẹo vừng hay cái bánh đa nướng giòn tan mang ra chia nhau ăn cho đỡ buồn giữa ngày mưa gió dầm dề kéo dài.\nBuổi chiều gió bắc thổi mạnh hơn làm mấy tàu lá chuối sau vườn rách tươm đập phần phật vào vách tường đất cũ kỹ của gian bếp nhỏ nơi bà ngoại vẫn đang ngồi nhóm lửa nấu nồi cám lợn bốc khói nghi ngút suốt từ đầu giờ chiều tới tận lúc sẩm tối mờ mịt.\nBuổi tối cả nhà ngồi quây quần bên mâm cơm đạm bạc chỉ có bát canh rau muống luộc chấm tương bần với đĩa cà pháo muối giòn nghe ông nội kể chuyện ngày xưa đi bộ đội qua những cánh rừng già đầy sương muối trắng xóa lạnh buốt tận xương tủy khiến lũ trẻ ngồi im phăng phắc.\nCậu học sinh đứng trước cổng trường cấp ba giữa cơn gió lạnh đầu mùa thổi qua triền đồi sương mù giăng kín lối đi mà lòng vẫn còn phân vân mãi chưa biết nên bước thẳng vào lớp hay quay trở về nhà lấy thêm quyển vở ghi bài hát đã để quên trên bàn học tối qua.\nCô bạn lớp trưởng thấy vậy bèn chạy vội từ hành lang tầng hai xuống sân trường để gọi cậu vào tập dượt tiết mục văn nghệ cuối năm cùng cả lớp kẻo thầy tổng phụ trách kiểm tra lại ghi tên vào sổ trực tuần ngay trước mặt mọi người đứng xung quanh đó.\nThầy giáo chủ nhiệm cũng vừa dắt chiếc xe đạp cũ qua cổng trường sau khi ghé cửa hàng văn phòng phẩm mua thêm mấy cuộn băng dính và giấy màu về cho học sinh trang trí phông nền sân khấu ngoài trời trước buổi tổng duyệt vào sáng thứ sáu tuần này cho kịp giờ.\nCả nhóm học sinh vội vàng chia nhau bê bàn ghế từ phòng học ra khoảng sân lát xi măng rộng rãi rồi căng dây treo tấm biển lớn vẽ phấn màu rực rỡ khiến bầu không khí cuối năm trở nên rộn ràng hẳn lên sau nhiều ngày ôn thi căng thẳng mệt mỏi kéo dài.",
+  "Cậu học sinh đứng trước cổng trường cấp ba giữa cơn gió lạnh đầu mùa thổi qua triền đồi sương mù giăng kín lối đi mà lòng vẫn còn phân vân mãi chưa biết nên bước thẳng vào lớp hay quay trở về nhà lấy thêm quyển vở ghi bài hát đã để quên trên bàn học tối qua.\nCô bạn lớp trưởng thấy vậy bèn chạy vội từ hành lang tầng hai xuống sân trường để gọi cậu vào tập dượt tiết mục văn nghệ cuối năm cùng cả lớp kẻo thầy tổng phụ trách kiểm tra lại ghi tên vào sổ trực tuần ngay trước mặt mọi người đứng xung quanh đó.\nThầy giáo chủ nhiệm cũng vừa dắt chiếc xe đạp cũ qua cổng trường sau khi ghé cửa hàng văn phòng phẩm mua thêm mấy cuộn băng dính và giấy màu về cho học sinh trang trí phông nền sân khấu ngoài trời trước buổi tổng duyệt vào sáng thứ sáu tuần này cho kịp giờ.\nCả nhóm học sinh vội vàng chia nhau bê bàn ghế từ phòng học ra khoảng sân lát xi măng rộng rãi rồi căng dây treo tấm biển lớn vẽ phấn màu rực rỡ khiến bầu không khí cuối năm trở nên rộn ràng hẳn lên sau nhiều ngày ôn thi căng thẳng mệt mỏi kéo dài.\nBuổi sáng hôm ấy trời mưa rất to khiến con đường đất dẫn ra bến đò đầu làng lầy lội bùn nhão khiến bà Tư phải xắn cao ống quần lội từng bước một qua khoảng sân gạch trơn trượt để kịp mang rổ rau ra chợ sớm bán cho người quen từ hôm trước đã dặn kỹ lắm rồi.\nBuổi trưa trời vẫn chưa tạnh hẳn nên mấy đứa trẻ trong xóm chỉ đứng nép bên hiên nhà ngóng ra ngoài ngõ hẹp xem có ai đi chợ về mua cho ít kẹo vừng hay cái bánh đa nướng giòn tan mang ra chia nhau ăn cho đỡ buồn giữa ngày mưa gió dầm dề kéo dài.\nBuổi chiều gió bắc thổi mạnh hơn làm mấy tàu lá chuối sau vườn rách tươm đập phần phật vào vách tường đất cũ kỹ của gian bếp nhỏ nơi bà ngoại vẫn đang ngồi nhóm lửa nấu nồi cám lợn bốc khói nghi ngút suốt từ đầu giờ chiều tới tận lúc sẩm tối mờ mịt.\nBuổi tối cả nhà ngồi quây quần bên mâm cơm đạm bạc chỉ có bát canh rau muống luộc chấm tương bần với đĩa cà pháo muối giòn nghe ông nội kể chuyện ngày xưa đi bộ đội qua những cánh rừng già đầy sương muối trắng xóa lạnh buốt tận xương tủy khiến lũ trẻ ngồi im phăng phắc.",
+]
+negative_cases = [
+  "> Danh sách đồ đạc cần mang theo trong chuyến đi dài ngày gồm ba chiếc áo ấm dày dặn, hai đôi giày leo núi chống thấm, một chiếc đèn pin sạc đầy pin, hộp thuốc sơ cứu cá nhân, bình giữ nhiệt dung tích lớn, bản đồ giấy khu vực rừng quốc gia và vài gói lương khô dự phòng cho cả nhóm khi gặp mưa lớn kéo dài trên đường về.\n> Lịch trình chi tiết từ sáng sớm đến chiều tối qua năm chặng đường núi đá tai mèo hiểm trở với nhiều đoạn dốc đứng trơn trượt đòi hỏi mọi người phải giữ khoảng cách an toàn, mang găng tay bảo hộ, kiểm tra dây đeo ba lô thường xuyên và báo tin ngay cho trưởng đoàn mỗi khi có người thấm mệt cần nghỉ chân.\n> Quy định an toàn chung bắt buộc mỗi thành viên mang còi cứu hộ bên người, không tự ý tách đoàn đi tìm suối hoặc chụp ảnh sát mép vực sâu, luôn giữ điện thoại trong túi chống nước và thu gom toàn bộ rác thải nhựa mang ra khỏi khu bảo tồn sau khi kết thúc hành trình cắm trại cuối tuần.\n> Ghi chú thêm về thực phẩm dự trữ và nước uống sạch cho bảy người trong suốt bốn mươi tám giờ giữa thung lũng không có sóng điện thoại di động hay trạm tiếp tế nhiên liệu nào xung quanh bán kính hai mươi cây số đường chim bay tính từ điểm xuất phát ban đầu của cả đoàn.\n\nÔng đặt chén nước xuống bàn. Ngoài sân nắng lên.",
+  "Ông đặt chén nước xuống bàn. Ngoài sân, tiếng gà gáy trưa vọng lại từ cuối xóm. Bà Tư dọn mâm cơm lên.",
+]
+
+[[rule]]
+id = "DAU_003"
+title = "Gạch ngang chen giữa câu"
+error_code = "DAU-003"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "mid_sentence_dash"
+threshold = 2
+threshold_unit = "per_1000_words"
+advice = "Gạch ngang chen giữa câu quá dày."
+fix_hint = "Tách câu, hoặc dùng phẩy."
+bad_example = "Ông Tính – bố của Mai – đứng dậy, còn bác Cả — người anh lớn — vẫn ngồi."
+good_example = "Ông Tính, bố của Mai, đứng dậy. Bác Cả vẫn ngồi."
+positive_cases = [
+  "Cậu gãi đầu — một thói quen cũ.",
+  "Ông Lục – người gác đình – đứng dậy.",
+  "Nó cười — nụ cười của đứa có lỗi.",
+]
+negative_cases = [
+  "— Mẹ về rồi!",
+  "Cậu gãi đầu, thói quen cũ.",
+  "Nó cười.",
+  "— Anh đi đâu đấy?\n— Tôi ra ngoài cổng một lát rồi về ngay.",
+]
+
+[[rule]]
+id = "RG_04_PER_WORD"
+title = "Một chữ như \"khẽ\" lặp lại nhiều lần trong chương"
+error_code = "RG-04"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "khẽ",
+  "khe khẽ",
+  "chầm chậm",
+  "chậm rãi",
+  "từ tốn",
+  "nhẹ nhàng",
+  "lặng lẽ",
+  "thong thả",
+  "đột nhiên",
+  "bỗng",
+  "bỗng nhiên",
+  "chợt",
+  "lập tức",
+]
+threshold = 4
+threshold_unit = "per_chapter"
+count_scope = "per_phrase"
+advice = "Một trạng từ lặp quá 4 lần trong chương."
+fix_hint = "Giữ vài chỗ mà cái khẽ, cái chậm là điều đáng kể. Chỗ khác bỏ chữ ấy là xong, không cần tìm chữ thay."
+bad_example = "Cô khẽ gật đầu, khẽ cười, khẽ đóng cửa, khẽ thở ra rồi khẽ quay lưng đi."
+good_example = "Cô gật đầu, khẽ đóng cửa rồi quay lưng đi."
+positive_cases = [
+  "Cô khẽ gật đầu, khẽ cười, khẽ đóng cửa, khẽ thở ra rồi khẽ quay lưng đi.",
+  "Anh chợt dừng lại, chợt ngoái nhìn, chợt nhớ lời mẹ, chợt mỉm cười rồi chợt bước tiếp.",
+]
+negative_cases = ["Bà khẽ gật.", "Bà gật.", "Cánh cửa mở.", "Ông đứng lên."]
+
+[[rule]]
+id = "CHU_HAN"
+title = "Chữ \"hẳn\" quá dày"
+error_code = "CHU-HAN"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "han_word"
+threshold = 2
+threshold_unit = "per_1000_words"
+advice = "Chữ \"hẳn\" quá dày: quay hẳn, lạnh hẳn, hơn hẳn."
+fix_hint = "Bỏ được gần hết: \"quay sang\", \"lạnh đi\", \"nhanh hơn\". Giữ khi cần nói xong hoàn toàn: quên hẳn, tắt hẳn."
+bad_example = "Bà quay hẳn người lại, giọng trầm hẳn xuống. Ngoài sân trời tối hẳn."
+good_example = "Bà quay người lại, giọng trầm xuống. Ngoài sân trời đã tối."
+positive_cases = [
+  "Bà quay hẳn người lại. Giọng ông trầm hẳn xuống. Trời tối hẳn.",
+  "Trời tối hẳn. Giọng ông trầm hẳn xuống. Bà quay hẳn người lại.",
+  "Bà quay hẳn người lại. Giọng ông trầm hẳn xuống. Trời tối hẳn. Bà quay hẳn người lại. Giọng ông trầm hẳn xuống. Trời tối hẳn.",
+]
+negative_cases = [
+  "Bà quay hẳn người lại.",
+  "Nó bỏ hẳn thuốc.",
+  "Chưa hẳn ông đã sai.",
+  "Hẳn nàng giận lắm.",
+]
+
+[[rule]]
+id = "CHU_CHIEC"
+title = "Chữ \"chiếc\" quá dày"
+error_code = "CHU-CHIEC"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "phrase_density"
+phrases = ["chiếc"]
+threshold = 5
+threshold_unit = "per_1000_words"
+advice = "Chữ \"chiếc\" quá dày."
+fix_hint = "Đồ thường ngày gọi bằng \"cái\": cái bát, cái quạt; nhiều khi không cần chữ nào: \"ngồi xuống ghế\". \"Chiếc\" để cho vật lẻ của một đôi, xe, thuyền, hoặc món đồ đáng dừng mắt."
+bad_example = "Bà đặt chiếc bát xuống chiếc chõng, với chiếc quạt."
+good_example = "Bà đặt cái bát xuống chõng, với cái quạt."
+positive_cases = [
+  "Chiếc quạt nằm trên chiếc chõng.",
+  "Bà đặt chiếc bát xuống. Chiếc quạt nằm trên chiếc chõng. Ông với chiếc ấm.",
+  "Ông với chiếc ấm. Chiếc quạt nằm trên chiếc chõng. Bà đặt chiếc bát xuống.",
+]
+negative_cases = [
+  "Bà đặt chiếc bát xuống.",
+  "Bà đặt cái bát xuống.",
+  "Ông ngồi xuống ghế.",
+  "Con đò cập bến.",
+]
+
+[[rule]]
+id = "DUOI_CAU"
+title = "Đuôi câu tả tay, mắt, giọng"
+error_code = "DUOI-CAU"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "body_part_tail"
+threshold = 5
+threshold_unit = "per_1000_words"
+advice = "Nhiều câu kéo đuôi tả tay, mắt, giọng sau dấu phẩy."
+fix_hint = "Đuôi không cho biết điều gì mới thì bỏ, để câu dừng ở việc chính."
+bad_example = "Bà gật đầu, mắt vẫn dán vào nồi cám. Ông đứng dậy, tay phủi quần."
+good_example = "Bà gật đầu. Ông đứng dậy."
+positive_cases = [
+  "Bà gật đầu, mắt vẫn dán vào nồi cám.",
+  "Ông cắt ngang, giọng gọn lỏn.",
+  "Nó đứng dậy, tay phủi quần.",
+]
+negative_cases = [
+  "Hai tay nó lấm bùn.",
+  "Trời chưa sáng, mặt đất còn ướt.",
+  "Ông rẽ trái, đầu ngõ đã lên đèn.",
+]
+
+[[rule]]
+id = "CHO_DO_VAT"
+title = "Đồ vật nào cũng được chỉ rõ nằm ở đâu"
+error_code = "LM-003"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "phrase_density"
+phrases = [
+  "mép",
+  "sát mép",
+  "sát cạnh",
+  "sát bên",
+  "sát vào",
+  "sát vách",
+  "sát tường",
+  "sát đất",
+  "sát người",
+  "sát nhau",
+  "ngay cạnh",
+  "ngay ngắn",
+  "phẳng phiu",
+  "song song",
+  "đối diện",
+  "tay trái",
+  "tay phải",
+  "tay kia",
+  "bên trái",
+  "bên phải",
+  "trước ngực",
+  "bên hông",
+  "mặt bàn",
+  "góc bàn",
+  "cạnh bàn",
+  "nửa bước",
+  "một bước",
+  "hai bước",
+  "ba bước",
+]
+exceptions = ["nhếch mép", "bọt mép", "râu mép", "ria mép", "hai mép", "mồm mép"]
+threshold = 5
+threshold_unit = "per_1000_words"
+advice = "Món đồ, bàn tay nào cũng được chỉ rõ nằm ở mép nào, bên nào."
+fix_hint = "Chỉ nói chỗ khi có người sắp dùng tới nó. Còn lại bỏ phần chỉ chỗ: \"đặt cốc xuống bàn\"."
+bad_example = "Bà đặt đũa ngang mép bát, xếp chén ngay ngắn ở góc bàn, sát vách."
+good_example = "Bà đặt đũa xuống, xếp chén lên bàn."
+positive_cases = [
+  "Bà đặt đũa ngang mép bát.",
+  "Ông ngồi sát vách, tay trái cầm điếu.",
+  "Tập vở xếp ngay ngắn ở góc bàn.",
+]
+negative_cases = [
+  "Bà đặt đũa xuống.",
+  "Ông ngồi hút thuốc.",
+  "Nhà bà ở bên kia sông.",
+]
+
+[[rule]]
+id = "NHIN_DAU"
+title = "Quá nhiều cái liếc, ngẩng, quay, gật"
+error_code = "NHIN-DAU"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "phrase_density"
+phrases = [
+  "liếc",
+  "nheo mắt",
+  "ngước",
+  "ngẩng lên",
+  "ngẩng đầu",
+  "nghiêng đầu",
+  "hất cằm",
+  "cúi nhìn",
+  "chằm chằm",
+  "gật đầu",
+  "lắc đầu",
+  "cúi đầu",
+  "rụt cổ",
+  "nhún vai",
+  "khoanh tay",
+  "quay sang",
+  "quay phắt",
+  "quay hẳn",
+  "quay lại",
+  "nhìn thẳng",
+  "nhìn sang",
+  "nhìn xuống",
+  "nhìn lên",
+  "nhíu mày",
+  "cau mày",
+  "chau mày",
+  "nhướng mày",
+]
+threshold = 5
+threshold_unit = "per_1000_words"
+advice = "Quá nhiều cái liếc, ngẩng, quay, gật."
+fix_hint = "Người nói với nhau thì đương nhiên có nhìn nhau. Giữ cái nhìn làm đổi chuyện, bỏ cái chỉ để chuyển sang câu thoại."
+bad_example = "Bà liếc sang ông. Ông gật đầu. Cô nhíu mày, quay sang nhìn thẳng vào anh."
+good_example = "Bà chờ ông nói. Cô vẫn không tin anh."
+positive_cases = [
+  "Bà liếc sang ông. Ông gật đầu. Cô nhíu mày.",
+  "Cô nhíu mày. Ông gật đầu. Bà liếc sang ông.",
+  "Bà liếc sang ông. Ông gật đầu. Cô nhíu mày. Bà liếc sang ông. Ông gật đầu. Cô nhíu mày.",
+]
+negative_cases = [
+  "Bà liếc sang ông.",
+  "Bà thấy ông đứng ở cửa.",
+  "Ông ừ một tiếng.",
+  "Con đường quay về làng.",
+]
+
+[[rule]]
+id = "THOAI_003"
+title = "Nhiều lượt thoại quá dài"
+error_code = "THOAI-003"
+severity = "observe"
+kind = "density"
+text_parts = ["dialogue"]
+check_type = "long_dialogue_turn"
+threshold = 3
+threshold_unit = "per_chapter"
+advice = "Nhiều lượt thoại dài trên 60 tiếng."
+fix_hint = "Người này nói dài và đủ ý như viết ra giấy. Bỏ chữ đệm, chữ lặp, hoặc cho người kia chen vào giữa. Vế nói vì sao giận, vì sao khuyên, sợ điều gì, tự hào điều gì thì giữ, để sang lượt sau cũng được. Đang kể chuyện, dặn dò thì để nguyên."
+bad_example = "“Anh không trách em, anh chỉ tiếc là em không nói sớm để hai đứa cùng tính, chứ bây giờ thì muộn mất rồi, mà nếu…”"
+good_example = "“Anh không trách em. Anh chỉ tiếc là em không nói sớm.”"
+positive_cases = [
+  "“Ngày ấy bà với ông gánh muối từ dưới biển lên, đi bộ ba ngày hai đêm, chân phồng hết cả, mà tới chợ thì mưa, muối chảy ròng ròng, ông ngồi khóc, bà bảo thôi, còn người còn của, về làm lại, thế mà rồi cũng qua được, nuôi được cả năm đứa bố chú cháu ăn học tới nơi tới chốn đấy, cháu ạ.”\n\n“Anh không trách em, anh chỉ tiếc là em không nói sớm để hai đứa cùng tính, chứ bây giờ thì muộn mất rồi.” Dũng đứng lên. “Nhà thì đã bán, giấy tờ thì đã ký, tiền thì đã đưa cho người ta, giờ có muốn lấy lại cũng không được, mà em cứ im như thế thì anh biết đường nào mà lần cho ra đầu ra đuôi hả em.”\n\n“Lương thì tháng nào cũng trả chậm, việc thì cứ dồn lên đầu mấy đứa mới vào, hỏi thì bảo cố thêm một quý nữa, mà quý nữa rồi lại quý nữa, tôi có mẹ già phải nuôi, có con nhỏ phải gửi, tôi không ngồi đây chờ cái quý nữa của các ông mãi được đâu, thôi tôi xin phép, từ mai tôi không tới nữa.”\n\n“Ngày ấy bà với ông gánh muối từ dưới biển lên, đi bộ ba ngày hai đêm, chân phồng hết cả, mà tới chợ thì mưa, muối chảy ròng ròng, ông ngồi khóc, bà bảo thôi, còn người còn của, về làm lại, thế mà rồi cũng qua được, nuôi được cả năm đứa bố chú cháu ăn học tới nơi tới chốn đấy, cháu ạ.”\n\n“Anh không trách em, anh chỉ tiếc là em không nói sớm để hai đứa cùng tính, chứ bây giờ thì muộn mất rồi.” Dũng đứng lên. “Nhà thì đã bán, giấy tờ thì đã ký, tiền thì đã đưa cho người ta, giờ có muốn lấy lại cũng không được, mà em cứ im như thế thì anh biết đường nào mà lần cho ra đầu ra đuôi hả em.”\n\n“Lương thì tháng nào cũng trả chậm, việc thì cứ dồn lên đầu mấy đứa mới vào, hỏi thì bảo cố thêm một quý nữa, mà quý nữa rồi lại quý nữa, tôi có mẹ già phải nuôi, có con nhỏ phải gửi, tôi không ngồi đây chờ cái quý nữa của các ông mãi được đâu, thôi tôi xin phép, từ mai tôi không tới nữa.”",
+  "“Lương thì tháng nào cũng trả chậm, việc thì cứ dồn lên đầu mấy đứa mới vào, hỏi thì bảo cố thêm một quý nữa, mà quý nữa rồi lại quý nữa, tôi có mẹ già phải nuôi, có con nhỏ phải gửi, tôi không ngồi đây chờ cái quý nữa của các ông mãi được đâu, thôi tôi xin phép, từ mai tôi không tới nữa.”\n\n“Anh không trách em, anh chỉ tiếc là em không nói sớm để hai đứa cùng tính, chứ bây giờ thì muộn mất rồi.” Dũng đứng lên. “Nhà thì đã bán, giấy tờ thì đã ký, tiền thì đã đưa cho người ta, giờ có muốn lấy lại cũng không được, mà em cứ im như thế thì anh biết đường nào mà lần cho ra đầu ra đuôi hả em.”\n\n“Ngày ấy bà với ông gánh muối từ dưới biển lên, đi bộ ba ngày hai đêm, chân phồng hết cả, mà tới chợ thì mưa, muối chảy ròng ròng, ông ngồi khóc, bà bảo thôi, còn người còn của, về làm lại, thế mà rồi cũng qua được, nuôi được cả năm đứa bố chú cháu ăn học tới nơi tới chốn đấy, cháu ạ.”\n\n“Lương thì tháng nào cũng trả chậm, việc thì cứ dồn lên đầu mấy đứa mới vào, hỏi thì bảo cố thêm một quý nữa, mà quý nữa rồi lại quý nữa, tôi có mẹ già phải nuôi, có con nhỏ phải gửi, tôi không ngồi đây chờ cái quý nữa của các ông mãi được đâu, thôi tôi xin phép, từ mai tôi không tới nữa.”\n\n“Anh không trách em, anh chỉ tiếc là em không nói sớm để hai đứa cùng tính, chứ bây giờ thì muộn mất rồi.” Dũng đứng lên. “Nhà thì đã bán, giấy tờ thì đã ký, tiền thì đã đưa cho người ta, giờ có muốn lấy lại cũng không được, mà em cứ im như thế thì anh biết đường nào mà lần cho ra đầu ra đuôi hả em.”\n\n“Ngày ấy bà với ông gánh muối từ dưới biển lên, đi bộ ba ngày hai đêm, chân phồng hết cả, mà tới chợ thì mưa, muối chảy ròng ròng, ông ngồi khóc, bà bảo thôi, còn người còn của, về làm lại, thế mà rồi cũng qua được, nuôi được cả năm đứa bố chú cháu ăn học tới nơi tới chốn đấy, cháu ạ.”",
+]
+negative_cases = [
+  "“Ngày ấy bà với ông gánh muối từ dưới biển lên, đi bộ ba ngày hai đêm, chân phồng hết cả, mà tới chợ thì mưa, muối chảy ròng ròng, ông ngồi khóc, bà bảo thôi, còn người còn của, về làm lại, thế mà rồi cũng qua được, nuôi được cả năm đứa bố chú cháu ăn học tới nơi tới chốn đấy, cháu ạ.”",
+  "“Đi đi, muộn rồi.”",
+  "“Khuya rồi đấy.” Bà vuốt tóc nó. “Bố mày ngày xưa cũng thế.”",
+  "Ông kể mãi chuyện gánh muối, từ lúc ở biển lên tới lúc mưa trôi sạch cả gánh.",
+]
+
+[[rule]]
+id = "NHIP_DUNG"
+title = "Nhân vật dừng lại một chút quá nhiều lần"
+error_code = "NHIP-DUNG"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "pause_beat"
+threshold = 2
+threshold_unit = "per_chapter"
+advice = "Nhân vật dừng lại một chút quá nhiều lần: khựng, một nhịp, vài giây."
+fix_hint = "Giữ một hai lần có nghĩa, còn lại kể luôn việc kế tiếp."
+bad_example = "Bà Tư khựng lại. Anh im lặng vài giây. Cô dừng một nhịp rồi nói."
+good_example = "Bà Tư đứng lại. Cô nói luôn."
+positive_cases = [
+  "Bà Tư khựng lại. Anh im lặng vài giây. Cô dừng một nhịp rồi nói.",
+  "Cô dừng một nhịp rồi nói. Anh im lặng vài giây. Bà Tư khựng lại.",
+  "Bà Tư khựng lại. Anh im lặng vài giây. Cô dừng một nhịp rồi nói. Bà Tư khựng lại. Anh im lặng vài giây. Cô dừng một nhịp rồi nói.",
+]
+negative_cases = [
+  "Bà Tư khựng lại.",
+  "Bà đợi một lúc.",
+  "Hồi lâu ông mới đáp.",
+  "Mặt trống rung thêm một nhịp.",
+]
+
+[[rule]]
+id = "MUI"
+title = "Tả mùi quá nhiều lần"
+error_code = "MUI"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "phrase_density"
+phrases = ["mùi"]
+exceptions = ["rau mùi", "mùi soa", "mùi tàu"]
+threshold = 4
+threshold_unit = "per_chapter"
+advice = "Mùi được tả quá nhiều lần."
+fix_hint = "Giữ một hai mùi mà người trong cảnh phải để ý."
+bad_example = "Bếp có mùi khói, mùi hành, mùi mắm. Áo ông ám mùi thuốc lào, ngoài sân thoảng mùi rơm."
+good_example = "Áo ông ám mùi thuốc lào."
+positive_cases = [
+  "Mùi hành phi bay ra tận ngõ. Áo ông ám mùi thuốc lào. Bếp có mùi khói. Mùi hành phi bay ra tận ngõ. Áo ông ám mùi thuốc lào. Bếp có mùi khói.",
+  "Bếp có mùi khói. Áo ông ám mùi thuốc lào. Mùi hành phi bay ra tận ngõ. Bếp có mùi khói. Áo ông ám mùi thuốc lào. Mùi hành phi bay ra tận ngõ.",
+]
+negative_cases = [
+  "Mùi hành phi bay ra tận ngõ.",
+  "Bà hái nắm rau mùi.",
+  "Cô gấp khăn mùi soa.",
+  "Gió đưa hương lúa vào.",
+]
+
+[[rule]]
+id = "CHU_QUEN_TAY"
+title = "Mấy chữ AI hay dùng như \"phắt\", \"vệt\", \"khoảng sân\""
+error_code = "CHU-QUEN-TAY"
+severity = "observe"
+kind = "density"
+text_parts = ["narration"]
+check_type = "habit_words"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Mấy chữ quen tay lặp quá dày trong một chương."
+fix_hint = "Giữ chỗ đắt nhất. Chỗ khác bỏ hẳn chữ ấy, hoặc nói bằng chữ thường: khoảng sân là sân, vệt nắng là nắng, quay phắt lại là quay lại, đúng lúc ấy thì kể luôn việc mới tới. Đừng thay bằng một chữ lạ hơn."
+bad_example = "Nó quay phắt lại. Ông cũng đứng phắt dậy, nhìn vệt nước trên sàn."
+good_example = "Nó quay lại. Ông cũng đứng dậy, nhìn chỗ nước trên sàn."
+positive_cases = [
+  "Nó quay phắt lại. Hiền nhìn ra khoảng sân tối. Đúng lúc ấy, cửa mở. Bà xếp gọn mấy cái bát. Nó quay phắt lại. Hiền nhìn ra khoảng sân tối. Đúng lúc ấy, cửa mở. Bà xếp gọn mấy cái bát.",
+  "Bà xếp gọn mấy cái bát. Đúng lúc ấy, cửa mở. Hiền nhìn ra khoảng sân tối. Nó quay phắt lại. Bà xếp gọn mấy cái bát. Đúng lúc ấy, cửa mở. Hiền nhìn ra khoảng sân tối. Nó quay phắt lại.",
+]
+negative_cases = [
+  "Nó quay phắt lại.",
+  "Nó quay lại.",
+  "Mưa khoảng ba ngày.",
+  "Lúc ấy bà đã ngủ.",
+]

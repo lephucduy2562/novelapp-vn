@@ -1,0 +1,36 @@
+[connection]
+first_token_timeout_s = 120   # chờ ký tự đầu tiên tối đa (giây)
+stream_gap_timeout_s = 60     # chờ giữa hai đoạn stream tối đa (giây)
+retry_count = 1               # số lần thử lại khi gặp lỗi tạm thời
+
+[defaults]
+chat_model = ""               # tên model trong [[model]] bên dưới
+fallback_model = ""           # để trống nếu không có
+embedding_model = ""          # tên model embedding trong [[model]] bên dưới
+
+# Tùy chọn: đặt model mặc định riêng cho từng vai (tên model phải khai báo trong [[model]]).
+# Thứ tự chọn khi chạy một vai: role_models của preset -> [defaults.role_models] -> chat_model.
+# Ví dụ phân tầng Q138, Q167 (11), Q177 (tự điền tên model thật của bạn theo [[model]]):
+# [defaults.role_models]
+# outline = "model-hydrogen"
+# hint_select = "model-flash"
+# summarize = "model-hydrogen"
+# quick_chat = "model-flash"
+# brief = "model-hydrogen"
+# update_state = "model-hydrogen"
+# consolidate = "model-hydrogen"
+# plan_unit = "model-hydrogen"
+# card_suggest = "model-hydrogen"
+# draft = "model-argon"
+# refine = "model-argon"
+
+[[provider]]
+name = "gemini"               # tên định danh nhà cung cấp
+kind = "openai_compatible"    # kiểu giao thức API
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"  # địa chỉ gốc của API
+api_key = ""                  # KHÔNG điền ở file mẫu này
+
+[[model]]
+name = ""                     # tên model gửi lên API
+provider = "gemini"           # tên nhà cung cấp tương ứng ở trên
+max_output_tokens = 8192      # giới hạn số token trả về tối đa

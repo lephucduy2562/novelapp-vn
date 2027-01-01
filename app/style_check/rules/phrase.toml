@@ -1,0 +1,343 @@
+# Bộ luật kiểm văn GĐ5 5.1 — cụm cố định (07 §2 và các luật phrase v0).
+
+[[rule]]
+id = "SAO_001"
+title = "Chữ \"đặc quánh\", \"bao trùm\", \"nhuốm màu\" lặp nhiều"
+error_code = "SAO-001"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["đặc quánh", "ken đặc", "sực nức", "bao trùm", "nhuốm màu"]
+threshold = 2
+count_scope = "group"
+advice = "Chữ quen tay lặp."
+fix_hint = "Dùng chữ thường: đặc, dày, thơm."
+bad_example = "Khói đặc quánh trong bếp, bóng tối cũng đặc quánh, mùi hành sực nức khắp nhà."
+good_example = "Khói đầy bếp, nhà tối, thơm mùi hành."
+positive_cases = [
+  "Bóng tối đặc quánh. Mùi hoa sực nức. Màn sương bao trùm thung lũng.",
+  "Màn sương bao trùm thung lũng. Mùi hoa sực nức. Bóng tối đặc quánh.",
+  "Bóng tối đặc quánh. Mùi hoa sực nức. Màn sương bao trùm thung lũng. Bóng tối đặc quánh. Mùi hoa sực nức. Màn sương bao trùm thung lũng.",
+]
+negative_cases = [
+  "Bóng tối đặc quánh.",
+  "Nồi cháo bốc khói nghi ngút.",
+  "Con đường len lỏi giữa hai rặng tre.",
+  "Cháo đặc quá.",
+]
+
+[[rule]]
+id = "SAO_004"
+title = "Tả ngoại hình theo khuôn"
+error_code = "SAO-004"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "bàn tay chai sần",
+  "khuôn mặt khắc khổ",
+  "râu hùm hàm én",
+  "dáng người cao gầy",
+  "mái tóc điểm bạc",
+  "đôi vai gầy",
+]
+threshold_unit = "per_chapter"
+count_scope = "group"
+advice = "Tả người bằng cụm có sẵn."
+fix_hint = "Tả một nét của riêng người này, hoặc bỏ. Đừng thay bằng một cụm tả người khác."
+bad_example = "Bàn tay chai sần của ông đặt lên đôi vai gầy của con."
+good_example = "Ông đặt tay lên vai con."
+positive_cases = [
+  "Đôi vai gầy của bà run lên.",
+  "Người đàn ông có dáng người cao gầy bước vào.",
+  "Bàn tay chai sần đón lấy bát nước.",
+]
+negative_cases = [
+  "Bà gầy hẳn đi sau trận ốm.",
+  "Tay ông có vết chai ở ngón cái.",
+  "Anh cao, phải cúi đầu qua cửa.",
+  "Ông có mái tóc bạc nhiều, vẫn cặm cụi chẻ từng sợi lạt.",
+]
+
+[[rule]]
+id = "CAM_003"
+title = "Phản ứng cơ thể cường điệu"
+error_code = "CAM-003"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "tim đập thình thịch",
+  "mặt cắt không còn giọt máu",
+  "chết lặng",
+  "chết trân",
+  "lạnh sống lưng",
+  "nổi da gà",
+  "máu như đông lại",
+  "nghẹt thở",
+  "tim như ngừng đập",
+  "tim thắt lại",
+]
+threshold = 1
+threshold_unit = "per_chapter"
+count_scope = "group"
+advice = "Phản ứng cơ thể cường điệu."
+fix_hint = "Hạ xuống đúng mức của việc đang xảy ra, hoặc bỏ."
+bad_example = "Cô thấy lạnh sống lưng, tim đập thình thịch, mặt cắt không còn giọt máu."
+good_example = "Cô sợ, đứng nép vào sau cửa."
+positive_cases = [
+  "Tim đập thình thịch, cô nép vào cửa. Cả nhà chết lặng. Nghe tiếng ấy, nó nổi da gà.",
+  "Nghe tiếng ấy, nó nổi da gà. Cả nhà chết lặng. Tim đập thình thịch, cô nép vào cửa.",
+  "Tim đập thình thịch, cô nép vào cửa. Cả nhà chết lặng. Nghe tiếng ấy, nó nổi da gà. Tim đập thình thịch, cô nép vào cửa. Cả nhà chết lặng. Nghe tiếng ấy, nó nổi da gà.",
+]
+negative_cases = [
+  "Tim đập thình thịch, cô nép vào cửa.",
+  "Cô sợ, nép vào cửa.",
+  "Cả nhà lặng đi.",
+  "Con gà nổi cáu mổ vào tay nó.",
+]
+
+[[rule]]
+id = "NHIP_009_BLOCK"
+title = "\"Hơn thế nữa\", \"bên cạnh đó\" mở đầu câu"
+error_code = "NHIP-009"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "hơn thế nữa",
+  "bên cạnh đó",
+  "mặt khác",
+  "thật vậy",
+  "có thể nói",
+  "tóm lại",
+  "nhìn chung",
+  "trên thực tế",
+]
+exceptions = ["bên cạnh đó là", "bên cạnh đó có"]
+sentence_start_only = true
+advice = "Từ nối kiểu bài luận ở đầu câu."
+fix_hint = "Bỏ từ nối; hai câu đứng cạnh nhau là đủ hiểu."
+bad_example = "Hơn thế nữa, anh còn quên khóa cửa sau."
+good_example = "Anh còn quên khóa cửa sau."
+positive_cases = [
+  "Hơn thế nữa, ông còn là thầy thuốc.",
+  "Bên cạnh đó, bà còn nuôi lợn.",
+  "Tóm lại, chẳng ai chịu đi.",
+]
+negative_cases = [
+  "Bên cạnh đó là cái chum sành.",
+  "Bên cạnh đó có một cây khế.",
+  "Bà ngồi bên cạnh ông.",
+  "“Hơn thế nữa, chúng ta không còn nhiều thời gian.” anh nói.",
+]
+
+[[rule]]
+id = "NHIP_009_OBSERVE"
+title = "\"Tuy nhiên\", \"vì vậy\" mở đầu câu nhiều lần"
+error_code = "NHIP-009"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["tuy nhiên", "thế nhưng", "do đó", "vì vậy"]
+sentence_start_only = true
+threshold = 1
+threshold_unit = "per_chapter"
+count_scope = "group"
+advice = "\"Tuy nhiên\", \"thế nhưng\" mở câu nhiều lần."
+fix_hint = "Bỏ từ nối, hoặc dùng \"nhưng\", \"mà\"."
+bad_example = "Tuy nhiên, mọi việc không suôn sẻ. Thế nhưng cô vẫn thử."
+good_example = "Mọi việc không suôn sẻ, nhưng cô vẫn thử."
+positive_cases = [
+  "Tuy nhiên, ông Bá không chịu. Thế nhưng chẳng ai ra mở cửa. Vì vậy cô ở lại.",
+  "Vì vậy cô ở lại. Thế nhưng chẳng ai ra mở cửa. Tuy nhiên, ông Bá không chịu.",
+  "Tuy nhiên, ông Bá không chịu. Thế nhưng chẳng ai ra mở cửa. Vì vậy cô ở lại. Tuy nhiên, ông Bá không chịu. Thế nhưng chẳng ai ra mở cửa. Vì vậy cô ở lại.",
+]
+negative_cases = [
+  "Tuy nhiên, ông Bá không chịu.",
+  "Nhưng chẳng ai ra mở cửa.",
+  "Ông Bá thì không chịu.",
+  "Thế là cô ở lại.",
+]
+
+[[rule]]
+id = "NGKE_005"
+title = "Người kể nhắc tới chính câu chuyện"
+error_code = "NGKE-005"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "câu chuyện của chúng ta",
+  "như đã kể",
+]
+advice = "Lời kể phá vỡ bức tường thứ tư khi nhắc trực tiếp tới câu chuyện đang kể."
+fix_hint = "Bỏ câu"
+bad_example = "Như đã kể, hắn vốn không phải người dễ bỏ cuộc."
+good_example = "Hắn vốn không phải người dễ bỏ cuộc."
+positive_cases = [
+  "Như đã kể, hắn vốn không phải người dễ bỏ cuộc.",
+  "Đến đây, câu chuyện của chúng ta mới thực sự bắt đầu.",
+]
+negative_cases = [
+  "Khán giả vỗ tay rào rào khi tấm màn nhung khép lại.",
+  "Người đọc mảnh giấy cũ khẽ nhíu mày rồi đặt xuống bàn.",
+]
+
+[[rule]]
+id = "BS_04"
+title = "Chữ \"tột cùng\", \"vô bờ\""
+error_code = "BS-04"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = [
+  "tột cùng",
+  "tột độ",
+  "cùng cực",
+  "vô bờ",
+  "khôn nguôi",
+  "khôn tả",
+  "khôn xiết",
+  "tận cùng của nỗi",
+  "tận cùng của sự",
+]
+threshold_unit = "per_chapter"
+count_scope = "group"
+advice = "Chữ đẩy cảm xúc tới tột mức."
+fix_hint = "Bỏ chữ đẩy mức, câu vẫn đủ. Giữ khi cảnh thật ở mức ấy."
+bad_example = "Cô buồn tột cùng, nỗi nhớ thương vô bờ."
+good_example = "Cô buồn, cô nhớ nhà."
+positive_cases = [
+  "Nỗi nhớ khôn nguôi theo ông về quê.",
+  "Bà mừng khôn xiết. Nỗi nhớ khôn nguôi theo ông về quê. Nó sợ hãi tột độ.",
+  "Nó sợ hãi tột độ. Nỗi nhớ khôn nguôi theo ông về quê. Bà mừng khôn xiết.",
+]
+negative_cases = [
+  "Bà mừng khôn xiết.",
+  "Bà mừng lắm.",
+  "Cánh đồng không thấy bờ.",
+  "Nhớ con, bà chẳng ngủ.",
+]
+
+[[rule]]
+id = "BS_05"
+title = "Chữ \"khô khốc\", \"rõ mồn một\""
+error_code = "BS-05"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["khô khốc", "rõ mồn một"]
+exceptions = ["họng khô khốc", "miệng khô khốc", "môi khô khốc"]
+advice = "Chữ quen tay \"khô khốc\", \"rõ mồn một\"."
+fix_hint = "Thường bỏ hẳn được. Cần thì tả đúng tiếng ấy: khàn, giòn, cộc, rè."
+bad_example = "Then cửa cạch một tiếng khô khốc, tiếng dép nghe rõ mồn một."
+good_example = "Then cửa cạch một tiếng, rồi tới tiếng dép."
+positive_cases = [
+  "Then cửa cạch một tiếng khô khốc.",
+  "Tiếng ho khô khốc vọng từ buồng trong.",
+  "Từng chữ hiện ra rõ mồn một.",
+]
+negative_cases = [
+  "Cổ họng khô khốc, bà với cốc nước.",
+  "Đất ruộng khô nẻ.",
+  "Tiếng bà nghe rõ lắm.",
+  "Hắn bật cười ngắn ngủn rồi quay lưng bỏ đi.",
+]
+
+[[rule]]
+id = "DAU_004_BLOCK"
+title = "Dấu câu viết lặp \"!!\", \"??\""
+error_code = "DAU-004"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+punctuation_mode = true
+phrases = ["!!", "??", "……"]
+advice = "Lạm dụng dấu câu lặp (!!, ??, ……) trong lời kể."
+fix_hint = "Một dấu là đủ"
+bad_example = "Cánh cửa bỗng bật tung giữa đêm tối!!"
+good_example = "Cánh cửa bỗng bật tung giữa đêm tối!"
+positive_cases = [
+  "Cánh cửa bỗng bật tung giữa đêm tối!!",
+  "Chuyện gì đang xảy ra thế này?? Không ai đáp……",
+]
+negative_cases = [
+  "Cánh cửa bỗng bật tung giữa đêm tối!",
+  "“Thật sao??” cậu reo lên. *Chắc chắn rồi!!*",
+]
+
+[[rule]]
+id = "RG_01_BLOCK"
+title = "\"Nói cách khác\", \"phải nói rằng\""
+error_code = "RG-01"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["nói cách khác", "nói một cách khác", "phải nói rằng"]
+advice = "Nói lại điều vừa nói."
+fix_hint = "Bỏ; nói một lần cho đúng."
+bad_example = "Nói cách khác, ông ấy không muốn cho ai vào vườn."
+good_example = "Ông ấy không muốn cho ai vào vườn."
+positive_cases = [
+  "Nói cách khác, ông đã thua.",
+  "Phải nói rằng bà nấu khéo.",
+  "Nói một cách khác, nhà này hết tiền.",
+]
+negative_cases = [
+  "Ông là thầy, hay nói đúng hơn là người dạy vỡ lòng.",
+  "Bà nói cách nấu canh.",
+  "Nó nói khác rồi.",
+  "“Nói cách khác, anh vẫn chưa đồng ý.” Minh nhắc lại.",
+]
+
+[[rule]]
+id = "RG_06"
+title = "Chữ \"bất giác\", \"vô thức\""
+error_code = "RG-06"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["bất giác", "vô thức", "trong vô thức", "theo bản năng"]
+threshold = 1
+threshold_unit = "per_chapter"
+count_scope = "group"
+advice = "\"Bất giác\", \"vô thức\" lặp."
+fix_hint = "Bỏ chữ ấy. Giữ khi người trong cảnh thật sự không biết mình đang làm."
+bad_example = "Cô bất giác lùi lại, tay vô thức nắm vạt áo."
+good_example = "Cô lùi lại, tay nắm vạt áo."
+positive_cases = [
+  "Bà bất giác quay lại. Anh vô thức sờ túi áo. Nó lùi lại theo bản năng.",
+  "Nó lùi lại theo bản năng. Anh vô thức sờ túi áo. Bà bất giác quay lại.",
+  "Bà bất giác quay lại. Anh vô thức sờ túi áo. Nó lùi lại theo bản năng. Bà bất giác quay lại. Anh vô thức sờ túi áo. Nó lùi lại theo bản năng.",
+]
+negative_cases = [
+  "Bà bất giác quay lại.",
+  "Bà quay lại.",
+  "Bản năng làm mẹ mạnh lắm.",
+  "Anh sờ túi áo tìm chìa khóa.",
+]
+
+[[rule]]
+id = "CLCH008"
+title = "\"Nở một nụ cười\""
+error_code = "V0"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["nở một nụ cười"]
+advice = "\"Nở một nụ cười\"."
+fix_hint = "Viết \"cười\", thêm một chữ nếu cần: cười gượng, cười trừ. Đừng thay bằng khóe môi, khóe miệng."
+bad_example = "Bà chủ quán nở một nụ cười thân thiện."
+good_example = "Bà chủ quán cười, mời khách vào."
+positive_cases = [
+  "Bác Lực nở một nụ cười.",
+  "Cô gượng nở một nụ cười.",
+  "Ông cụ nở một nụ cười móm mém.",
+]
+negative_cases = [
+  "Bác Lực cười.",
+  "Hoa gạo nở đỏ bến sông.",
+  "Nụ cười của mẹ hiền lắm.",
+  "Bà chủ quán cười, xởi lởi mời khách vào.",
+]

@@ -1,0 +1,68 @@
+# Nhật ký thay đổi lời dặn
+
+Mỗi lần sửa một file trong thư mục này: tăng số ở dòng phiên bản của file đó và thêm một dòng vào cuối danh sách dưới đây, dạng:
+- dd/mm/yyyy · <tên file> · phiên bản <số> · <sửa gì, vì sao>
+
+## Danh sách
+- 14/11/2026 · outline.md · phiên bản 1 · Lời dặn vai lập dàn ý chương (outline), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §1.
+- 14/11/2026 · situation_tags.toml · phiên bản 1 · Danh sách đóng 17 nhãn hoàn cảnh cho mỗi cảnh, chép nguyên văn từ 04_NHAN_VAT.md §5.1.
+- 14/11/2026 · setting_clauses.toml · phiên bản 1 · Bảng mệnh đề ghép câu dặn bối cảnh, chép nguyên văn từ 06_SO_TAY_VAN_PHONG.md phần C.
+- 15/11/2026 · draft.md · phiên bản 1 · Lời dặn vai viết chương (draft), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §3.
+- 15/11/2026 · style_core.md · phiên bản 1 · Lõi văn phong dùng cho vai viết chương, chép nguyên văn từ 06_SO_TAY_VAN_PHONG.md phần A.
+- 15/11/2026 · summarize.md · phiên bản 1 · Lời dặn vai ghi biên niên (summarize), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §6.
+- 16/11/2026 · card_suggest.md · phiên bản 1 · Lời dặn công cụ Đề xuất thẻ (card_suggest), chép nguyên văn dòng 491–513 từ 08_LOI_DAN_CAC_VAI.md §10.
+- 16/11/2026 · card_suggest.md · phiên bản 2 · Sửa dòng 16: cho phép AI viết lại đủ và khớp các ô tác giả đã viết (giữ ý) thay vì bỏ qua.
+- 16/11/2026 · update_state.md · phiên bản 1 · Lời dặn vai cập nhật sổ nhân vật (update_state), chép nguyên văn từ mục P2 nhiệm vụ GD6-NV05.
+- 17/11/2026 · draft.md · phiên bản 2 · Lời dặn vai viết bản 2, chép nguyên văn dòng 173–212 từ 08_LOI_DAN_CAC_VAI.md §3 (Q142, Q148).
+- 17/11/2026 · brief.md · phiên bản 1 · Lời dặn vai bản giao cảnh (brief), chép nguyên văn dòng 94–163 từ 08_LOI_DAN_CAC_VAI.md §2 (Q149, Q159).
+- 18/11/2026 · summarize.md · phiên bản 2 · Thêm bước 7 và khóa speakers (người nói từng lời thoại), chép nguyên văn dòng 366–388 từ 08_LOI_DAN_CAC_VAI.md §6 (Q135 (3)).
+- 18/11/2026 · outline.md · phiên bản 3 · Chương là một đoạn giữa truyện dài; ends_on là lát cắt giữa lúc truyện đang diễn ra, chép nguyên văn dòng 25–79 từ 08_LOI_DAN_CAC_VAI.md §1 (Q164).
+- 18/11/2026 · draft.md · phiên bản 3 · Thêm mục "CHƯƠNG NÀY NẰM Ở ĐÂU", đổi câu mở đầu và câu nhiệm vụ, chép nguyên văn dòng 181–223 và 229 từ 08_LOI_DAN_CAC_VAI.md §3 (Q164).
+- 18/11/2026 · style_core.md · phiên bản 2 · Điều 7: hết cảnh và hết chương ở điều đang diễn ra, truyện còn tiếp; chép nguyên văn dòng 19–36 từ 06_SO_TAY_VAN_PHONG.md phần A (Q164).
+- 18/11/2026 · summary_phrases.toml · phiên bản 1 · Danh sách cụm tóm tắt cho cảnh báo K12 (ends_on của dàn ý), Chủ dự án chọn 18/11 (Q164).
+- 19/11/2026 · summarize.md · phiên bản 3 · Người biết lén: bước 3 tách người nghe lỏm, nhìn trộm, tình cờ thấy ra khóa hidden_witnesses, chép nguyên văn dòng 379–401 từ 08_LOI_DAN_CAC_VAI.md §6 (Q167 (5)).
+- 19/11/2026 · brief.md · phiên bản 2 · Bỏ câu ngôi toàn tri ở điều 1, chép nguyên văn dòng 98–167 từ 08_LOI_DAN_CAC_VAI.md §2 (Q167 (9)).
+- 20/11/2026 · brief.md · phiên bản 3 · Danh sách cấm lộ chỉ để tránh, không chép vào bản giao (kể cả tên gọi), chép nguyên văn từ phien-ban-cu/brief_v3.md (Q171 (2f)).
+- 20/11/2026 · outline.md · phiên bản 4 · Nhịp mở / nhịp chốt (mode, setup, wants, outcome, aim thay text, turn), khuôn người mới, nhãn sự thật mới, gap_months / gap_years; chép nguyên văn dòng 27–91 từ 08_LOI_DAN_CAC_VAI.md §1 (Q172).
+- 20/11/2026 · brief.md · phiên bản 4 · beats_plan (diễn biến nhịp mở, đường tới kết quả nhịp chốt), ends_on; chép nguyên văn dòng 114–190 từ 08_LOI_DAN_CAC_VAI.md §2 (Q172).
+- 21/11/2026 · update_state.md · phiên bản 2 · Khối "Thẻ nhân vật có mặt" (thẻ lõi người có mặt, cùng hàm thẻ với brief); đề xuất đổi lõi so với chữ đang có ở thẻ; chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §7 (Q167 (3)).
+- 23/11/2026 · plan_unit.md · phiên bản 1 · Lời dặn vai đề xuất chia hồi, chia chặng (plan_unit), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §9 (Q179).
+- 23/11/2026 · plan_unit.md · phiên bản 2 · Bỏ kế hoạch đổi bốn bậc; thêm đọc bối cảnh, sự thật theo dõi; mạch ngầm có gốc, loại, twist; chia chặng hồi đang viết: không còn hợp, sửa hồi (Q180, Q181).
+- 23/11/2026 · consolidate.md · phiên bản 1 · Lời dặn vai gộp hồi (consolidate), chép nguyên văn từ mục 5 P3 GD7_NV11_consolidate.md.
+- 23/11/2026 · consolidate_arc.md · phiên bản 1 · Lời dặn vai gộp arc (consolidate_arc), chép nguyên văn từ mục 5 P3 GD7_NV11_consolidate.md.
+- 24/11/2026 · outline.md · phiên bản 5 · Cảnh song song (điều 16, khóa scenes[].anchor, cách gieo parallel_scene), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §1 (GĐ7 7.13).
+- 24/11/2026 · brief.md · phiên bản 5 · Khóa beats_plan[].basis, nhận nguyên văn Định hướng của tác giả, luật cảnh song song và sự thật cho người đọc biết trước, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §2 (GĐ7 7.13).
+- 25/11/2026 · outline.md · phiên bản 6 · Bỏ công tắc và câu định hướng xin ở điều 16, một người điểm nhìn chính, điều 9 đặt tên thứ mới bằng lời thường, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §1 (Q185, L43, GĐ7 7.14).
+- 28/11/2026 · outline.md · phiên bản 7 · Bỏ nhãn hoàn cảnh: bỏ câu gắn situation_tags ở điều 10 và khóa situation_tags trong JSON, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §1 (Q191 (6), GĐ7 F1).
+- 28/11/2026 · plan_unit.md · phiên bản 3 · Chữ "thẻ" đổi thành "hồ sơ" khớp khối Nhân vật chính theo cấu hình năm mảng, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §9 (Q196, GĐ7 F1).
+- 29/11/2026 · card_suggest.md · phiên bản 3 · Vai thiết kế nhân vật (phân luồng, lọc chất liệu gây lặp, phác vốn sống, chống mặc định, ba hướng cộng khung mỏng), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §10 (Q191–Q194, GĐ7 F3).
+- 29/11/2026 · brief.md · phiên bản 6 · Hồ sơ năm mảng, thẻ đôi, bốn việc của brief (presence, who, past, pressure, outward thay trait_in_scene, grasp, looks chép nguyên văn), bỏ thống kê ống kính, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §2 (GĐ7 F4).
+- 29/11/2026 · draft.md · phiên bản 4 · Vai viết nhận phần hồ sơ nguyên văn và thẻ đôi, thêm giải thích các nhãn mới của khuôn 3.1 và bỏ Nét trong cảnh, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §3 (GĐ7 F4).
+- 29/11/2026 · summarize.md · phiên bản 4 · Thêm bước 8 và khóa character_traces (dấu vết hành xử), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §6 (GĐ7 F5).
+- 29/11/2026 · update_state.md · phiên bản 3 · Hồ sơ nhân vật có mặt năm mảng, attr_key thêm world_knowhow, quan hệ bỏ warmth dùng note thái độ riêng và bond_proposals, luật core_change_proposals viết lại, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §7 (GĐ7 F5).
+- 29/11/2026 · consolidate.md · phiên bản 2 · Nâng Con người lúc này khoảng 800 ký tự, thêm khối Người vừa được nâng hạng và khóa core_drafts, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §8 (GĐ7 F5).
+- 29/11/2026 · consolidate_arc.md · phiên bản 2 · Chép nguyên văn khung gộp arc từ 08_LOI_DAN_CAC_VAI.md §8 để đồng bộ lần rà F5 (GĐ7 F5).
+- 01/12/2026 · brief.md · phiên bản 7 · Điều 3a thêm việc gọt câu lộ bí mật khỏi phần luôn gửi và khóa withheld trong JSON, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §2 (Q199, GĐ7 7.16d).
+- 03/12/2026 · refine.md · phiên bản 3 · Lời dặn vai sửa văn cả chương (refine), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §5 (GĐ5 5.3).
+- 03/12/2026 · style_handbook.md · phiên bản 3 · Sổ tay văn phong cho vai sửa (sáu chỗ chèn ví dụ), chép nguyên văn từ 06_SO_TAY_VAN_PHONG.md phần B (GĐ5 5.3).
+- 13/12/2026 · refine.md · phiên bản 4 · Khối Chỗ máy đã đánh dấu gom theo luật và thêm nhãn [chỉ nhắc], chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §5 (GĐ5 5.8).
+- 13/12/2026 · refine_patch.md · phiên bản 1 · Lời dặn vai sửa văn chế độ vá (refine_unit = patch), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §5b (GĐ5 5.8).
+- 15/12/2026 · summarize.md · phiên bản 5 · Thêm bước 9 và khóa hard_facts (chi tiết cứng), chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §6 (D299, Q225, GĐ5 5.9).
+- 15/12/2026 · update_state.md · phiên bản 4 · Thêm when cho location/body và horizon cho câu hỏi bỏ ngỏ, chép nguyên văn từ 08_LOI_DAN_CAC_VAI.md §7 (D085, D283, Q225, GĐ5 5.9).
+- 23/12/2026 · setting_clauses.toml · phiên bản 2 · Viết lại câu dặn theo bốn câu bối cảnh, thêm bảng ghép và năm điều đặc biệt, chép nguyên văn từ gd8d/DE_XUAT_BOI_CANH.md phần 3 (Q253, GĐ8d 8d.0).
+- 23/12/2026 · story_questions.md · phiên bản 4 · Lời dặn vai hỏi ý tác giả, chép nguyên văn từ gd8d/story_questions.md; ba bản trước chỉ dùng khi thử (GĐ8d 8d.2).
+- 23/12/2026 · story_directions.md · phiên bản 4 · Lời dặn vai đưa ba hướng truyện, chép nguyên văn từ gd8d/story_directions.md; ba bản trước chỉ dùng khi thử (GĐ8d 8d.2).
+- 23/12/2026 · setting_suggest.md · phiên bản 8 · Lời dặn vai gợi ý bối cảnh, chép nguyên văn từ gd8d/setting_suggest.md; bảy bản trước chỉ dùng khi thử (GĐ8d 8d.3).
+- 23/12/2026 · outline.md · phiên bản 8 · Thêm điều 17 và khóa lore_ids ở mỗi cảnh: chọn mục thế giới mà cảnh cần; điều 8 thêm điều đổi sau hồi. Chép nguyên văn từ gd8d/THIET_KE_MUC_THE_GIOI.md mục 4 và 8 (Q261, Q262, GĐ8d 8d.4b).
+- 23/12/2026 · brief.md · phiên bản 8 · Phần LUẬT thêm câu về khối "Thông tin thế giới cho chương này", chép nguyên văn từ gd8d/THIET_KE_MUC_THE_GIOI.md mục 4 (Q261, GĐ8d 8d.4b).
+- 23/12/2026 · draft.md · phiên bản 5 · Phần "CÁCH ĐỌC PHẦN ĐƯỢC GIAO" thêm câu về thông tin thế giới chỉ để lộ khi người trong cảnh chạm tới, chép nguyên văn từ gd8d/THIET_KE_MUC_THE_GIOI.md mục 4 (Q254 (3), Q261, GĐ8d 8d.4b).
+- 23/12/2026 · setting_suggest.md · phiên bản 9 · Câu về sức mạnh kể tên các bậc; mỗi bậc chục chương đầu chạm tới là một mục riêng; mỗi mục đọc riêng vẫn hiểu. Chép nguyên văn từ gd8d/setting_suggest.md (Q261, GĐ8d 8d.4b).
+- 23/12/2026 · story_directions.md · phiên bản 5 · Mỗi người có thêm khóa later cho chuyện dự định về sau; about và hai ô quan hệ chỉ ghi điều đã có ngay trước chương đầu. Chép nguyên văn từ gd8d/story_directions.md (Q264, GĐ8d 8d.4c).
+- 23/12/2026 · setting_suggest.md · phiên bản 10 · Khả năng lúc truyện mở đầu chưa ai có thì câu fact và mỗi mục nói về nó mở đầu bằng việc ấy. Chép nguyên văn từ gd8d/setting_suggest.md (Q264, GĐ8d 8d.4c).
+- 24/12/2026 · story_directions.md · phiên bản 6 · about một đến hai câu, có chuyện đã qua; việc bắt đầu từ chương đầu thì viết là đang định làm; viết thẳng về người ấy, đừng nhắc tới truyện hay chương. Chép nguyên văn từ gd8d/story_directions.md (Q264, GĐ8d 8d.4c, thiết kế mục 7).
+- 01/01/2027 · brief.md · phiên bản 9 · Thêm một luật: nhắc tới ai thì dùng tên hoặc chữ người kể vẫn gọi, để lời kể không gọi nhân vật bằng chữ xưng hô trong thoại (Q286, GD9_THU_GOP vòng hai phần 1).
+- 01/01/2027 · draft.md · phiên bản 6 · Dòng "Xưng hô": chữ trong bảng chỉ dùng trong lời nói của nhân vật (Q286, GD9_THU_GOP vòng hai phần 1).
+- 01/01/2027 · summarize.md · phiên bản 6 · Thêm bước 10, cùng luật gọi người như brief.md (Q286, GD9_THU_GOP vòng hai phần 1).
+- 01/01/2027 · update_state.md · phiên bản 5 · Thêm cùng luật gọi người như brief.md (Q286, GD9_THU_GOP vòng hai phần 1).
+- 01/01/2027 · style_handbook.md · phiên bản 4 · Sửa 12 dòng, thêm một dòng: giữ chữ nối và ý nghĩ khi gọt, bớt tiếng đẩy mức và cử chỉ đệm, loại từ "cái", câu đầu chương có người (Q286, GD9_THU_GOP vòng hai phần 2).
+- 01/01/2027 · draft.md · phiên bản 7 · Dòng "Xưng hô": chỉ áp cho ngôi thứ ba, và cho phép cả trong ý nghĩ trực tiếp (Q286, KIEM_VAN_PHONG_Q286 lỗi N2).

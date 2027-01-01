@@ -1,0 +1,73 @@
+# Bộ luật kiểm văn GĐ5 5.1 — luật theo vị trí trong chương (07 §7 và 3 luật document v0).
+
+[[rule]]
+id = "BS_13"
+title = "Mở chương bằng mốc giờ"
+error_code = "BS-13"
+severity = "observe"
+kind = "position"
+text_parts = ["narration"]
+check_type = "chapter_opening_time"
+advice = "Mở đầu chương công thức bằng mốc thời gian cứng."
+fix_hint = "Mở bằng việc; mốc giờ lồng vào sau"
+bad_example = "Sáng hôm sau, Mai thu dọn hành lý từ sớm."
+good_example = "Mai thu dọn hành lý từ lúc trời còn chưa sáng hẳn."
+positive_cases = [
+  "Sáng hôm sau, Mai thu dọn hành lý từ sớm.",
+  "Ba ngày sau, đoàn người mới tới bến sông.",
+]
+negative_cases = [
+  "Mai thức dậy từ lúc trời sáng mờ, kịp nhìn đồng hồ điểm sáu giờ trước khi ra sân.",
+  "Bữa cơm sáng dọn lên lúc bảy giờ kém mười.",
+]
+
+[[rule]]
+id = "KHUON_006"
+title = "Cuối chương tổng kết hoặc hẹn trước"
+error_code = "KHUON-006"
+severity = "observe"
+kind = "position"
+text_parts = ["narration"]
+check_type = "closing_words"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Đoạn cuối chương tổng kết hoặc hẹn trước tương lai."
+fix_hint = "Thử cắt, dừng ở việc hay lời nói cụ thể đứng ngay trước."
+bad_example = "Bà cài then rồi đi nằm. Vậy là một ngày nữa khép lại, ngày mai sẽ là một khởi đầu mới."
+good_example = "Bà cài then rồi đi nằm."
+positive_cases = [
+  "Hóa ra bình yên giản dị thế thôi.",
+  "Vậy là một ngày nữa khép lại.",
+  "Ngày mai sẽ là một khởi đầu mới.",
+]
+negative_cases = [
+  "Bà cài then rồi đi nằm.",
+  "Con chó sủa mấy tiếng rồi thôi.",
+  "Hai anh em ngồi chờ tàu.",
+  "Bữa cơm kết thúc, ông Tính ngồi lặng châm điếu thuốc bên hiên.",
+]
+
+[[rule]]
+id = "THOAI_002"
+title = "Người kể giảng lại lời vừa nói"
+error_code = "THOAI-002"
+severity = "observe"
+kind = "position"
+text_parts = ["narration"]
+check_type = "speech_comment"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Người kể giảng lại lời thoại vừa nói."
+fix_hint = "Bỏ câu này; đi sang việc người nghe làm."
+bad_example = "“Mai em đi.” Câu nói của Hải khiến cả nhà lặng đi."
+good_example = "“Mai em đi.” Cả nhà lặng đi."
+positive_cases = [
+  "Câu hỏi ấy như cái đinh đóng vào mặt bàn.",
+  "Câu nói của Hải khiến cả nhà lặng đi.",
+  "Lời nói tựa gáo nước lạnh.",
+]
+negative_cases = [
+  "Hải hỏi lại câu ấy.",
+  "Câu hỏi khó quá, Hải chịu.",
+  "Lời ru mẹ làm tan cơn ấm ức.",
+]

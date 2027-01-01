@@ -1,0 +1,28 @@
+# Bộ luật kiểm văn GĐ5 5.1 — lặp trong chương (07 §6).
+# Lưu ý: CAM-005 liên chương và luật tiếng động lặp thuộc nhiệm vụ 5.2.
+
+[[rule]]
+id = "NHIP_005_NGRAM"
+title = "Gọi đủ tên một món đồ nhiều lần"
+error_code = "NHIP-005"
+severity = "observe"
+kind = "repeat"
+text_parts = ["narration"]
+check_type = "repeated_full_name"
+threshold = 0
+threshold_unit = "per_chapter"
+advice = "Gọi đủ tên một món đồ, kèm lời tả, từ ba lần."
+fix_hint = "Tả đủ một lần. Các lần sau gọi gọn: cái quạt, thanh kiếm."
+bad_example = "Bà cầm cái quạt nan rách mép. Bà gấp cái quạt nan rách mép. Rồi bà bỏ quên cái quạt nan rách mép."
+good_example = "Bà cầm cái quạt nan rách mép. Bà gấp quạt lại, rồi bỏ quên trên chõng."
+positive_cases = [
+  "Bà cầm cái quạt nan rách mép. Bà gấp cái quạt nan rách mép. Rồi bà bỏ quên cái quạt nan rách mép.",
+  "Hắn rút thanh kiếm gỗ bọc sắt. Thanh kiếm gỗ bọc sắt nặng trịch. Hắn hạ thanh kiếm gỗ bọc sắt xuống.",
+  "Trên bàn có chiếc đồng hồ quả quýt. Ông nhặt chiếc đồng hồ quả quýt. Chiếc đồng hồ quả quýt đã chết máy.",
+]
+negative_cases = [
+  "Bà cầm cái quạt. Bà gấp cái quạt. Rồi bà bỏ quên cái quạt.",
+  "Nhà nợ một trăm năm mươi đồng. Ông nhẩm một trăm năm mươi đồng. Bà cầm một trăm năm mươi đồng ra chợ.",
+  "Bà cầm cái quạt nan rách mép. Rồi bà bỏ quên cái quạt nan rách mép.",
+  "“Ánh nắng chiều vàng rực đẹp quá! Ánh nắng chiều vàng rực thật đấy! Lại ánh nắng chiều vàng rực kìa!”",
+]

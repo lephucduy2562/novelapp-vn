@@ -1,0 +1,220 @@
+# Bộ luật kiểm văn GĐ5 5.1 — hai nhóm từ đứng gần nhau trong một câu (07 §4).
+# Miễn chung cho bảng này: "môi trường", "môi giới" không tính là mỏ neo "môi".
+
+[[rule]]
+id = "SAO_002"
+title = "Tả mắt, ánh nhìn theo khuôn"
+error_code = "SAO-002"
+severity = "observe"
+kind = "cooccur"
+text_parts = ["narration"]
+anchors = ["ánh mắt", "đôi mắt", "đáy mắt", "ánh nhìn", "cái nhìn", "tia nhìn"]
+companions = [
+  "sắc",
+  "lạnh",
+  "lóe",
+  "thoáng",
+  "sâu thẳm",
+  "thăm thẳm",
+  "phức tạp",
+  "khó hiểu",
+  "như dao",
+  "xoáy",
+  "tối lại",
+  "sáng lên",
+  "lướt qua",
+]
+window = 6
+threshold = 2
+threshold_unit = "per_chapter"
+advice = "Tả mắt, ánh nhìn theo khuôn."
+fix_hint = "Viết người ấy nhìn ai, nhìn gì; bỏ lời tả ánh mắt."
+bad_example = "Ánh mắt ông sắc lại. Đôi mắt cô thoáng buồn. Cái nhìn lạnh như thép."
+good_example = "Ông nhìn cô. Cô quay đi."
+positive_cases = [
+  "Ánh mắt ông sắc lại. Đôi mắt cô thoáng buồn. Cái nhìn lạnh như thép.",
+  "Cái nhìn lạnh như thép. Đôi mắt cô thoáng buồn. Ánh mắt ông sắc lại.",
+  "Ánh mắt ông sắc lại. Đôi mắt cô thoáng buồn. Cái nhìn lạnh như thép. Ánh mắt ông sắc lại. Đôi mắt cô thoáng buồn. Cái nhìn lạnh như thép.",
+]
+negative_cases = [
+  "Ánh mắt ông sắc lại.",
+  "Ông nhìn con đò.",
+  "Mắt bà kém rồi.",
+  "Cô nhắm mắt ngủ.",
+]
+
+[[rule]]
+id = "SAO_005"
+title = "Tả im lặng, không khí theo khuôn"
+error_code = "SAO-005"
+severity = "observe"
+kind = "cooccur"
+text_parts = ["narration"]
+anchors = [
+  "im lặng",
+  "yên lặng",
+  "tĩnh lặng",
+  "không gian",
+  "không khí",
+  "khoảng lặng",
+]
+companions = [
+  "bao trùm",
+  "đặc quánh",
+  "nặng nề",
+  "ngột ngạt",
+  "chết chóc",
+  "tuyệt đối",
+  "đáng sợ",
+  "phăng phắc",
+  "kéo dài",
+  "như tờ",
+]
+window = 5
+threshold = 1
+threshold_unit = "per_chapter"
+advice = "Tả im lặng, không khí theo khuôn."
+fix_hint = "Kể thẳng là không ai nói gì, hoặc bỏ. Đừng thêm tiếng đồng hồ, tiếng gió để lấp vào."
+bad_example = "Sự im lặng bao trùm căn phòng, không khí trở nên ngột ngạt."
+good_example = "Trong phòng không ai nói gì."
+positive_cases = [
+  "Không khí trong phòng đặc quánh. Sự im lặng bao trùm gian nhà. Khoảng lặng kéo dài giữa hai người.",
+  "Khoảng lặng kéo dài giữa hai người. Sự im lặng bao trùm gian nhà. Không khí trong phòng đặc quánh.",
+  "Không khí trong phòng đặc quánh. Sự im lặng bao trùm gian nhà. Khoảng lặng kéo dài giữa hai người. Không khí trong phòng đặc quánh. Sự im lặng bao trùm gian nhà. Khoảng lặng kéo dài giữa hai người.",
+]
+negative_cases = [
+  "Không khí trong phòng đặc quánh.",
+  "Không ai nói gì.",
+  "Không khí ngoài đồng mát rượi.",
+  "Hai mẹ con im lặng ăn cơm.",
+]
+
+[[rule]]
+id = "CAM_002_COOCCUR"
+title = "Cử chỉ tay, môi, nụ cười theo khuôn"
+aliases = ["CLCH004"]
+error_code = "CAM-002"
+severity = "observe"
+kind = "cooccur"
+text_parts = ["narration"]
+anchors = [
+  "khóe môi",
+  "khóe miệng",
+  "môi",
+  "nụ cười",
+  "tiếng thở dài",
+  "bàn tay",
+  "nắm tay",
+  "móng tay",
+]
+companions = [
+  "nhếch",
+  "cong",
+  "mím",
+  "khẽ",
+  "thở dài",
+  "siết chặt",
+  "nắm chặt",
+  "run rẩy",
+  "bấm",
+  "găm",
+]
+window = 4
+threshold = 3
+threshold_unit = "per_chapter"
+advice = "Cử chỉ tay, môi, nụ cười theo khuôn."
+fix_hint = "Bỏ hẳn cử chỉ nếu câu trước hoặc lời nói đã cho thấy tâm trạng. Đừng thay bằng một cử chỉ khác hay một món đồ khác."
+bad_example = "Khóe môi anh khẽ nhếch, cô mím chặt môi, bàn tay ông siết chặt quai túi, móng tay găm vào lòng bàn tay."
+good_example = "Anh cười. Cô không đáp."
+positive_cases = [
+  "Khóe môi anh nhếch lên. Cô mím chặt môi. Bàn tay ông siết chặt quai túi. Khóe môi anh nhếch lên. Cô mím chặt môi. Bàn tay ông siết chặt quai túi.",
+  "Bàn tay ông siết chặt quai túi. Cô mím chặt môi. Khóe môi anh nhếch lên. Bàn tay ông siết chặt quai túi. Cô mím chặt môi. Khóe môi anh nhếch lên.",
+  "Khóe môi anh nhếch lên, cô mím môi, bàn tay siết chặt và móng tay bấm vào da thịt.",
+]
+negative_cases = [
+  "Khóe môi anh nhếch lên.",
+  "Cô cười.",
+  "Ông đưa tay đón cái nón.",
+  "Bà lau tay vào vạt áo.",
+]
+
+[[rule]]
+id = "RG_03_MEMORY"
+title = "Ký ức \"ùa về\""
+error_code = "RG-03"
+severity = "observe"
+kind = "cooccur"
+text_parts = ["narration"]
+anchors = [
+  "ký ức",
+  "kỷ niệm",
+  "hồi ức",
+  "quá khứ",
+  "những năm tháng",
+]
+companions = [
+  "ùa về",
+  "tràn về",
+  "hiện về",
+  "dội về",
+  "sống lại",
+]
+window = 5
+threshold = 0 # ngưỡng tạm
+threshold_unit = "per_chapter"
+advice = "Khuôn mở cửa hồi tưởng \"ký ức/kỷ niệm ùa về\"."
+fix_hint = "Vào thẳng cảnh cũ bằng một chi tiết gợi nhớ có trong cảnh"
+bad_example = "Nhìn chiếc bàn cũ, ký ức tuổi thơ bỗng ùa về trong tâm trí anh."
+good_example = "Vết mực tím trên góc bàn gỗ vẫn còn hệt như mùa hè năm lớp năm."
+positive_cases = [
+  "Nhìn chiếc bàn cũ, ký ức tuổi thơ bỗng ùa về trong tâm trí anh.",
+  "Nghe tiếng trống trường, bao kỷ niệm xưa lại tràn về.",
+]
+negative_cases = [
+  "Vết mực tím trên góc bàn gỗ vẫn còn hệt như mùa hè năm lớp năm.",
+  "Cô nhớ lại hồi nhỏ mình thường ngồi ở góc bàn này.",
+]
+
+[[rule]]
+id = "GIONG_NOI"
+title = "Tả giọng nói quá nhiều lần"
+error_code = "SAO-003"
+severity = "observe"
+kind = "cooccur"
+text_parts = ["narration"]
+check_type = "voice_description"
+patterns = [
+  "{nói | hỏi | đáp | cất | lên tiếng} <0..3> {bằng một giọng | bằng giọng | giọng} <1..4>",
+]
+anchors = ["giọng", "giọng nói", "hơi thở", "tiếng nói"]
+companions = [
+  "trầm",
+  "khàn",
+  "đanh",
+  "lạnh",
+  "run run",
+  "nghẹn",
+  "gằn",
+  "dứt khoát",
+  "trầm thấp",
+  "trầm xuống",
+  "khàn đặc",
+]
+window = 4
+threshold = 2
+threshold_unit = "per_chapter"
+advice = "Lời kể tả giọng nói quá nhiều lần."
+fix_hint = "Bỏ lời tả giọng khi câu nói đã cho thấy. Chỉ giữ khi giọng trái với lời, hoặc người nghe để ý tới nó. Đừng đổi sang tả tay hay mắt."
+bad_example = "“Đi thôi,” anh nói bằng giọng dứt khoát. “Đợi đã,” cô đáp, giọng nghẹn lại. Giọng ông trầm xuống."
+good_example = "“Đi thôi,” anh nói. “Đợi đã,” cô níu tay áo anh."
+positive_cases = [
+  "Ông Tám nói, giọng trầm xuống. “Thôi.” Chị đáp bằng giọng dứt khoát. Giọng bà nghẹn lại.",
+  "Giọng bà nghẹn lại. “Thôi.” Chị đáp bằng giọng dứt khoát. Ông Tám nói, giọng trầm xuống.",
+  "Ông Tám nói, giọng trầm xuống. “Thôi.” Chị đáp bằng giọng dứt khoát. Giọng bà nghẹn lại. Ông Tám nói, giọng trầm xuống. “Thôi.” Chị đáp bằng giọng dứt khoát. Giọng bà nghẹn lại.",
+]
+negative_cases = [
+  "Ông Tám nói, giọng trầm xuống.",
+  "Ông Tám nói nhỏ.",
+  "Bà nói giọng Huế.",
+  "Tiếng còi tàu xa dần.",
+]

@@ -1,0 +1,368 @@
+{
+  "format_version": 1,
+  "calendar_note": "Ngày truyện 1 = thứ Bảy 06/09/2025 (dương lịch). Ngày truyện đếm bằng số như hiện nay; GĐ7 đổi sang lớp lịch.",
+  "book": {
+    "title": "Quán nhỏ đầu ngõ",
+    "description": "Truyện đời thường hiện đại ở Hà Nội về hai người trẻ cùng giữ một tiệm sửa sách cũ."
+  },
+  "setting_profile": {
+    "cultural_sphere": "vn_indigenous",
+    "temporal_era": "contemporary_modern",
+    "world_rule_mode": "mundane_realistic",
+    "narrative_pov": "third_limited",
+    "pov_character": "Minh Anh"
+  },
+  "character": [
+    {
+      "name": "Minh Anh",
+      "aliases": ["Anh"],
+      "gender": "female",
+      "age": 26,
+      "generation": "young_adult",
+      "tier": "main",
+      "core_json": {
+        "identity": "Minh Anh, gọi thân là Anh, thợ đóng sách thủ công 26 tuổi, mới thuê gian nhà cấp bốn cuối ngõ mở xưởng tự lập.",
+        "knowledge_voice": "Cô thành thạo khâu gáy, bồi giấy thủ công và giữ sổ thu chi rành mạch bằng chứng từ, nhưng chưa sành xoay xở vốn liếng kinh doanh. Cô nói ngắn, rõ ý, ít dùng từ hoa mỹ; khi ngượng thường đùa nhẹ để lảng sang việc khác. Thường nhận làm giúp người quen kể cả khi mệt vì sợ mất chữ tín, trừ phi việc đó làm trễ đơn đã hẹn; bị bắt lỗi trước đông người thường im lặng mở sổ đối chiếu hơn là cãi to tiếng; khi được đề nghị vay tiền riêng thường khéo từ chối, trừ phi chuyển thành hợp đồng gia công có kỳ hạn trả rõ ràng.",
+        "inner_nature": "Cô dồn tâm giữ xưởng đóng sách tự nuôi mình mà không phải bán bộ dụng cụ kỷ vật của ông ngoại. Giữa việc giữ thể diện độc lập và nhận sự giúp đỡ, cô thường chọn tự gánh trước tiên; sợ nhất cảnh xưởng đứt hợp đồng phải đóng cửa. Cô coi giữ lời hứa và quý trọng món đồ làm bằng tay là lẽ sống, tự thấy mình tháo vát cứng cỏi nhưng nết cứng đầu khi túng thiếu dễ tự ôm hết việc khó khiến người muốn giúp thấy bị gạt ra ngoài.",
+        "appearance": "Gương mặt trái xoan, gò má hơi ửng khi vội, lúc tập trung soi đường chỉ thường khẽ mím môi. Hay mặc áo sơ mi vải thô xắn tay đến khuỷu và đeo tạp dề vải bố dính vết keo trắng.",
+        "backstory": "Lớn lên nhìn ông ngoại cặm cụi bên bàn ép sách, cô giữ trọn bộ dụng cụ mộc mạc ông để lại làm nghề nối nghiệp."
+      },
+      "dialogue_color_slot": 1
+    },
+    {
+      "name": "Quốc Tuấn",
+      "aliases": ["Tuấn"],
+      "gender": "male",
+      "age": 28,
+      "generation": "young_adult",
+      "tier": "support",
+      "core_json": {
+        "identity": "Quốc Tuấn, hay gọi Tuấn, nhân viên thiết kế sách 28 tuổi ở dãy tập thể đối diện ngõ, đang theo dự án in sách ảnh đường phố.",
+        "knowledge_voice": "Anh rành in ấn, chọn giấy bìa và đo khổ gáy sách, ăn nói chậm rãi, hay hỏi lại cho chắc ý trước khi kết luận. Khi bàn việc làm ăn ở nơi có người lạ đứng cạnh, anh thường ghi vắn tắt ra giấy đưa tận tay hơn là nói to, trừ phi chỉ hỏi thăm chuyện vặt.",
+        "inner_nature": "Anh mong tìm được xưởng gia công tin cậy cho tập sách ảnh đầu tay. Giữ thái độ chừng mực giữa công việc và tình hàng xóm, ngại gây lời ra tiếng vào cho người khác nhưng đôi lúc quá dè dặt khiến lời đề nghị nghe như phép thử.",
+        "appearance": "Dáng người thanh mảnh cao vừa, hay ôm cặp vải đựng bản in thử và mặc áo sơ mi giản dị lúc sang xưởng.",
+        "backstory": "Từng vài lần lỡ hẹn với các nhà in lớn nên cẩn trọng chọn cộng sự làm việc trực tiếp."
+      },
+      "dialogue_color_slot": 2
+    },
+    {
+      "name": "Bà Lan",
+      "aliases": [],
+      "gender": "female",
+      "age": 62,
+      "generation": "elderly",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Chủ tiệm tạp hóa đầu ngõ 62 tuổi, đang trông quầy thối tiền lẻ và nắm từng hộ thuê nhà suốt hai chục năm; dáng người quen mắt sau quầy kính cũ, nói năng nhỏ nhẹ hay hạ giọng rỉ tai tin khu phố."
+      }
+    }
+  ],
+  "chapter": [
+    {
+      "number": 1,
+      "title": "Mưa rào đầu ngõ",
+      "chapter_summary": "Sáng ngày thứ nhất, Minh Anh dọn xưởng đóng sách trong gian nhà cuối ngõ thì Quốc Tuấn ghé vào trú mưa và nhờ khâu lại gáy một cuốn sách mẫu đã sờn chỉ. Minh Anh nhận làm giúp ngay nhưng từ chối tiền công, khiến cả hai giữ thái độ dè dặt với nhau. Chiều tối cùng ngày, Minh Anh ra cửa hàng tạp hóa đầu ngõ mua thêm dây dù và hồ dán, nghe Bà Lan kể rằng khu nhà cũ sắp có người tới hỏi thuê lại toàn bộ tầng trệt, làm cô lo ngay ngáy về tiền đặt cọc.",
+      "one_line": "Minh Anh gặp Quốc Tuấn trong cơn mưa sáng và nghe Bà Lan báo tin chủ nhà sắp đổi người thuê.",
+      "hanging": "Minh Anh trở về xưởng với nỗi lo chưa biết xoay đâu ra tiền giữ hợp đồng thuê nhà.",
+      "scene": [
+        {
+          "text": "Mưa rào đổ xuống mái tôn xưởng đóng sách ngay lúc Minh Anh vừa bày xong chồng giấy bồi lên bàn gỗ. Quốc Tuấn gõ nhẹ vào cánh cửa gỗ khép hờ, tay ôm chiếc cặp vải sũng nước ở mép dưới. Anh đặt cuốn sách bìa xám bị bung chỉ lên mặt bàn và hỏi xem cô có nhận khâu lại gáy trong buổi sáng không. Minh Anh cầm kim cong lên soi đường chỉ cũ, gật đầu nhận lời nhưng nhất quyết không lấy tiền công cho lần mở hàng đầu tiên.",
+          "story_day": 1,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Xưởng đóng sách cuối ngõ",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"},
+            {"character": "Quốc Tuấn", "mode": "active"}
+          ],
+          "summary": "Quốc Tuấn ghé xưởng trú mưa và nhờ Minh Anh khâu lại gáy cuốn sách bìa xám.",
+          "story_event": [
+            {
+              "content": "Minh Anh bày chồng giấy bồi lên bàn gỗ chuẩn bị mở xưởng.",
+              "participants": ["Minh Anh"],
+              "kind": "detail",
+              "quote": "Minh Anh vừa bày xong chồng giấy bồi lên bàn gỗ.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Quốc Tuấn gõ cửa xưởng và nhờ khâu lại gáy cuốn sách bìa xám bị bung chỉ.",
+              "participants": ["Quốc Tuấn", "Minh Anh"],
+              "kind": "action",
+              "quote": "Anh đặt cuốn sách bìa xám bị bung chỉ lên mặt bàn và hỏi xem cô có nhận khâu lại gáy trong buổi sáng không.",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Minh Anh nhận khâu sách cho Quốc Tuấn nhưng từ chối tiền công.",
+              "participants": ["Minh Anh", "Quốc Tuấn"],
+              "kind": "decision",
+              "quote": "gật đầu nhận lời nhưng nhất quyết không lấy tiền công cho lần mở hàng đầu tiên.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Chập tối, ngõ nhỏ vẫn còn đọng vũng nước dưới ánh đèn vàng của tiệm tạp hóa. Minh Anh ghé mua hai cuộn dây dù trắng và một lọ hồ dán. Vừa thối tiền lẻ, Bà Lan vừa hạ giọng nhắc cô rằng chủ nhà vừa dẫn một người lạ qua xem cả dãy tầng trệt hồi trưa. Minh Anh đứng lặng bên quầy kính cũ, lòng thắt lại khi nhớ tới tờ hợp đồng thuê ngắn hạn đặt trên bàn.",
+          "story_day": 1,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Tiệm tạp hóa đầu ngõ",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"},
+            {"character": "Bà Lan", "mode": "active"}
+          ],
+          "summary": "Minh Anh mua dây dù ở tiệm tạp hóa và nghe Bà Lan báo tin có người hỏi thuê lại tầng trệt.",
+          "story_event": [
+            {
+              "content": "Minh Anh ghé tiệm tạp hóa mua dây dù trắng và hồ dán.",
+              "participants": ["Minh Anh"],
+              "kind": "action",
+              "quote": "Minh Anh ghé mua hai cuộn dây dù trắng và một lọ hồ dán.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Bà Lan tiết lộ chủ nhà vừa dẫn người lạ tới xem tầng trệt xưởng.",
+              "participants": ["Bà Lan", "Minh Anh"],
+              "kind": "reveal",
+              "quote": "Bà Lan vừa hạ giọng nhắc cô rằng chủ nhà vừa dẫn một người lạ qua xem cả dãy tầng trệt hồi trưa.",
+              "importance": 3,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Cuốn sổ để quên",
+      "chapter_summary": "Chiều ngày thứ hai, Quốc Tuấn quay lại xưởng trả Minh Anh mẩu giấy ghi kích thước gáy sách mà cô vô tình kẹp trong bìa sáng hôm trước, đồng thời hỏi thăm tình hình đơn hàng của xưởng. Tối đến, khi hai người ngồi trên sân thượng dãy tập thể uống trà nóng, Quốc Tuấn ngỏ ý đặt gia công năm mươi cuốn sổ tay cho nhóm thiết kế và ứng trước một phần tiền cọc. Minh Anh thoáng do dự vì ngại nhận ơn, nhưng cuối cùng nhận ra đó là một hợp đồng sòng phẳng.",
+      "one_line": "Quốc Tuấn mang trả giấy đo kích thước và đề nghị đặt gia công năm mươi cuốn sổ tay.",
+      "hanging": "Minh Anh cầm tờ giấy ghi đơn đặt hàng mới, vẫn phân vân chưa ký ngay tối hôm đó.",
+      "scene": [
+        {
+          "text": "Nắng chiều hắt qua khung cửa sổ hẹp, rọi sáng lớp bụi giấy bay lơ lửng trên mặt bàn ép gỗ. Quốc Tuấn bước vào xưởng, đặt lên bàn mẩu giấy kẻ ô mà Minh Anh bỏ quên trong gáy sách hôm qua. Anh nhìn quanh những chồng bìa cứng xếp sát tường, hỏi nhỏ dạo này cô có nhận thêm đơn hàng ngoài không. Minh Anh lau tay vào tạp dề, đáp gọn rằng xưởng vẫn còn trống lịch cả tuần tới.",
+          "story_day": 2,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Xưởng đóng sách cuối ngõ",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"},
+            {"character": "Quốc Tuấn", "mode": "active"}
+          ],
+          "summary": "Quốc Tuấn trả lại mẩu giấy đo kích thước và dò hỏi lịch nhận đơn của xưởng.",
+          "story_event": [
+            {
+              "content": "Quốc Tuấn mang trả mẩu giấy kẻ ô Minh Anh để quên trong gáy sách.",
+              "participants": ["Quốc Tuấn", "Minh Anh"],
+              "kind": "action",
+              "quote": "đặt lên bàn mẩu giấy kẻ ô mà Minh Anh bỏ quên trong gáy sách hôm qua.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Minh Anh thừa nhận xưởng đang trống lịch cả tuần tới.",
+              "participants": ["Minh Anh", "Quốc Tuấn"],
+              "kind": "talk",
+              "quote": "đáp gọn rằng xưởng vẫn còn trống lịch cả tuần tới.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Buổi tối gió thổi mát rượi trên sân thượng khu tập thể cũ, ánh đèn đường hắt lên tán bàng xanh thẫm. Quốc Tuấn rót hai chén trà nhài nóng rồi đẩy sang trước mặt Minh Anh tờ giấy ghi quy cách năm mươi cuốn sổ tay. Anh nói nhóm thiết kế cần gấp vào cuối tháng và đề nghị ứng trước nửa tiền vật tư theo đúng hóa đơn. Minh Anh im lặng nhìn con số ghi rõ ràng dưới dòng chữ ký, lòng dịu xuống một nhịp.",
+          "story_day": 2,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Sân thượng khu tập thể",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"},
+            {"character": "Quốc Tuấn", "mode": "active"}
+          ],
+          "summary": "Quốc Tuấn đề nghị đặt năm mươi cuốn sổ tay kèm tiền ứng vật tư rõ ràng trên sân thượng.",
+          "story_event": [
+            {
+              "content": "Quốc Tuấn rót trà nhài và đưa tờ quy cách đặt năm mươi cuốn sổ tay.",
+              "participants": ["Quốc Tuấn", "Minh Anh"],
+              "kind": "talk",
+              "quote": "đẩy sang trước mặt Minh Anh tờ giấy ghi quy cách năm mươi cuốn sổ tay.",
+              "importance": 3,
+              "pinned": 0
+            },
+            {
+              "content": "Minh Anh lắng lại khi thấy điều khoản ứng tiền vật tư viết rõ ràng như hợp đồng.",
+              "participants": ["Minh Anh"],
+              "kind": "change",
+              "quote": "Minh Anh im lặng nhìn con số ghi rõ ràng dưới dòng chữ ký, lòng dịu xuống một nhịp.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Nếp gấp mới",
+      "chapter_summary": "Mở đầu chương, Minh Anh nhớ lại buổi chiều ngày đầu tiên chuyển đến dọn xưởng khi cô tự tay khuân từng thùng đồ nặng lên bậc thềm mà không dám nhờ ai vì sợ mang tiếng yếu đuối. Trở lại hiện tại sáng ngày thứ tư, Minh Anh mở cửa xưởng đón Quốc Tuấn tới ký giấy đặt cọc đơn sổ tay. Khi Bà Lan đi ngang qua cổng khen mùi trà mới pha thơm phức, Minh Anh mỉm cười nhận ra mình không còn phải gồng mình một mình giữa con ngõ nhỏ nữa.",
+      "one_line": "Nhớ lại buổi đầu tự xoay xở, Minh Anh ký hợp đồng gia công với Quốc Tuấn vào sáng ngày thứ tư.",
+      "hanging": "Cả hai bắt đầu xếp giấy bìa lên bàn cắt cho mẻ sổ đầu tiên.",
+      "scene": [
+        {
+          "text": "Chiều ngày đầu tiên mới dọn tới, sàn gạch xưởng còn phủ lớp bụi vôi trắng xóa sau lần quét dọn vội. Minh Anh một mình khiêng chiếc máy ép sắt qua bậc cửa cao, cổ tay run lên vì nặng mà vẫn cắn môi không gọi ai phụ giúp. Cô tự nhủ chỉ cần giữ được hộp đồ nghề của ông ngoại còn nguyên vẹn là đủ sức bắt đầu lại. Khi đặt máy xuống góc tường, cô lau mồ hôi trán rồi kéo rèm vải che nắng.",
+          "story_day": 1,
+          "is_flashback": 1,
+          "time_of_day": "afternoon",
+          "location": "Xưởng đóng sách cuối ngõ",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"}
+          ],
+          "summary": "Hồi tưởng chiều ngày đầu tiên Minh Anh tự mình khiêng máy ép sắt vào xưởng.",
+          "story_event": [
+            {
+              "content": "Minh Anh tự mình khiêng máy ép sắt qua bậc cửa dù cổ tay run lên.",
+              "participants": ["Minh Anh"],
+              "kind": "action",
+              "quote": "Minh Anh một mình khiêng chiếc máy ép sắt qua bậc cửa cao, cổ tay run lên vì nặng mà vẫn cắn môi không gọi ai phụ giúp.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Minh Anh đặt máy vào góc tường và giữ nguyên hộp đồ nghề của ông ngoại.",
+              "participants": ["Minh Anh"],
+              "kind": "detail",
+              "quote": "Cô tự nhủ chỉ cần giữ được hộp đồ nghề của ông ngoại còn nguyên vẹn là đủ sức bắt đầu lại.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Sáng ngày thứ tư, nắng sớm trải dọc lối đi lát gạch đỏ trước cửa xưởng. Minh Anh đặt ấm trà mới pha lên góc bàn trống, trải tờ hợp đồng gia công năm mươi cuốn sổ tay ra ngay ngắn. Quốc Tuấn ký tên gọn gàng vào ô bên dưới rồi cùng cô kiểm lại xấp giấy bồi đầu tiên. Đúng lúc đó Bà Lan xách giỏ rau đi ngang qua cổng, cười bảo ngõ này lâu lắm mới thấy mùi trà sáng thơm đến thế.",
+          "story_day": 4,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Xưởng đóng sách cuối ngõ",
+          "pov_character": "Minh Anh",
+          "present": [
+            {"character": "Minh Anh", "mode": "active"},
+            {"character": "Quốc Tuấn", "mode": "active"},
+            {"character": "Bà Lan", "mode": "active"}
+          ],
+          "summary": "Minh Anh và Quốc Tuấn ký hợp đồng sổ tay dưới ánh nắng sáng, Bà Lan ghé cổng góp vui.",
+          "story_event": [
+            {
+              "content": "Minh Anh trải tờ hợp đồng gia công năm mươi cuốn sổ tay lên bàn.",
+              "participants": ["Minh Anh"],
+              "kind": "decision",
+              "quote": "trải tờ hợp đồng gia công năm mươi cuốn sổ tay ra ngay ngắn.",
+              "importance": 3,
+              "pinned": 0
+            },
+            {
+              "content": "Quốc Tuấn ký tên và cùng Minh Anh kiểm tra xấp giấy bồi đầu tiên.",
+              "participants": ["Quốc Tuấn", "Minh Anh"],
+              "kind": "action",
+              "quote": "Quốc Tuấn ký tên gọn gàng vào ô bên dưới rồi cùng cô kiểm lại xấp giấy bồi đầu tiên."
+            },
+            {
+              "content": "Bà Lan đi ngang cổng khen mùi trà sáng mới pha.",
+              "participants": ["Bà Lan", "Minh Anh", "Quốc Tuấn"],
+              "kind": "talk",
+              "quote": "Bà Lan xách giỏ rau đi ngang qua cổng, cười bảo ngõ này lâu lắm mới thấy mùi trà sáng thơm đến thế.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "state_row": [
+    {
+      "subject_character": "Minh Anh",
+      "attr_key": "mood",
+      "value": "Nhẹ lòng hơn sau khi chốt đơn hàng đầu tiên, bớt căng thẳng chuyện tiền nhà",
+      "valid_from_day": 4,
+      "from_chapter_number": 3,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Quốc Tuấn",
+      "attr_key": "preoccupation",
+      "value": "Theo sát tiến độ mẻ năm mươi cuốn sổ tay để kịp cuối tháng",
+      "valid_from_day": 2,
+      "from_chapter_number": 2,
+      "pinned": 1
+    }
+  ],
+  "relation": [
+    {
+      "from_character": "Minh Anh",
+      "to_character": "Quốc Tuấn",
+      "bond_role": "Chủ xưởng đóng sách mới — khách đặt hàng sòng phẳng",
+      "note": "Từ dè dặt sang tin tưởng nhau qua công việc sòng phẳng.",
+      "valid_from_day": 4,
+      "from_chapter_number": 3
+    },
+    {
+      "from_character": "Quốc Tuấn",
+      "to_character": "Minh Anh",
+      "bond_role": "Khách đặt sổ tay — chủ xưởng đóng sách thủ công",
+      "note": "Quý sự khéo tay và tính thẳng thắn của Minh Anh.",
+      "valid_from_day": 2,
+      "from_chapter_number": 2
+    }
+  ],
+  "character_pair": [
+    {
+      "first_character": "Minh Anh",
+      "second_character": "Quốc Tuấn",
+      "shared_history": "Quen nhau qua đơn đặt hàng năm mươi cuốn sổ tay thủ công đầu tiên cho tiệm cà phê sách của Quốc Tuấn."
+    }
+  ],
+  "character_goal": [
+    {
+      "character": "Minh Anh",
+      "content": "Tìm đơn hàng đầu tiên đủ tiền giữ xưởng đóng sách qua tháng này.",
+      "status": "achieved",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": 3
+    },
+    {
+      "character": "Quốc Tuấn",
+      "content": "Hoàn thành lô năm mươi cuốn sổ tay mẫu đúng hạn cuối tháng.",
+      "status": "active",
+      "opened_chapter_number": 2,
+      "closed_chapter_number": null
+    }
+  ],
+  "address_term": [
+    {
+      "speaker_character": "Minh Anh",
+      "listener_character": "Quốc Tuấn",
+      "self_term": "em",
+      "listener_term": "anh",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Xưng hô lịch sự trong công việc."
+    },
+    {
+      "speaker_character": "Quốc Tuấn",
+      "listener_character": "Minh Anh",
+      "self_term": "anh",
+      "listener_term": "em",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Gọi thân thiện, giữ khoảng cách vừa phải."
+    }
+  ]
+}

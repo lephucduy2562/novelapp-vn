@@ -1,0 +1,274 @@
+/* ==========================================================================
+   tokens.css — Khai báo font chữ cục bộ (OFL) và biến thiết kế cho hai phông
+   "Giấy dó" (sáng, light) và "Sơn mài" (tối, dark) theo DESIGN.md §3.1
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../fonts/bevietnampro/BeVietnamPro-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('../fonts/literata/Literata%5Bopsz,wght%5D.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('../fonts/literata/Literata-Italic%5Bopsz,wght%5D.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Biến dùng chung cho cả hai phông (chữ, khoảng cách, cỡ chữ) */
+:root {
+  --ui-font: 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-read: 'Literata',Georgia,'Times New Roman',serif;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 48px;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 14px;
+  --t-lg: 16px;
+  --t-xl: 18px;
+  --t-3xl: 30px;
+  --reader-font-size: 18px;
+  --reader-line-height: 1.8;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* Phông sáng: Giấy dó (mặc định) */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --paper: #e6e5dd;
+  --paper-2: #e2dfd3;
+  --card: #ece9df;
+  --raised: #e2dfd3;
+  --ink: #171d1c;
+  --ink-2: #4c5653;
+  --ink-3: #6c6156;
+  --line: rgba(23,29,28,.38);
+  --line-2: rgba(23,29,28,.16);
+  --rule: var(--line);
+  --accent: #a8281c;
+  --accent-hover: #8d1f15;
+  --on-accent: #fff4de;
+  --accent-text: #a8281c;
+  --accent-soft: rgba(168,40,28,.09);
+  /* chữ và nút đặt thẳng lên tranh: trên trời, dưới nước */
+  --drum-ink: #ffe3a6;
+  --drum-ground: #060403;
+  --sky-ink: #141b1b;
+  --sky-ink-2: #2d3734;
+  --water-ink: #fdf5e4;
+  --water-ink-2: #d5e0d2;
+  --water-line: rgba(240,228,200,.55);
+  --water-fill: rgba(5,38,46,.58);
+  --water-shade: rgba(4,38,48,.74);
+  --water-veil: rgba(12,46,54,.96);
+  --sky-shade: rgba(255,244,230,.70);
+  --water-warn: #ffb48e;
+  /* chữ trong hai nửa cánh cửa ở màn Đăng nhập: nửa trên là vật sáng của trời, nửa dưới là bóng của nó */
+  --door-top-ink: #fff3dc;
+  --door-low-ink: #fff3dc;
+  --door-low-warn: #fff3dc;
+  --door-top-fill: rgba(40,4,0,.20);
+  --door-low-fill: rgba(40,4,0,.24);
+  --door-low-btn-ink: #8a1c12;
+  --seal: #b13925;
+  --on-seal: #fdf6ea;
+  --gilt: #c9972b;
+  --danger: #a1262a;
+  --danger-soft: rgba(161,38,42,.10);
+  --ok: #3a6645;
+  --mark-block: #a1262a;
+  --mark-observe: #855a00;
+  --mark-suggest: rgba(168,40,28,.13);
+  --rail: var(--paper-2);
+  --rail-ink: var(--ink);
+  --rail-ink-2: var(--ink-2);
+  --scrim: rgba(33,29,26,.42);
+  --radius: 2px;
+  --radius-sm: 2px;
+  --radius-xs: 2px;
+  --shadow: none;
+  --shadow-pop: 0 14px 40px rgba(0,0,0,.35);
+  --title-weight: 500;
+  --title-ink: var(--ink);
+  --field-bg: transparent;
+  --field-line: var(--line);
+  --btn-line: var(--line);
+  --sp-c1: #b5013d;
+  --sp-c2: #6f5f00;
+  --sp-c3: #005f00;
+  --sp-c4: #0657a9;
+  --sp-c5: #83399a;
+  --sp-c6: #71381b;
+  --sp-c7: #a13f00;
+  --sp-c8: #006a76;
+  /* chữ viết trong truyện, ở trang đọc (app.css) */
+  --bubble-sent: #12464f;
+  --bubble-sent-ink: #f4f1e4;
+  --bubble-got: #d3dedb;
+  --bubble-got-ink: #171d1c;
+  --glass: #0d1c20;
+  --glass-ink: #e6f2ee;
+  --glass-lit: #5fa9a6;
+  --board: #3b2115;
+  --board-lit: #573321;
+  --board-deep: #1b0d07;
+  --board-ink: #f0cf86;
+  --sheet: #f8f6ee;
+  --sheet-ink: #171d1c;
+  --sheet-shade: rgba(23,29,28,.55);
+  --slip: #f7f3e6;
+  --slip-ink: #171d1c;
+  --letter: #f6f1df;
+  --letter-ink: #1f2b4a;
+  --letter-rule: rgba(74,104,140,.26);
+  --letter-margin: rgba(177,57,37,.42);
+  --sun: #b13925;
+  /* mực trên tờ giấy viết: chưa lưu thì còn ướt, AI vừa sửa thì mới (editor.js) */
+  --ink-wet: #1d4a6b;
+  --ink-new: #a8281c;
+}
+
+/* Phông tối: Sơn mài */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c0807;
+  --paper-2: #261812;
+  --card: #1a110d;
+  --raised: #261812;
+  --ink: #f3e4c6;
+  --ink-2: #c9b18a;
+  --ink-3: #948979;
+  --line: rgba(224,178,96,.50);
+  --line-2: rgba(224,178,96,.20);
+  --rule: var(--line);
+  --accent: #a8281c;
+  --accent-hover: #8d1f15;
+  --on-accent: #fff4de;
+  --accent-text: #eebf6a;
+  --accent-soft: rgba(238,191,106,.11);
+  --drum-ink: #ffe3a6;
+  --drum-ground: #060403;
+  --sky-ink: #f7e8c8;
+  --sky-ink-2: #d8bf94;
+  --water-ink: #f4f0de;
+  --water-ink-2: #cdd8cc;
+  --water-line: rgba(236,226,196,.46);
+  --water-fill: rgba(10,22,22,.50);
+  --water-shade: rgba(8,30,38,.68);
+  --water-veil: rgba(9,34,42,.56);
+  --sky-shade: rgba(8,28,36,.82);
+  --water-warn: #ffb9a0;
+  --door-top-ink: #21170f;
+  --door-low-ink: #fffaf0;
+  --door-low-warn: #fffaf0;
+  --door-top-fill: rgba(33,23,15,.10);
+  --door-low-fill: rgba(255,250,240,.12);
+  --door-low-btn-ink: #21170f;
+  --seal: #d8674f;
+  --on-seal: #1c0d09;
+  --gilt: #d6ac55;
+  --pearl: #7cc4b4;
+  --danger: #e58b7c;
+  --danger-soft: rgba(229,139,124,.14);
+  --ok: #8fbf95;
+  --mark-block: #e58b7c;
+  --mark-observe: #e0b04a;
+  --mark-suggest: rgba(238,191,106,.17);
+  --rail: var(--paper-2);
+  --rail-ink: var(--ink);
+  --rail-ink-2: var(--ink-2);
+  --scrim: rgba(0,0,0,.6);
+  --radius: 2px;
+  --radius-sm: 2px;
+  --radius-xs: 2px;
+  --shadow: none;
+  --shadow-pop: 0 14px 40px rgba(0,0,0,.6);
+  --title-weight: 500;
+  --title-ink: var(--ink);
+  --field-bg: transparent;
+  --field-line: var(--line);
+  --btn-line: var(--line);
+  --sp-c1: #ff99c4;
+  --sp-c2: #dfc755;
+  --sp-c3: #6dcf8b;
+  --sp-c4: #81c0f1;
+  --sp-c5: #b68ad5;
+  --sp-c6: #ba9655;
+  --sp-c7: #f8906d;
+  --sp-c8: #52b1a7;
+  --bubble-sent: #14474f;
+  --bubble-sent-ink: #f3ead2;
+  --bubble-got: #46321f;
+  --bubble-got-ink: #f3e4c6;
+  --glass: #0a1619;
+  --glass-ink: #e6f2ee;
+  --glass-lit: #5fa9a6;
+  --board: #3b2115;
+  --board-lit: #5a3623;
+  --board-deep: #0e0603;
+  --board-ink: #f0cf86;
+  --sheet: #cdbb94;
+  --sheet-ink: #2a1a10;
+  --sheet-shade: rgba(0,0,0,.8);
+  --slip: #c8b58c;
+  --slip-ink: #2a1a10;
+  --letter: #d3c197;
+  --letter-ink: #1f2740;
+  --letter-rule: rgba(58,82,116,.3);
+  --letter-margin: rgba(150,40,24,.5);
+  --sun: #d6ac55;
+  --ink-wet: #eebf6a;
+  --ink-new: #ffc76a;
+}

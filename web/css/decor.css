@@ -1,0 +1,291 @@
+/* ==========================================================================
+   decor.css — Chất liệu theo hai phông Giấy dó và Sơn mài: dấu thương hiệu,
+   lớp nổi, tờ giấy mép xé, dấu đã lưu, nét phác và các hoạt ảnh có điều kiện.
+   ========================================================================== */
+
+body {
+  background-color: var(--paper);
+}
+
+/* ==========================================================================
+   Chất liệu thành phần theo phông (DESIGN.md §1, §5, §9)
+   ========================================================================== */
+
+.app-nav {
+  box-shadow: inset -1px 0 0 var(--line-2);
+}
+
+/* Dấu thương hiệu: ô son ở cả hai nền */
+.seal {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 2px var(--accent),inset 0 0 0 3px color-mix(in srgb,var(--on-accent) 75%,transparent);
+}
+
+/* Thông báo nổi Sơn mài */
+[data-theme="dark"] .toast {
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Hộp thoại và ngăn kéo Sơn mài */
+[data-theme="dark"] .modal-panel {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .history-drawer,
+[data-theme="dark"] .context-pack-drawer {
+  border-color: var(--line);
+}
+
+/* Ô "đang chạy" Sơn mài: viền dải màu xoay theo --spin */
+[data-theme="dark"] .run-pill{position:relative;border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--spin,0deg),var(--line),#e9cb80 12%,var(--line) 28%,rgba(124,196,180,.5) 55%,var(--line) 70%) border-box}
+
+/* Khung lựa chọn phông Giấy dó (V4) */
+[data-theme="light"] .theme-choice {
+  border-color: var(--line);
+}
+
+/* Hoạt ảnh: các luật dùng chúng nằm trong khối prefers-reduced-motion bên dưới */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--spin:360deg}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes ink-out{to{opacity:0}}
+@keyframes bloom{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0%))}to{clip-path:circle(150% at var(--vx,50%) var(--vy,0%))}}
+@keyframes save-ring{0%{opacity:.75;scale:.5}100%{opacity:0;scale:1.9}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes live-sheet-in{from{opacity:0;translate:90px 0}}
+
+/* ==========================================================================
+   GĐ8b — Chất liệu, họa tiết và hiệu ứng cho bộ thành phần dùng chung
+   ========================================================================== */
+
+/* Số đếm việc: son ở cả hai nền */
+.count {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 0;
+}
+
+/* Lớp nổi (ô nổi i, menu, hộp thoại, ngăn kéo) */
+[data-theme="dark"] .pop,
+[data-theme="dark"] .dialog,
+[data-theme="dark"] .drawer,
+[data-theme="dark"] .menu {
+  border-color: var(--line);
+}
+
+/* Dấu "đã lưu": mặt trời và mặt trăng đổi chỗ cho nhau theo nền (DESIGN §6) */
+[data-theme="light"] {
+  --save-sun: var(--accent);
+  --save-reflection: #c9a659;
+  --river: var(--ink);
+  --water-mark: #ffd27a;
+  --water-hover-ink: #140b08;
+}
+
+[data-theme="dark"] {
+  --save-sun: #ecdfbd;
+  --save-reflection: #cf3526;
+  --river: #d8a24e;
+  --water-mark: #ffd98f;
+  --water-hover-ink: #0a1616;
+}
+
+/* núi nét phác thu nhỏ thì nhạt đi, nên tăng nét lại cho từng nền */
+.sketch[data-sketch="mountain"] {
+  filter: contrast(1.7);
+}
+
+[data-theme="dark"] .sketch[data-sketch="mountain"] {
+  filter: brightness(2.6);
+}
+
+/* Thanh đáy là mép dưới của tờ giấy, kéo sang phải cho hết trang dù cột chữ hẹp hơn */
+.savebar {
+  box-shadow: 60vw 0 0 var(--card), 0 -1px 0 var(--line), 60vw -1px 0 var(--line), 0 -14px 22px -16px rgba(0,0,0,.35);
+}
+
+/* Tờ giấy che tranh: nền Giấy dó mép xé, nền Sơn mài một vạch vàng mảnh */
+[data-theme="light"] .paper-sheet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 34px;
+  background: var(--card);
+  filter: url(#torn-edge) drop-shadow(0 -7px 12px rgba(0,0,0,.30));
+  clip-path: inset(-40px 0 12px);
+}
+
+[data-theme="dark"] .paper-sheet {
+  background: linear-gradient(#22140e 0, var(--card) 220px);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.45);
+}
+
+/* nền Sơn mài: mép sơn gợn như bờ nước, viền một nét vàng. Vẽ sẵn thành đường, không dùng bộ lọc:
+   bộ lọc chạy hết bề ngang làm lần đầu vào màn khựng hơn 100 ms */
+[data-theme="dark"] .paper-sheet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 10px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='960' height='10'><path d='M0 6.6L10 6.2L20 5.4L30 6.1L40 5.8L50 4.9L60 6L70 7L80 6.9L90 6.4L100 4.4L110 3.8L120 4.8L130 4.5L140 4.6L150 5.4L160 5.6L170 6.4L180 5.9L190 4.4L200 5.1L210 5.8L220 5.2L230 4.5L240 2.9L250 2.3L260 3.2L270 2.8L280 3.2L290 5.2L300 6.3L310 7.2L320 6.9L330 5.5L340 6.3L350 7.3L360 6.9L370 7L380 6.7L390 6.4L400 7L410 5.8L420 5.1L430 6.3L440 6.4L450 5.9L460 4.6L470 2.5L480 2.6L490 3.2L500 2.8L510 3.6L520 4.8L530 5.5L540 6.3L550 5.4L560 4.6L570 6L580 6.2L590 5.7L600 5.2L610 3.9L620 4.1L630 4.7L640 3.9L650 4.8L660 6.5L670 7.1L680 7.4L690 6.1L700 5L710 6.1L720 6.3L730 6L740 6.5L750 6.3L760 6.6L770 6.7L780 5.1L790 5L800 6L810 5.5L820 4.8L830 3.1L840 1.6L850 2.3L860 2.4L870 2.3L880 3.9L890 5.2L900 6.2L910 6.7L920 5.4L930 5.5L940 7L950 6.9L960 6.6V10H0z' fill='%2322140e'/><path d='M0 6.6L10 6.2L20 5.4L30 6.1L40 5.8L50 4.9L60 6L70 7L80 6.9L90 6.4L100 4.4L110 3.8L120 4.8L130 4.5L140 4.6L150 5.4L160 5.6L170 6.4L180 5.9L190 4.4L200 5.1L210 5.8L220 5.2L230 4.5L240 2.9L250 2.3L260 3.2L270 2.8L280 3.2L290 5.2L300 6.3L310 7.2L320 6.9L330 5.5L340 6.3L350 7.3L360 6.9L370 7L380 6.7L390 6.4L400 7L410 5.8L420 5.1L430 6.3L440 6.4L450 5.9L460 4.6L470 2.5L480 2.6L490 3.2L500 2.8L510 3.6L520 4.8L530 5.5L540 6.3L550 5.4L560 4.6L570 6L580 6.2L590 5.7L600 5.2L610 3.9L620 4.1L630 4.7L640 3.9L650 4.8L660 6.5L670 7.1L680 7.4L690 6.1L700 5L710 6.1L720 6.3L730 6L740 6.5L750 6.3L760 6.6L770 6.7L780 5.1L790 5L800 6L810 5.5L820 4.8L830 3.1L840 1.6L850 2.3L860 2.4L870 2.3L880 3.9L890 5.2L900 6.2L910 6.7L920 5.4L930 5.5L940 7L950 6.9L960 6.6' fill='none' stroke='%23b98a3e' stroke-width='1.3' stroke-linejoin='round'/><path d='M0 6.6L10 6.2L20 5.4L30 6.1L40 5.8L50 4.9L60 6L70 7L80 6.9L90 6.4L100 4.4L110 3.8L120 4.8L130 4.5L140 4.6L150 5.4L160 5.6L170 6.4L180 5.9L190 4.4L200 5.1L210 5.8L220 5.2L230 4.5L240 2.9L250 2.3L260 3.2L270 2.8L280 3.2L290 5.2L300 6.3L310 7.2L320 6.9L330 5.5L340 6.3L350 7.3L360 6.9L370 7L380 6.7L390 6.4L400 7L410 5.8L420 5.1L430 6.3L440 6.4L450 5.9L460 4.6L470 2.5L480 2.6L490 3.2L500 2.8L510 3.6L520 4.8L530 5.5L540 6.3L550 5.4L560 4.6L570 6L580 6.2L590 5.7L600 5.2L610 3.9L620 4.1L630 4.7L640 3.9L650 4.8L660 6.5L670 7.1L680 7.4L690 6.1L700 5L710 6.1L720 6.3L730 6L740 6.5L750 6.3L760 6.6L770 6.7L780 5.1L790 5L800 6L810 5.5L820 4.8L830 3.1L840 1.6L850 2.3L860 2.4L870 2.3L880 3.9L890 5.2L900 6.2L910 6.7L920 5.4L930 5.5L940 7L950 6.9L960 6.6' transform='translate(0 2.6)' fill='none' stroke='%23b98a3e' stroke-width='.6' stroke-opacity='.55' stroke-dasharray='46 30 12 72 90 38'/></svg>") 0 0 / 960px 10px repeat-x;
+}
+
+/* hết trang: núi xa rất nhạt ở cuối tờ giấy. Trang viết và màn có thanh nút ở đáy thì không vẽ. */
+[data-strip="on"]:not(:has(.w-screen, .foot-bar, .savebar)) {
+  .paper-sheet::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 1240px);
+    height: 180px;
+    background: var(--foot-scene) right bottom / 1240px 180px no-repeat;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  &[data-foot] .paper-sheet::after {
+    opacity: 1;
+  }
+
+  .main-container {
+    padding-bottom: 104px;
+  }
+}
+
+[data-strip="off"] .paper-sheet::before {
+  display: none;
+}
+
+/* Tờ giấy bên phải của cảnh AI viết: xé mép trái */
+@media (min-width: 901px) {
+  [data-theme="light"] .live-sheet::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -9px;
+    top: -20px;
+    bottom: -20px;
+    width: 34px;
+    background: var(--card);
+    filter: url(#torn-edge) drop-shadow(-8px 0 14px rgba(0,0,0,.34));
+    clip-path: inset(0 12px 0 -40px);
+  }
+
+  [data-theme="dark"] .live-sheet {
+    border-left: 1px solid var(--line);
+    box-shadow: -10px 0 26px rgba(0,0,0,.45);
+  }
+}
+
+/* Hai tờ giấy của Tổng quan nằm trên nước. Mục lục có thể rất dài, nên chỉ xé mép trên và mép
+   dưới bằng hai dải mỏng, không chạy bộ lọc trên cả tờ. */
+.next.on-paper {
+  background: var(--card);
+}
+
+[data-theme="light"] :is(.next.on-paper, .ov-toc) {
+  box-shadow: 0 18px 30px -6px rgba(0,0,0,.38);
+}
+
+[data-theme="light"] :is(.next.on-paper, .ov-toc)::before,
+[data-theme="light"] :is(.next.on-paper, .ov-toc)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: var(--card);
+  filter: url(#torn-edge);
+}
+
+[data-theme="light"] :is(.next.on-paper, .ov-toc)::before {
+  top: -7px;
+}
+
+[data-theme="light"] :is(.next.on-paper, .ov-toc)::after {
+  bottom: -7px;
+}
+
+[data-theme="dark"] :is(.next.on-paper, .ov-toc) {
+  background: linear-gradient(158deg,#2a1710 0,#1a110d 26%,#150d0a 100%);
+  box-shadow: inset 0 0 0 1px var(--line-2),0 20px 50px rgba(0,0,0,.45);
+}
+
+/* chân dung núi của hồi chưa viết là nét phác, tăng nét như ở màn trống */
+.act-h img.is-sketch {
+  filter: contrast(1.7);
+}
+
+[data-theme="dark"] .act-h img.is-sketch {
+  filter: brightness(2.6);
+}
+
+/* Ô lượt viết 6 bước (.run) */
+[data-theme="dark"] .run {
+  background: var(--raised);
+  border-color: var(--line);
+}
+
+@keyframes foot-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* cuộn tới cuối trang thì núi xa hiện dần khỏi sương, theo đúng tay cuộn */
+  [data-motion="on"] .paper-sheet::after {
+    transition: opacity .8s ease-out;
+    animation: foot-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 100%;
+  }
+
+  [data-motion="on"] .save-mark.play .sm-ring{animation:save-ring .9s ease-out}
+
+  /* Ô "đang chạy" chỉ chuyển động khi AI đang làm việc; nút Dừng nằm ngay trong ô */
+  [data-motion="on"][data-theme="dark"] .run-pill.is-running{animation:spin 6s linear infinite}
+  [data-motion="on"] .run-pill.is-running .run-dot{animation:pulse 1.6s ease-in-out infinite}
+  [data-motion="on"] .draft-caret{animation:pulse 1.1s ease-in-out infinite}
+  [data-motion="on"] .live-sheet{animation:live-sheet-in .9s ease-out}
+
+  /* Hộp thoại, ngăn kéo, ô nổi, menu và thông báo nổi: chỉ mờ dần opacity 150ms */
+  [data-motion="on"] .modal-backdrop:not(.hidden),
+  [data-motion="on"] .editor-drawer-scrim:not(.hidden),
+  [data-motion="on"] .history-drawer:not(.hidden),
+  [data-motion="on"] .context-pack-drawer:not(.hidden),
+  [data-motion="on"] .pop:not([hidden]),
+  [data-motion="on"] .menu:not([hidden]),
+  [data-motion="on"] .dialog:not([hidden]),
+  [data-motion="on"] .drawer:not([hidden]),
+  [data-motion="on"] .scrim:not([hidden]),
+  [data-motion="on"] .toast:not(.hidden):not([hidden]){animation:fade-in .15s ease-out both}
+
+  /* Đổi phông: phông mới loang ra từ nút bấm */
+  [data-motion="on"].theme-switching::view-transition-old(root){animation:none;z-index:0}
+  [data-motion="on"].theme-switching::view-transition-new(root){animation:bloom .7s var(--ease) both;z-index:1}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+[data-motion="off"]::view-transition-group(*),
+[data-motion="off"]::view-transition-old(*),
+[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}

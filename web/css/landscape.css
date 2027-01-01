@@ -1,0 +1,68 @@
+/* ==========================================================================
+   landscape.css — Tranh "Non nước" nằm dưới cùng của app (landscape_view.js)
+   Tranh thật và tranh tĩnh chồng đúng lên nhau, mỗi lúc chỉ hiện một.
+   ========================================================================== */
+
+#landscape,
+#landscape-still {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#landscape[hidden],
+#landscape-still[hidden] {
+  display: none;
+}
+
+#landscape.is-replaced {
+  visibility: hidden;
+}
+
+/* Màn dùng cả bức tranh (LandscapeFull): không có tờ giấy, thanh bên trong suốt */
+[data-strip="full"] .paper-sheet {
+  display: none;
+}
+
+[data-strip="full"] .main-container {
+  max-width: none;
+  padding: 0;
+}
+
+/* đang nạp thì để yên bức tranh; quá nửa giây mới hiện khung chờ */
+.app-shell[data-landscape] .main-container > :is(.skel, .skel-shelf) {
+  margin: 120px 40px;
+  animation: landscape-wait .3s .6s both;
+}
+
+@keyframes landscape-wait {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 760px) {
+  .app-shell[data-landscape] .app-nav.rail {
+    --rail-ink: var(--sky-ink);
+    --rail-ink-2: var(--sky-ink-2);
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .app-shell[data-landscape] .app-nav.rail [data-on-landscape="water"] {
+    --rail-ink: var(--water-ink);
+    --rail-ink-2: var(--water-ink);
+  }
+}
+
+/* tương phản cao: chữ đầu màn đứng trên nền của máy, không có tranh */
+@media (forced-colors: active) {
+  #landscape,
+  #landscape-still {
+    display: none;
+  }
+}

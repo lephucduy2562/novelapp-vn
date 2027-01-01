@@ -1,0 +1,4 @@
+# Giu LF cho moi file van ban de ma bam bai thu/luat khong lech khi clone lai tren Windows
+* text=auto eol=lf
+# File lenh Windows can CRLF
+*.bat text eol=crlf

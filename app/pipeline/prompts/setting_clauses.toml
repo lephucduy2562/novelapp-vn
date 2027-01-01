@@ -1,0 +1,45 @@
+version = 2
+
+[cultural_sphere]
+vn_indigenous = "Người trong truyện sống theo nếp Việt Nam. Tên người, tên đất, món ăn, lễ tết và cách cư xử đều là của người Việt."
+east_asian_sinosphere = "Người trong truyện sống theo nếp Trung Hoa, còn truyện được kể bằng tiếng Việt. Tên người, tên đất và chức tước dùng âm Hán Việt; phong tục, lễ tết và món ăn theo Trung Hoa. Lời kể và lời thoại là tiếng Việt tự nhiên, như do một tác giả người Việt viết ra."
+western_euro_american = "Người trong truyện sống theo nếp phương Tây. Tên người và tên đất giữ dạng gốc; đơn vị đo, món ăn và lễ nghi theo phương Tây. Khi ví von, hãy dùng cây cối, đồ vật và món ăn mà người ở đó quen thuộc."
+global_multicultural = "Trong truyện có người từ nhiều nước cùng xuất hiện. Mỗi nhân vật giữ tên, lối nói năng và thói quen của nơi mình lớn lên, và cũng nhìn người khác theo thói quen ấy. Nếu phần thiết lập nêu rõ truyện diễn ra ở nước nào thì nếp sống chung quanh theo nước đó. Lời kể và lời thoại là tiếng Việt tự nhiên."
+fictional_neutral = "Truyện diễn ra ở một thế giới riêng, không theo nếp của nước nào có thật. Tên gọi, phong tục và món ăn theo phần thiết lập của truyện. Điều gì phần thiết lập chưa nói tới thì đặt sao cho hợp với những điều đã có."
+
+[temporal_era]
+pre_modern = "Truyện diễn ra thời xưa. Đồ vật, nghề nghiệp, đơn vị đo và cách tính giờ đều theo thời ấy; đời sống thô sơ hay phồn thịnh tới đâu thì theo phần thiết lập. Người thời xưa hiểu bệnh tật, thời tiết và lòng người theo cách của họ, nên hãy diễn đạt bằng những chữ mà người thời ấy có thể nghĩ ra."
+early_modern_transitional = "Truyện diễn ra khoảng cuối thế kỷ 19 đến giữa thế kỷ 20. Tàu hỏa, đèn điện, báo giấy và súng đã có hoặc vừa du nhập, còn nếp xưa vẫn tồn tại bên cạnh cái mới. Muốn báo tin cho nhau, người ta gửi thư, đánh điện hoặc tìm đến tận nơi."
+contemporary_modern = "Truyện diễn ra thời nay. Người ta đi lại, làm việc và nói năng như đời thường hiện đại. Nếu phần thiết lập ghi rõ năm nào thì đồ vật, giá cả và cách liên lạc phải đúng với năm ấy."
+futuristic = "Truyện diễn ra trong tương lai. Công nghệ làm được gì và chưa làm được gì đều theo phần thiết lập, và giữ như vậy từ đầu đến cuối truyện. Máy móc gọi bằng tên dễ hiểu; người ta vẫn nói chuyện với nhau bằng tiếng Việt đời thường."
+apocalypse = "Truyện diễn ra khi trật tự cũ đang sụp đổ hoặc đã sụp đổ. Thức ăn, nước sạch, thuốc men và nhiên liệu đều có hạn, nên thứ gì đã dùng hết ở cảnh trước thì cảnh sau không tự nhiên có lại. Phần lớn đồ dùng là của thời trước còn sót lại."
+
+[world_rule_mode]
+mundane_realistic = "Thế giới vận hành như đời thật, không có phép màu. Nếu truyện có điều đặc biệt nào được nêu riêng ở dưới thì đó là ngoại lệ duy nhất."
+martial_arts = "Trong truyện có người luyện võ công. Nội lực, chiêu thức và môn phái theo phần thiết lập. Người giỏi võ làm được những việc người thường không làm nổi, nhưng họ vẫn biết mệt, biết đau, vẫn già đi, trừ khi phần thiết lập cho họ vượt xa hơn thế."
+cultivation_qi_alchemy = "Trong truyện có người tu luyện. Cảnh giới, công pháp, đan dược và pháp bảo theo phần thiết lập, gọi đúng những tên Hán Việt đã định. Khi cần tới một thứ mà phần thiết lập chưa có, hãy tả nó làm được gì thay vì đặt thêm cảnh giới hay công pháp mới."
+magic_supernatural_esoteric = "Trong truyện có người dùng được phép thuật hoặc dị năng. Ai làm được gì, dùng ra sao và tới đâu thì thôi đều theo phần thiết lập. Hãy gọi khả năng ấy đúng bằng cái tên mà truyện đã dùng."
+ghost_occult = "Trong truyện có ma quỷ hoặc chuyện tâm linh. Chúng làm được gì và kiêng sợ điều gì thì theo phần thiết lập. Người thường không hiểu rõ và không điều khiển được chúng, nên điều gì trong truyện chưa ai biết thì cứ giữ nguyên là chưa biết."
+
+[story_elements]
+transmigration = "Trong truyện có người từ thế giới khác hoặc thời khác đến sống ở đây. Người ấy nghĩ theo lối của nơi mình lớn lên, còn khi nói ra thì tùy mức đã quen với nơi này. Những người cùng đến từ một nơi có thể nói với nhau theo lối cũ. Người ở đây không hiểu những từ ngữ và đồ vật của nơi kia, và chỉ biết lai lịch của người ấy khi truyện đã cho họ biết."
+rebirth = "Trong truyện có người sống lại quãng đời trước của chính mình và còn giữ ký ức. Những việc người ấy nhớ thì ở hiện tại chưa xảy ra, và những người xung quanh không biết gì về chúng. Khi người ấy làm khác đi thì chuyện về sau có đổi theo hay không là theo phần thiết lập."
+system = "Trong truyện có người mang một hệ thống. Thông báo của hệ thống đặt trong ngoặc vuông, trên dòng riêng. Giọng của hệ thống theo phần thiết lập; nếu phần thiết lập không nói thì viết ngắn và trung tính. Con số, phần thưởng và quy tắc phải khớp với phần thiết lập và với những lần thông báo trước. Người ngoài không thấy hệ thống, trừ khi phần thiết lập nói khác."
+game_world = "Truyện có những cảnh diễn ra bên trong một trò chơi. Ở các cảnh ấy, thông báo của trò chơi đặt trong ngoặc vuông, trên dòng riêng. Người chơi vẫn nói năng như con người ngoài đời của họ, còn nhân vật của trò chơi nói theo thế giới trong trò chơi."
+multi_world = "Nhân vật đi qua nhiều thế giới. Nếp sống, thời đại và sức mạnh nêu ở trên là của thế giới gốc, nơi nhân vật bắt đầu. Khi sang thế giới khác thì mọi thứ theo phần thiết lập của thế giới ấy, và người ở đó không biết gì về các thế giới còn lại, trừ khi phần thiết lập nói khác."
+
+[[combined]]
+when = { cultural_sphere = ["vn_indigenous"], temporal_era = ["pre_modern"] }
+text = "Đây là Việt Nam xưa hư cấu: triều đình, vua quan, tên nước, kinh thành đều tưởng tượng. Không nhắc triều đại, nhân vật, trận đánh hay địa danh lịch sử có thật."
+
+[[combined]]
+when = { cultural_sphere = ["east_asian_sinosphere"], temporal_era = ["pre_modern"] }
+text = "Được dùng xưng hô Hán Việt quen thuộc của truyện cổ trang như phụ thân, huynh, cô nương. Nếu phần thiết lập nêu một triều đại có thật thì giữ đúng những việc lớn sử đã chép, trừ chỗ truyện cố ý đổi khác. Nếu không nêu thì triều đình, tên nước và vua quan đều là tưởng tượng."
+
+[[combined]]
+when = { cultural_sphere = ["east_asian_sinosphere"], temporal_era = ["contemporary_modern", "futuristic", "apocalypse"] }
+text = "Người thời này xưng hô thuần Việt như người Việt hiện đại."
+
+[[combined]]
+when = { world_rule_mode = ["cultivation_qi_alchemy", "martial_arts"], temporal_era = ["contemporary_modern", "futuristic", "apocalypse"] }
+text = "Với người ngoài giới, người tu luyện hay luyện võ xưng hô như mọi người cùng thời. Chỉ khi nói chuyện với nhau trong giới, họ mới dùng lối xưng hô của môn phái."

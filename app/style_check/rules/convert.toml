@@ -1,0 +1,241 @@
+# Bộ luật kiểm văn GĐ5 5.1 — cụm và khuôn văn convert tiếng Trung (07 §2 và v0 convert.toml).
+# Lưu ý: giữ nguyên câu ví dụ v0 và chia mã theo bảng 70 lỗi.
+
+[[rule]]
+id = "CONV001"
+title = "\"Hít một ngụm khí lạnh\""
+error_code = "CONV-001"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["hít một ngụm khí lạnh"]
+advice = "Cụm dịch sát văn Trung."
+fix_hint = "Bỏ cả cụm, kể luôn việc người ấy làm hay nói tiếp theo."
+bad_example = "Thấy vết nứt trên tường, Lâm hít một ngụm khí lạnh."
+good_example = "Thấy vết nứt trên tường, Lâm kéo cả nhà ra sân."
+positive_cases = [
+  "Thấy vết nứt trên tường, Lâm hít một ngụm khí lạnh.",
+  "Nghe tin dữ, cả nhà đều hít một ngụm khí lạnh.",
+]
+negative_cases = [
+  "Thấy vết nứt trên tường, Lâm sững người, lùi lại nửa bước.",
+  "“Hít một ngụm khí lạnh quá đi!” cậu nói đùa.",
+]
+
+[[rule]]
+id = "CONV002"
+title = "\"Hai đám mây đỏ\" trên má"
+error_code = "CONV-001"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["hai {đám | áng | rặng | vệt} mây {đỏ | hồng}"]
+advice = "Ẩn dụ \"mây đỏ\" của văn convert. Nói thẳng là đỏ mặt, hoặc tả việc nhân vật làm khi ngượng."
+fix_hint = "Nói bằng tiếng Việt thường"
+bad_example = "Nghe anh khen, trên má Thảo bay lên hai đám mây đỏ."
+good_example = "Nghe anh khen, Thảo đỏ mặt, cúi xuống vờ buộc lại dây giày."
+positive_cases = [
+  "Nghe anh khen, trên má Thảo bay lên hai đám mây đỏ.",
+  "Cô ngượng ngùng, trên mặt hiện lên hai rặng mây hồng.",
+]
+negative_cases = [
+  "Nghe anh khen, Thảo đỏ mặt, cúi xuống vờ buộc lại dây giày.",
+  "Trên bầu trời chiều có một đám mây đỏ rực.",
+]
+
+[[rule]]
+id = "CONV003"
+title = "Chữ \"sủng nịch\""
+error_code = "CONV-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["sủng nịch"]
+advice = "Từ convert, người Việt không nói. Tả cách nhìn, cách cười, câu nói cụ thể thể hiện sự chiều chuộng."
+fix_hint = "Nói bằng tiếng Việt thường"
+bad_example = "Anh nhìn cô bằng ánh mắt sủng nịch."
+good_example = "Anh nhìn cô, cười hiền như nhìn đứa em út hay vòi vĩnh."
+positive_cases = [
+  "Anh nhìn cô bằng ánh mắt sủng nịch.",
+  "Giọng nói đầy sủng nịch của anh khiến cô ngượng.",
+]
+negative_cases = [
+  "Anh nhìn cô, cười hiền như nhìn đứa em út hay vòi vĩnh.",
+  "Ông chiều chuộng đứa cháu gái út hết mực.",
+]
+
+[[rule]]
+id = "CONV004"
+title = "Chữ \"hồng nhuận\""
+error_code = "CONV-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["hồng nhuận"]
+advice = "Từ convert. Dùng \"hồng hào\", \"tươi tắn\" hoặc tả cụ thể."
+fix_hint = "Nói bằng tiếng Việt thường"
+bad_example = "Sau giấc ngủ dài, sắc mặt cô đã hồng nhuận trở lại."
+good_example = "Sau giấc ngủ dài, má cô đã hồng hào trở lại."
+positive_cases = [
+  "Sau giấc ngủ dài, sắc mặt cô đã hồng nhuận trở lại.",
+  "Đôi môi nàng trông thật hồng nhuận dưới nắng sớm.",
+]
+negative_cases = [
+  "Sau giấc ngủ dài, má cô đã hồng hào trở lại.",
+  "Gương mặt cô tươi tắn hẳn lên sau bữa sáng.",
+]
+
+[[rule]]
+id = "CONV005"
+title = "Khóe miệng \"cong lên một độ cong\""
+error_code = "CONV-001"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["khóe {miệng | môi} <0..2> cong lên {thành một | một} độ cong"]
+advice = "Cụm \"cong lên một độ cong\" dịch sát văn Trung. Tả nụ cười bằng hành động khác, hoặc bỏ."
+fix_hint = "Nói bằng tiếng Việt thường"
+bad_example = "Khóe miệng hắn cong lên một độ cong khó thấy."
+good_example = "Hắn mím môi, cố nhịn cười."
+positive_cases = [
+  "Khóe miệng hắn cong lên một độ cong khó thấy.",
+  "Khoé môi cô khẽ cong lên thành một độ cong bí ẩn.",
+]
+negative_cases = [
+  "Hắn mím môi, cố nhịn cười.",
+  "Khóe môi cô hơi nhếch lên rồi thôi.",
+]
+
+[[rule]]
+id = "CONV_BLOCK_PHRASE_001"
+title = "\"Trong mắt xẹt qua một tia\""
+aliases = ["CONV006"]
+error_code = "CONV-001"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["trong mắt xẹt qua", "xẹt qua một tia"]
+advice = "Cụm convert rõ (\"trong mắt xẹt qua\", \"xẹt qua một tia\"). Nói thẳng cảm xúc hoặc tả hành động bằng tiếng Việt thường."
+fix_hint = "Nói bằng tiếng Việt thường"
+bad_example = "Trong mắt bà xẹt qua một tia thất vọng."
+good_example = "Bà đặt tờ giấy khen xuống bàn, không nói gì."
+positive_cases = [
+  "Trong mắt bà xẹt qua một tia thất vọng.",
+  "Đáy mắt người lạ xẹt qua một tia lạnh lẽo.",
+]
+negative_cases = [
+  "Bà đặt tờ giấy khen xuống bàn, không nói gì.",
+  "“Trong mắt bà xẹt qua một tia nghi ngờ.” anh kể.",
+]
+
+[[rule]]
+id = "CONV_BLOCK_PHRASE_002"
+title = "Chữ \"thanh âm\", \"ngữ khí\", \"không chút huyết sắc\""
+error_code = "CONV-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["không chút huyết sắc", "không huyết sắc", "thanh âm", "ngữ khí"]
+exceptions = ["những thanh âm", "các thanh âm", "mọi thanh âm"]
+advice = "Chữ của văn dịch, không phải tiếng Việt thường."
+fix_hint = "Viết \"giọng\" cho người, \"tiếng\" cho vật."
+bad_example = "Ngữ khí hắn lạnh đi, thanh âm trầm xuống."
+good_example = "Giọng hắn lạnh đi."
+positive_cases = [
+  "Hắn cất thanh âm khàn khàn.",
+  "Thanh âm nàng trầm xuống. Ngữ khí hắn lạnh đi. Hắn cất thanh âm khàn khàn.",
+  "Hắn cất thanh âm khàn khàn. Ngữ khí hắn lạnh đi. Thanh âm nàng trầm xuống.",
+]
+negative_cases = [
+  "Thanh âm nàng trầm xuống.",
+  "Những thanh âm của phố dội vào phòng.",
+  "Giọng nàng trầm xuống.",
+  "Âm thanh lạ vọng ra từ giếng.",
+]
+
+[[rule]]
+id = "CONV008"
+title = "Câu mở đầu bằng \"chỉ thấy\""
+error_code = "CONV-003"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+check_type = "sentence_start_chi_thay"
+patterns = ["chỉ thấy"]
+advice = "\"Chỉ thấy…\" mở câu tả cảnh là lối convert. Bỏ \"chỉ thấy\" và kể thẳng; giữ khi đúng nghĩa giới hạn."
+fix_hint = "Bỏ \"chỉ thấy\" và kể thẳng"
+bad_example = "Cửa vừa mở. Chỉ thấy gã đàn ông rút dao ra."
+good_example = "Cửa vừa mở, gã đàn ông đã rút dao ra."
+positive_cases = [
+  "Cửa vừa mở. Chỉ thấy gã đàn ông rút dao ra.",
+  "Chỉ thấy hắn vung tay, chiếc cốc rơi xuống sàn.",
+]
+negative_cases = [
+  "Mở tủ ra, chỉ thấy toàn quần áo cũ.",
+  "Nhìn quanh sân chỉ thấy mỗi chiếc xe đạp cũ.",
+]
+
+[[rule]]
+id = "CONV010"
+title = "\"Rũ mắt\", \"rũ mi\""
+error_code = "CONV-003"
+severity = "observe"
+kind = "pattern"
+text_parts = ["narration"]
+patterns = ["rũ {mắt | mi}"]
+advice = "Lối convert. Dùng \"cúi mặt\", \"nhìn xuống\", hoặc tả việc nhân vật tránh ánh nhìn."
+fix_hint = "Dùng \"cúi mặt\", \"nhìn xuống\", hoặc tả việc tránh ánh nhìn."
+bad_example = "Nàng rũ mắt, không đáp."
+good_example = "Nàng cúi đầu, không đáp."
+positive_cases = [
+  "Nghe hỏi, nàng rũ mắt không đáp lời nào.",
+  "Cô rũ mi, giấu đi nét buồn trên gương mặt.",
+]
+negative_cases = [
+  "Nàng cúi đầu, không đáp.",
+  "“Em cứ rũ mắt thế mãi à?” cậu hỏi.",
+]
+
+[[rule]]
+id = "CONV_TIA"
+title = "Tâm trạng tả bằng \"một tia\""
+error_code = "CONV-003B"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+phrases = ["một tia"]
+exceptions = [
+  "một tia nắng",
+  "một tia sáng",
+  "một tia ánh",
+  "một tia lửa",
+  "một tia chớp",
+  "một tia sét",
+  "một tia máu",
+  "một tia nước",
+  "một tia mặt trời",
+  "một tia trăng",
+  "một tia đèn",
+  "một tia linh",
+  "một tia hỏa",
+  "một tia điện",
+  "một tia khói",
+  "một tia màu",
+  "một tia mùi",
+  "một tia đỏ",
+  "một tia vàng",
+]
+advice = "Tâm trạng tả bằng \"một tia…\"."
+fix_hint = "Bỏ cả cụm; để việc người ấy làm, câu người ấy nói tự cho thấy."
+bad_example = "Mắt ông Sửu thoáng một tia nghi ngờ."
+good_example = "Ông Sửu chưa tin hẳn."
+positive_cases = [
+  "Mắt ông Sửu thoáng một tia nghi ngờ.",
+  "Một tia hy vọng nhen lên.",
+  "Giọng cô không có lấy một tia đắc ý.",
+]
+negative_cases = [
+  "Một tia nắng lọt qua khe liếp.",
+  "Một tia lửa bắn ra từ lò rèn.",
+  "Một tia chớp rạch ngang trời.",
+]

@@ -1,0 +1,17 @@
+version = 1
+
+# Cụm cho thấy dòng ends_on của dàn ý đang tóm chương khép lại (cảnh báo K12, Q164).
+# Danh sách mở: thêm bớt ở đây, không sửa mã.
+summary_phrases = [
+  "từ đó",
+  "kể từ hôm ấy",
+  "cuối cùng thì",
+  "mọi chuyện đã",
+  "một chương mới",
+  "khép lại",
+  "hiểu ra rằng",
+  "nhận ra rằng",
+  "một ngày dài",
+  "bình yên",
+  "nhẹ nhõm",
+]

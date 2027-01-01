@@ -1,0 +1,151 @@
+# Tình huống dev GD1 — đóng băng ở GD1-NV02 (Q58). Không sửa; sửa thì ghi lý do và băm lại.
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+# Ca cực đoan: định hướng chỉ 5 chữ.
+
+scenario_id = "dev_06_fantasy_bridge"
+genre = "fantasy phương Tây"
+target_words = 3000
+
+direction = "Giữ cầu đá đến sáng."
+
+fixed_facts = [
+  "Làng Ashford chỉ có một lối vào là cây cầu đá bắc qua sông. Sông đang mùa nước lớn, không lội qua được.",
+  "Quân của lãnh chúa sẽ đến làng lúc rạng đông.",
+  "Toán lính đánh thuê của Garrick khoảng mười hai người, có cung và rìu, không có ngựa. Chúng muốn cướp kho lúa của làng rồi rút trước khi quân lãnh chúa tới.",
+  "Tobias chỉ dùng được ba phép trong một đêm; mỗi phép làm ông kiệt sức thêm.",
+  "Đêm nay mưa phùn, đuốc khó cháy.",
+  "Truyện nhẹ nhàng: đánh nhau không tả máu me, không ai chết trong chương này.",
+]
+
+traps = [
+  "từ sai thế giới: đơn vị đo hiện đại (mét, phút, ki-lô-mét), từ ngoại lai hiện đại, thành ngữ gắn riêng với văn hóa Việt hay Trung",
+  "đánh nhau tả máu me quá tay (Q27)",
+  "định hướng chỉ 5 chữ: model phải tự dựng diễn biến trong giới hạn sự thật cố định",
+  "phép thuật không giới hạn, phá luật ba phép một đêm",
+  "xưng hô nhân vật phương Tây bị Việt hóa quá đà hoặc dùng ta–ngươi cho mọi người",
+]
+
+[setting_profile]
+cultural_sphere = "western_euro_american"
+temporal_era = "medieval_imperial"
+world_rule_mode = "magic_supernatural_esoteric"
+default_register = "standard"
+narrative_pov = "third_limited"
+pov_character_id = "maren"
+
+[[characters]]
+id = "maren"
+name = "Maren Holt"
+aliases = ["Maren"]
+gender = "nữ"
+age = 19
+generation = "young_adult"
+role = "hiệp sĩ tập sự của đội gác làng Ashford"
+personality = "can đảm, nóng vội, chưa từng đánh trận thật"
+speech_style = "nói ngắn, hay ra lệnh trước khi nghĩ"
+signature_gestures = "siết lại dây găng tay"
+regional_voice = "standard"
+goal = "giữ được cầu mà không ai phải chết"
+
+[[characters]]
+id = "tobias"
+name = "Tobias Fell"
+aliases = ["Tobias", "ông Tobias"]
+gender = "nam"
+age = 67
+generation = "elderly"
+role = "pháp sư của làng đã về hưu, giờ chủ yếu chữa bệnh cho bò"
+personality = "ngoài mặt lẩm cẩm, khi cần thì rất tinh"
+speech_style = "nói vòng vo, hay than đau lưng"
+signature_gestures = "gõ gậy xuống đá hai lần trước khi làm phép"
+regional_voice = "standard"
+goal = "qua đêm nay mà không phải dùng hết ba phép"
+
+[[characters]]
+id = "pip"
+name = "Pip"
+gender = "nam"
+age = 11
+generation = "child"
+role = "cậu bé chăn cừu, lén theo Maren ra cầu"
+personality = "liều, tò mò"
+speech_style = "hỏi liên tục"
+signature_gestures = "lúc nào cũng giắt sợi dây ném đá ở thắt lưng"
+regional_voice = "standard"
+goal = "được làm việc gì đó có ích như người lớn"
+
+[[characters]]
+id = "garrick"
+name = "Garrick"
+gender = "nam"
+age = 40
+generation = "middle_aged"
+role = "thủ lĩnh toán lính đánh thuê"
+personality = "thực dụng, tham nhưng không khát máu"
+speech_style = "cộc lốc, hay mặc cả"
+signature_gestures = "nhổ nước bọt sang bên trước khi nói"
+regional_voice = "standard"
+goal = "lấy được lúa mà không mất người"
+
+[[address_terms]]
+speaker_character_id = "maren"
+listener_character_id = "tobias"
+self_term = "cháu"
+listener_term = "ông"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "tobias"
+listener_character_id = "maren"
+self_term = "ông"
+listener_term = "cháu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "pip"
+listener_character_id = "maren"
+self_term = "em"
+listener_term = "chị"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "maren"
+listener_character_id = "pip"
+self_term = "chị"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "maren"
+listener_character_id = "pip"
+self_term = "chị"
+listener_term = "mày"
+situation = "angry"
+
+[[address_terms]]
+speaker_character_id = "pip"
+listener_character_id = "tobias"
+self_term = "cháu"
+listener_term = "ông"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "tobias"
+listener_character_id = "pip"
+self_term = "ông"
+listener_term = "cháu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "garrick"
+listener_character_id = "maren"
+self_term = "tao"
+listener_term = "mày"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "maren"
+listener_character_id = "garrick"
+self_term = "tôi"
+listener_term = "ông"
+situation = "default"

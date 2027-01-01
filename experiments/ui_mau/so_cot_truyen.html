@@ -1,0 +1,2325 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang mẫu Sổ cốt truyện — NovelApp-VN (GD7-NV14)</title>
+  <!--
+    TRANG MẪU GIAO DIỆN PHẦN 1B (GD7-NV14, 25/11/2026)
+    - Dùng trực tiếp CSS thật của app: web/css/tokens.css, decor.css, app.css.
+    - Mỗi mục lúc gập chỉ hiện một dòng ngắn + tối đa 1-2 dấu hiệu cần để ý.
+    - Nhóm việc cần tác giả chú ý lên trước; phần đã đóng/xong/giải/xóa gập cuối.
+    - Mọi màn, thẻ chọn, dòng chi tiết, lọc loại, bảng ai biết và biểu mẫu đều bấm được trực tiếp trên Chrome.
+  -->
+  <link rel="stylesheet" href="../../web/css/tokens.css">
+  <link rel="stylesheet" href="../../web/css/decor.css">
+  <link rel="stylesheet" href="../../web/css/app.css">
+  <style>
+    [hidden],
+    .hidden {
+      display: none !important;
+    }
+
+    #rough-svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* Thanh xem thử đầu trang mẫu (không đưa lên app thật) */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+      min-height: 46px;
+      padding: var(--sp-2) var(--sp-4);
+      background: var(--rail);
+      color: var(--rail-ink);
+      border-bottom: 1px solid var(--line);
+      font-size: var(--t-sm);
+    }
+    .demo-bar strong {
+      font-weight: 600;
+    }
+    .demo-seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--card);
+      color: var(--ink-2);
+    }
+    .demo-seg button {
+      border: 0;
+      background: none;
+      padding: 5px 12px;
+      cursor: pointer;
+      color: inherit;
+      font-size: var(--t-xs);
+      font-weight: 500;
+    }
+    .demo-seg button + button {
+      border-left: 1px solid var(--line);
+    }
+    .demo-seg button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+    }
+    .demo-bar-spacer {
+      flex: 1;
+    }
+
+    /* Bố cục chung của Sổ cốt truyện */
+    .plot-ledger-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .plot-ledger-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: var(--sp-2);
+    }
+    .plot-ledger-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+    .plot-ledger-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+    .plot-ledger-filter-btn {
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: var(--t-xs);
+      cursor: pointer;
+    }
+    .plot-ledger-filter-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Nhóm và dòng đơn gập gọn */
+    .ledger-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .ledger-group-title {
+      margin: 0;
+      font-size: var(--t-xs);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .ledger-item + .ledger-item {
+      border-top: 1px solid var(--line-2);
+    }
+    .ledger-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2) var(--sp-3);
+      padding: 10px var(--sp-4);
+      min-height: 44px;
+    }
+    .ledger-row-head:hover {
+      background: var(--accent-soft);
+    }
+    .ledger-item-child .ledger-row-head {
+      padding-left: 36px;
+    }
+    .ledger-row-trigger {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      color: var(--ink);
+      font-size: var(--t-sm);
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .ledger-row-trigger:hover {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .ledger-row-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+    .ledger-row-note {
+      font-size: var(--t-xs);
+      color: var(--ink-2);
+    }
+
+    .ledger-item-body {
+      padding: var(--sp-4);
+      border-top: 1px solid var(--line-2);
+      background: var(--paper-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .ledger-detail-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .ledger-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--sp-3) var(--sp-4);
+    }
+    .ledger-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ledger-kv-label {
+      font-size: var(--t-xs);
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+    .ledger-kv-value {
+      font-size: var(--t-sm);
+      color: var(--ink);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .ledger-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+    .ledger-inline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .ledger-inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xs);
+      font-size: var(--t-sm);
+    }
+    .ledger-form-box {
+      padding: var(--sp-4);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .ledger-confirm-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-xs);
+      font-size: var(--t-xs);
+      color: var(--ink);
+    }
+    .ledger-subnote {
+      font-size: var(--t-xs);
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    /* Khối <details> gập gọn */
+    .plot-details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      padding: var(--sp-3) var(--sp-4);
+    }
+    .plot-details > summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--t-sm);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      list-style: none;
+    }
+    .plot-details > summary::-webkit-details-marker {
+      display: none;
+    }
+    .plot-details-body {
+      margin-top: var(--sp-3);
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--line-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    /* Bốn mức biết: bốn ký hiệu khác hình */
+    .know {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--t-sm);
+      color: var(--ink);
+    }
+    .know::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      flex: none;
+      display: inline-block;
+    }
+    .know-full::before {
+      background: var(--ink);
+    }
+    .know-part::before {
+      background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+    }
+    .know-false::before {
+      background: transparent;
+    }
+    .know-none::before {
+      border-radius: 0;
+      height: 0;
+      border-width: 1.5px 0 0;
+      width: 11px;
+    }
+    .know-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-4);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: var(--t-xs);
+    }
+    .know-cell-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xs);
+      background: var(--card);
+      cursor: pointer;
+      font-size: var(--t-xs);
+      color: var(--ink);
+    }
+    .know-cell-btn:hover,
+    .know-cell-btn.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .know-inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+    .facts-detail-row > td {
+      background: var(--paper-2);
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    /* Thông báo nổi phản hồi khi bấm nút trong trang mẫu */
+    .demo-toast {
+      position: fixed;
+      right: var(--sp-5);
+      bottom: var(--sp-5);
+      z-index: 80;
+      max-width: 360px;
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: var(--t-sm);
+      box-shadow: var(--shadow-pop);
+    }
+    [data-theme="dark"] .demo-toast {
+      background: var(--raised);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <svg id="rough-svg" width="0" height="0" aria-hidden="true">
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72"/>
+      <feComposite in="d" operator="in"/>
+    </filter>
+  </svg>
+
+  <!-- Thanh điều khiển trang mẫu -->
+  <div class="demo-bar" role="region" aria-label="Điều khiển trang mẫu">
+    <strong>Trang mẫu GD7-NV14</strong>
+    <div class="demo-seg" role="group" aria-label="Chọn phông">
+      <button type="button" data-demo-theme="light" aria-pressed="true">Giấy dó</button>
+      <button type="button" data-demo-theme="dark" aria-pressed="false">Sơn mài</button>
+    </div>
+    <div class="demo-seg" role="group" aria-label="Chọn màn xem">
+      <button type="button" data-demo-screen="plot_ledger" aria-pressed="true">Sổ cốt truyện</button>
+      <button type="button" data-demo-screen="story_events" aria-pressed="false">Dòng thời gian</button>
+    </div>
+    <button type="button" id="btn-toggle-all-details" class="btn btn-sm">Mở hết chi tiết</button>
+    <span class="demo-bar-spacer"></span>
+    <span>Ví dụ: Mùa Gió Bấc Ở Bến Sông Thương</span>
+  </div>
+
+  <div class="app-shell">
+    <nav class="app-nav" aria-label="Các phần">
+      <div class="nav-brand"><span class="seal" aria-hidden="true">Nv</span><span class="brand-name">NovelApp<small>bàn viết</small></span></div>
+
+      <div class="nav-book-picker">
+        <label for="demo-book-select" class="nav-book-picker-label">Sách đang chọn</label>
+        <select id="demo-book-select" class="input nav-book-picker-select">
+          <option selected>Mùa Gió Bấc Ở Bến Sông Thương</option>
+        </select>
+      </div>
+
+      <a href="#shelf" class="nav-item" data-demo-nav="Tủ sách"><span class="nav-label">Tủ sách</span></a>
+      <a href="#world" class="nav-item active" aria-current="page" data-demo-nav="Thiết định"><span class="nav-label">Thiết định</span></a>
+      <a href="#presets" class="nav-item" data-demo-nav="Thiết lập sẵn"><span class="nav-label">Thiết lập sẵn</span></a>
+      <a href="#quick_chat" class="nav-item" data-demo-nav="Trò chuyện"><span class="nav-label">Trò chuyện</span></a>
+      <a href="#tools" class="nav-item" data-demo-nav="Công cụ"><span class="nav-label">Công cụ</span></a>
+      <div class="nav-spacer"></div>
+      <a href="#settings" class="nav-item" data-demo-nav="Cài đặt"><span class="nav-label">Cài đặt</span></a>
+    </nav>
+
+    <div class="content-area">
+      <main class="main-container is-world-root">
+        <div class="world-layout">
+          <aside class="world-subnav" aria-label="Mục thiết định">
+            <a href="#setting_profile" class="world-subnav-item" data-demo-nav="Bối cảnh">Bối cảnh</a>
+            <a href="#characters" class="world-subnav-item" data-demo-nav="Nhân vật">Nhân vật</a>
+            <a href="#address_terms" class="world-subnav-item" data-demo-nav="Xưng hô">Xưng hô</a>
+            <a href="#plot_ledger" class="world-subnav-item active" data-nav-sub="plot_ledger" aria-current="page">Sổ cốt truyện</a>
+            <a href="#story_events" class="world-subnav-item" data-nav-sub="story_events">Dòng thời gian</a>
+            <a href="#lore_entries" class="world-subnav-item" data-demo-nav="Sổ thiết lập">Sổ thiết lập</a>
+          </aside>
+
+          <div class="world-main">
+            <header class="world-header">
+              <h1 class="world-book-title">Mùa Gió Bấc Ở Bến Sông Thương</h1>
+              <p class="world-profile-summary">Việt Nam · Hiện đại · Thực tế · Ngôi thứ ba giới hạn · Điểm nhìn chính: Hiền · Dương lịch (mở đầu 02/11/2026)</p>
+            </header>
+
+            <!-- ============================================================
+                 MÀN 1: SỔ CỐT TRUYỆN (4 THẺ CHỌN GỌN)
+                 ============================================================ -->
+            <div id="screen-plot-ledger" class="plot-ledger-section">
+              <div class="plot-ledger-toolbar">
+                <div class="tabs-group" role="tablist" aria-label="Các mục của Sổ cốt truyện">
+                  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="arcs">Arc và hồi</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="threads">Tuyến truyện</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hidden">Mạch ngầm</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="facts">Sự thật &amp; Ai biết</button>
+                </div>
+              </div>
+
+              <!-- ==================== THẺ 1: ARC VÀ HỒI ==================== -->
+              <section id="tab-arcs" class="plot-ledger-section" role="tabpanel">
+                <div class="plot-ledger-actions-bar">
+                  <h2 class="settings-section-title characters-title">Arc và hồi</h2>
+                  <button type="button" id="btn-add-arc" class="btn btn-primary" data-open-form="form-add-arc" data-hide-trigger="btn-add-arc">+ Thêm arc</button>
+                </div>
+
+                <!-- Biểu mẫu thêm arc (ẩn mặc định) -->
+                <form id="form-add-arc" class="ledger-form-box hidden">
+                  <div class="form-label">Thêm arc mới</div>
+                  <div class="character-form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="add-arc-title">Tên arc</label>
+                      <input id="add-arc-title" class="input" type="text" placeholder="Ví dụ: Arc 3: Đêm rút nước">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-arc-purpose">Mục đích của arc</label>
+                      <input id="add-arc-purpose" class="input" type="text" placeholder="Arc này đẩy câu chuyện tới đâu?">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-arc-start">Mở đầu ở tình thế</label>
+                      <input id="add-arc-start" class="input" type="text" placeholder="Tình thế đầu arc">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-arc-end">Kết ở tình thế</label>
+                      <input id="add-arc-end" class="input" type="text" placeholder="Tình thế cuối arc">
+                    </div>
+                    <div class="form-field character-form-field-wide">
+                      <label class="form-label" for="add-arc-climax">Cao trào dự kiến</label>
+                      <input id="add-arc-climax" class="input" type="text" placeholder="Khoảnh khắc quyết định của arc">
+                    </div>
+                  </div>
+                  <div class="character-form-actions section-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-save-form="form-add-arc" data-toast-msg="Đã tạo arc mới (trang mẫu).">Lưu arc</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-arc">Hủy</button>
+                  </div>
+                </form>
+
+                <details class="plot-details">
+                  <summary>
+                    <span>Toàn truyện tới nay</span>
+                    <span class="ledger-row-note">Bấm để đọc tóm tắt chung</span>
+                  </summary>
+                  <div class="plot-details-body">
+                    <p class="world-card-desc">Sau khi người quản lý cũ mất tích trong đêm nước lũ cuối thu, Hiền về bến Sông Thương nhận lại sổ sách trạm đò. Cô dần nhận ra sổ công nợ đã bị chép lại trước đó một tháng, còn Khải đang lặng lẽ giấu một lá thư chưa gửi của ông chủ cũ.</p>
+                  </div>
+                </details>
+
+                <!-- Nhóm 1: Đang viết -->
+                <div class="ledger-group">
+                  <h3 class="ledger-group-title">Đang viết</h3>
+                  <div class="ledger-list">
+                    <!-- Arc 2 -->
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-arc-2" aria-expanded="false">▸ Arc 2: Lần theo nét chữ cũ</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Đang viết</span>
+                          <span class="ledger-row-note">15 chương</span>
+                        </div>
+                      </div>
+                      <div id="det-arc-2" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Mục đích</span><span class="ledger-kv-value">Phơi bày ai đã chép lại sổ công nợ và vì sao ông chủ cũ bỏ đi.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Mở đầu ở tình thế</span><span class="ledger-kv-value">Hiền giữ chìa khóa tủ sắt nhưng chưa biết ai đang giữ bản gốc tờ khế ước.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Kết ở tình thế</span><span class="ledger-kv-value">Cả bến biết sự thật về khoản nợ gỗ; mối quan hệ Hiền và Khải rẽ sang thế đối mặt.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Cao trào dự kiến</span><span class="ledger-kv-value">Phiên đối chất ngay tại nhà kho bến sông đêm nước lên.</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-open-form="form-add-act-2">+ Thêm hồi</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã gửi yêu cầu AI chia hồi (trang mẫu).">AI chia hồi</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-arc-2">Sửa</button>
+                          </div>
+                        </div>
+
+                        <form id="form-add-act-2" class="ledger-form-box hidden">
+                          <div class="form-label">Thêm hồi mới vào Arc 2</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="add-act-title">Tên hồi</label>
+                              <input id="add-act-title" class="input" type="text" placeholder="Ví dụ: Hồi 4: Nước rút đầu bến">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="add-act-chapters">Số chương dự kiến</label>
+                              <input id="add-act-chapters" class="input" type="number" value="10">
+                            </div>
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="add-act-purpose">Mục đích của hồi</label>
+                              <input id="add-act-purpose" class="input" type="text" placeholder="Hồi này giải quyết chặng nào của arc?">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-add-act-2" data-toast-msg="Đã thêm hồi mới vào Arc 2 (trang mẫu).">Lưu hồi</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-act-2">Hủy</button>
+                          </div>
+                        </form>
+
+                        <form id="form-edit-arc-2" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa Arc 2: Lần theo nét chữ cũ</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-arc2-title">Tên arc</label>
+                              <input id="edit-arc2-title" class="input" type="text" value="Arc 2: Lần theo nét chữ cũ">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-arc2-purpose">Mục đích</label>
+                              <input id="edit-arc2-purpose" class="input" type="text" value="Phơi bày ai đã chép lại sổ công nợ và vì sao ông chủ cũ bỏ đi.">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-arc-2" data-toast-msg="Đã lưu thay đổi Arc 2 (trang mẫu).">Lưu thay đổi</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-arc-2">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <!-- Hồi 2 (con của Arc 2, có cảnh báo nên xem + gợi ý đóng hồi) -->
+                    <div class="ledger-item ledger-item-child">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-act-2" aria-expanded="false">▸ Hồi 2: Tờ khế ước đôi</button>
+                        <div class="ledger-row-badges">
+                          <span class="lvl lvl-observe">Nên xem · 15/12 chương</span>
+                          <span class="lvl lvl-suggest">Gợi ý đóng hồi</span>
+                        </div>
+                      </div>
+                      <div id="det-act-2" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Mục đích</span><span class="ledger-kv-value">Đẩy Hiền từ nghi ngờ sang đối chiếu trực tiếp hai bản khế ước.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Điểm ngoặt của hồi</span><span class="ledger-kv-value">Hiền tìm thấy bản sao có chữ ký của ông Phát trong ngăn tủ bà Tư.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Tiến độ &amp; Gợi ý đóng</span><span class="ledger-kv-value">Đã viết 15 chương (dự kiến 12) · Đã giải 4/5 mạch ngầm chính (80%)</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Các chặng</span><span class="ledger-kv-value">1. Dò hỏi chú Bảy Đò về chuyến hàng gỗ
+2. Phát hiện dấu mực tẩy ở sổ bến
+3. Đối chiếu tờ khế ước tại nhà kho (điểm ngoặt)</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Danh sách vai trong hồi</span><span class="ledger-kv-value">Trọng tâm: Hiền, Khải
+Có thể xuất hiện: Bà Tư, Ông Phát, Chú Bảy Đò
+Vắng mặt cả hồi: (không có)</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã chạy AI chia chặng cho Hồi 2 (trang mẫu).">AI chia chặng</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã đóng Hồi 2 và mở Hồi 3 (trang mẫu).">Đóng hồi</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-act-2">Sửa</button>
+                          </div>
+                        </div>
+
+                        <form id="form-edit-act-2" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa kế hoạch Hồi 2: Tờ khế ước đôi</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-act2-title">Tên hồi</label>
+                              <input id="edit-act2-title" class="input" type="text" value="Hồi 2: Tờ khế ước đôi">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-act2-planned">Số chương dự kiến</label>
+                              <input id="edit-act2-planned" class="input" type="number" value="12">
+                            </div>
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="edit-act2-stages">Các chặng (mỗi dòng một chặng)</label>
+                              <textarea id="edit-act2-stages" class="textarea" rows="3">1. Dò hỏi chú Bảy Đò về chuyến hàng gỗ
+2. Phát hiện dấu mực tẩy ở sổ bến
+3. Đối chiếu tờ khế ước tại nhà kho (điểm ngoặt)</textarea>
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-act-2" data-toast-msg="Đã lưu kế hoạch Hồi 2 (trang mẫu).">Lưu hồi</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-act-2">Hủy</button>
+                          </div>
+                        </form>
+
+                        <!-- Đề xuất AI nằm gọn bên trong Hồi khi mở -->
+                        <details class="plot-details">
+                          <summary>
+                            <span>Đề xuất của AI cho hồi này (2)</span>
+                            <span class="ledger-row-note">Bấm để xem từng đề xuất</span>
+                          </summary>
+                          <div class="plot-details-body">
+                            <div class="ledger-list">
+                              <div class="ledger-item">
+                                <div class="ledger-row-head">
+                                  <button type="button" class="ledger-row-trigger" data-toggle-detail="det-ai-sug-1" aria-expanded="false">▸ Hiền tin Khải là người báo tin cho ông Phát</button>
+                                  <div class="ledger-row-badges">
+                                    <span class="badge">Mạch ngầm · Hiểu lầm</span>
+                                  </div>
+                                </div>
+                                <div id="det-ai-sug-1" class="ledger-item-body hidden">
+                                  <div class="ledger-detail-card">
+                                    <div class="ledger-kv-grid">
+                                      <div class="ledger-kv"><span class="ledger-kv-label">Đang được tin</span><span class="ledger-kv-value">Hiền tin Khải đã lén gọi điện cho ông Phát trước buổi kiểm kho.</span></div>
+                                      <div class="ledger-kv"><span class="ledger-kv-label">Sự thật</span><span class="ledger-kv-value">Chú Bảy Đò mới là người nhắn tin vì bị ông Phát giữ giấy nợ ghe.</span></div>
+                                      <div class="ledger-kv"><span class="ledger-kv-label">Gieo lần đầu</span><span class="ledger-kv-value">Áo mưa ướt của Khải treo ở hiên trùng giờ ông Phát tới bến.</span></div>
+                                    </div>
+                                    <div class="ledger-actions-row">
+                                      <button type="button" class="btn btn-sm" data-demo-action="Đã nhận đề xuất hiểu lầm vào Mạch ngầm (trang mẫu).">Nhận</button>
+                                      <button type="button" class="btn btn-ghost btn-sm" data-demo-action="Đã bỏ qua đề xuất này (trang mẫu).">Bỏ qua</button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="ledger-item">
+                                <div class="ledger-row-head">
+                                  <button type="button" class="ledger-row-trigger" data-toggle-detail="det-ai-sug-2" aria-expanded="false">▸ Chiếc xe đạp cũ bên nhà kho</button>
+                                  <div class="ledger-row-badges">
+                                    <span class="badge">Không còn hợp</span>
+                                  </div>
+                                </div>
+                                <div id="det-ai-sug-2" class="ledger-item-body hidden">
+                                  <div class="ledger-detail-card">
+                                    <p class="world-card-desc">Nhà kho đã dọn sạch từ cuối Hồi 1 nên chi tiết chiếc xe đạp cũ không còn hợp ngữ cảnh nữa.</p>
+                                    <div class="ledger-actions-row">
+                                      <button type="button" class="btn btn-sm" data-demo-action="Đã bỏ mục không còn hợp (trang mẫu).">Bỏ mục này</button>
+                                      <button type="button" class="btn btn-ghost btn-sm" data-demo-action="Đã giữ lại mục này (trang mẫu).">Giữ lại</button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 2: Dự định sắp tới -->
+                <div class="ledger-group">
+                  <h3 class="ledger-group-title">Dự định sắp tới</h3>
+                  <div class="ledger-list">
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-act-3" aria-expanded="false">▸ Hồi 3: Đêm nước lên</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Dự định</span>
+                          <span class="ledger-row-note">10 chương dự kiến</span>
+                        </div>
+                      </div>
+                      <div id="det-act-3" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Mục đích</span><span class="ledger-kv-value">Giải quyết dứt điểm món nợ bến đò và buộc Khải nói rõ lý do im lặng.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Điểm ngoặt dự kiến</span><span class="ledger-kv-value">Khải đưa bản gốc tờ khế ước ra trước mặt ông Phát.</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã chuyển Hồi 3 sang đang viết (trang mẫu).">Mở viết hồi này</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-act-3">Sửa</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-open-form="confirm-del-act-3">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                              Xóa hồi
+                            </button>
+                          </div>
+                        </div>
+
+                        <div id="confirm-del-act-3" class="ledger-confirm-box hidden">
+                          <span>Hồi chưa có chương nào — xóa hẳn «Hồi 3: Đêm nước lên»?</span>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-danger btn-sm" data-save-form="confirm-del-act-3" data-toast-msg="Đã xóa hồi dự định (trang mẫu).">Xác nhận xóa</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="confirm-del-act-3">Giữ lại</button>
+                          </div>
+                        </div>
+
+                        <form id="form-edit-act-3" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa Hồi 3: Đêm nước lên</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-act3-title">Tên hồi</label>
+                              <input id="edit-act3-title" class="input" type="text" value="Hồi 3: Đêm nước lên">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-act3-planned">Số chương dự kiến</label>
+                              <input id="edit-act3-planned" class="input" type="number" value="10">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-act-3" data-toast-msg="Đã lưu Hồi 3 (trang mẫu).">Lưu</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-act-3">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 3: Đã đóng (gập mặc định) -->
+                <details class="plot-details">
+                  <summary>
+                    <span>Đã đóng (1 arc · 1 hồi)</span>
+                    <span class="lvl lvl-observe">Nên xem · 1 hồi cần gộp lại</span>
+                  </summary>
+                  <div class="plot-details-body">
+                    <div class="ledger-list">
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-arc-1" aria-expanded="false">▸ Arc 1: Ngày mới về bến</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Đã đóng</span>
+                            <span class="ledger-row-note">12 chương</span>
+                          </div>
+                        </div>
+                        <div id="det-arc-1" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <div class="ledger-kv-grid">
+                              <div class="ledger-kv"><span class="ledger-kv-label">Tóm tắt arc</span><span class="ledger-kv-value">Hiền dọn dẹp xong hồ sơ cũ và phát hiện khoản nợ gỗ trên sổ có chữ ký giả.</span></div>
+                              <div class="ledger-kv"><span class="ledger-kv-label">Báo cáo khi đóng arc</span><span class="ledger-kv-value">Còn 2 tuyến đang mở · Còn 1 mạch ngầm chính đang mở · Trong arc đã mở 3 tuyến, đóng 1 tuyến.</span></div>
+                            </div>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã chạy Gộp arc cho Arc 1 (trang mẫu).">Gộp arc</button>
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã mở lại Arc 1 (trang mẫu).">Mở lại</button>
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa Arc 1 (trang mẫu).">Sửa</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ledger-item ledger-item-child">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-act-1" aria-expanded="false">▸ Hồi 1: Bến vắng đầu đông</button>
+                          <div class="ledger-row-badges">
+                            <span class="lvl lvl-observe">Nên xem · Cần gộp lại</span>
+                            <span class="badge">Đã đóng</span>
+                          </div>
+                        </div>
+                        <div id="det-act-1" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <div class="ledger-kv-grid">
+                              <div class="ledger-kv"><span class="ledger-kv-label">Mục đích</span><span class="ledger-kv-value">Cho Hiền làm quen người bến đò và thấy sự bất thường đầu tiên.</span></div>
+                              <div class="ledger-kv"><span class="ledger-kv-label">Điểm ngoặt</span><span class="ledger-kv-value">Đêm mưa phát hiện chiếc hộp sắt dưới gầm ván cầu.</span></div>
+                              <div class="ledger-kv"><span class="ledger-kv-label">Tóm tắt hồi</span><span class="ledger-kv-value">Hiền tiếp nhận bến sau ngày giỗ ông chủ cũ; bà Tư cảnh báo không nên lật sổ năm ngoái.</span></div>
+                            </div>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã chạy Gộp hồi cho Hồi 1 (trang mẫu).">Gộp hồi</button>
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã mở lại Hồi 1 (trang mẫu).">Mở lại</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </section>
+
+              <!-- ==================== THẺ 2: TUYẾN TRUYỆN ==================== -->
+              <section id="tab-threads" class="plot-ledger-section hidden" role="tabpanel">
+                <div class="plot-ledger-actions-bar">
+                  <h2 class="settings-section-title characters-title">Tuyến truyện</h2>
+                  <button type="button" id="btn-add-thread" class="btn btn-primary" data-open-form="form-add-thread" data-hide-trigger="btn-add-thread">+ Thêm tuyến</button>
+                </div>
+
+                <form id="form-add-thread" class="ledger-form-box hidden">
+                  <div class="form-label">Thêm tuyến truyện mới</div>
+                  <div class="character-form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="add-thread-title">Tên tuyến</label>
+                      <input id="add-thread-title" class="input" type="text" placeholder="Ví dụ: Đi tìm người giữ bản sao thứ hai">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-thread-level">Mức</label>
+                      <select id="add-thread-level" class="input">
+                        <option value="main">Chính</option>
+                        <option value="sub" selected>Phụ</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-thread-weight">Độ nặng</label>
+                      <select id="add-thread-weight" class="input">
+                        <option value="high">Cao</option>
+                        <option value="medium" selected>Vừa</option>
+                        <option value="low">Thấp</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-thread-parent">Thuộc tuyến cha (tùy chọn)</label>
+                      <select id="add-thread-parent" class="input">
+                        <option value="">(không — tuyến gốc)</option>
+                        <option value="1">Truy tìm bản gốc tờ khế ước bến đò</option>
+                      </select>
+                    </div>
+                    <div class="form-field character-form-field-wide">
+                      <label class="form-label" for="add-thread-question">Câu hỏi của tuyến</label>
+                      <input id="add-thread-question" class="input" type="text" placeholder="Tuyến này đang đi tìm câu trả lời cho điều gì?">
+                    </div>
+                  </div>
+                  <div class="character-form-actions section-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-save-form="form-add-thread" data-toast-msg="Đã tạo tuyến truyện mới (trang mẫu).">Lưu tuyến</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-thread">Hủy</button>
+                  </div>
+                </form>
+
+                <div class="ledger-subnote">
+                  <span class="lvl lvl-observe">Nên xem</span>
+                  <span>Arc đang viết có 4 tuyến chính đang mở (nên giữ tối đa 3 tuyến chính).</span>
+                </div>
+
+                <!-- Nhóm 1: Cần để ý (ngủ quên) -->
+                <div class="ledger-group">
+                  <h3 class="ledger-group-title">Cần để ý (1)</h3>
+                  <div class="ledger-list">
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-thread-2" aria-expanded="false">▸ Giấy nợ ghe của chú Bảy Đò</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Phụ</span>
+                          <span class="lvl lvl-observe">Nên xem · 9 chương chưa tiến</span>
+                        </div>
+                      </div>
+                      <div id="det-thread-2" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Thuộc tuyến cha</span><span class="ledger-kv-value">Truy tìm bản gốc tờ khế ước bến đò</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Câu hỏi của tuyến</span><span class="ledger-kv-value">Ông Phát dùng giấy nợ để ép chú Bảy làm gì?</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Độ nặng &amp; Tiến độ</span><span class="ledger-kv-value">Vừa · Mở ở chương 2 · Lần tiến gần nhất: chương 5</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Ghi chú diễn biến</span><span class="ledger-kv-value">Chú Bảy Đò tránh mặt Hiền từ sau chuyến chở gỗ đầu tháng.</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-thread-2">Sửa</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã chuyển tuyến lên trước (trang mẫu).">Lên</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã chuyển tuyến xuống sau (trang mẫu).">Xuống</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã đánh dấu tuyến đã xong (trang mẫu).">Đánh dấu đã xong</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-open-form="confirm-del-thread-2">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                              Chuyển vào đã xóa
+                            </button>
+                          </div>
+                        </div>
+
+                        <div id="confirm-del-thread-2" class="ledger-confirm-box hidden">
+                          <span>Chuyển tuyến «Giấy nợ ghe của chú Bảy Đò» vào mục Đã xóa?</span>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-danger btn-sm" data-save-form="confirm-del-thread-2" data-toast-msg="Đã chuyển tuyến vào mục Đã xóa (trang mẫu).">Xác nhận</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="confirm-del-thread-2">Giữ lại</button>
+                          </div>
+                        </div>
+
+                        <form id="form-edit-thread-2" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa tuyến: Giấy nợ ghe của chú Bảy Đò</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="edit-t2-title">Tên tuyến</label>
+                              <input id="edit-t2-title" class="input" type="text" value="Giấy nợ ghe của chú Bảy Đò">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="edit-t2-status">Trạng thái</label>
+                              <select id="edit-t2-status" class="input">
+                                <option selected>Đang viết</option>
+                                <option>Tạm gác</option>
+                                <option>Đã xong</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-thread-2" data-toast-msg="Đã lưu tuyến truyện (trang mẫu).">Lưu</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-thread-2">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 2: Đang tiến bình thường -->
+                <div class="ledger-group">
+                  <h3 class="ledger-group-title">Đang tiến bình thường (2)</h3>
+                  <div class="ledger-list">
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-thread-1" aria-expanded="false">▸ Truy tìm bản gốc tờ khế ước bến đò</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Chính</span>
+                          <span class="ledger-row-note">Tiến ở ch. 13</span>
+                        </div>
+                      </div>
+                      <div id="det-thread-1" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Câu hỏi của tuyến</span><span class="ledger-kv-value">Ai đang giữ bản gốc tờ khế ước bến đò và vì sao người đó không đưa ra trước buổi kiểm sổ?</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Độ nặng &amp; Tiến độ</span><span class="ledger-kv-value">Cao · Mở từ chương 1 · Lần tiến gần nhất: chương 13</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Ghi chú diễn biến</span><span class="ledger-kv-value">Đã thấy chữ ký giả ở bản sao; chỉ còn bước đối chiếu chữ ký thật với sổ cũ năm 2020.</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-open-form="form-add-subthread-1">+ Tuyến con</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa tuyến chính (trang mẫu).">Sửa</button>
+                          </div>
+                        </div>
+
+                        <form id="form-add-subthread-1" class="ledger-form-box hidden">
+                          <div class="form-label">Thêm tuyến con cho «Truy tìm bản gốc tờ khế ước bến đò»</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="add-subt-title">Tên tuyến con</label>
+                              <input id="add-subt-title" class="input" type="text" placeholder="Ví dụ: Dấu mực ở trang cuối sổ cũ">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="add-subt-q">Câu hỏi của tuyến con</label>
+                              <input id="add-subt-q" class="input" type="text" placeholder="Câu hỏi cần làm rõ">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-add-subthread-1" data-toast-msg="Đã thêm tuyến con (trang mẫu).">Lưu tuyến con</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-subthread-1">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-thread-3" aria-expanded="false">▸ Giữ bến đò qua đợt kiểm sổ cuối năm</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Chính</span>
+                          <span class="ledger-row-note">Tiến ở ch. 14</span>
+                        </div>
+                      </div>
+                      <div id="det-thread-3" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Câu hỏi của tuyến</span><span class="ledger-kv-value">Hiền có gom đủ giấy tờ giao nhận trước ngày đoàn xã về kiểm bến không?</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Độ nặng &amp; Tiến độ</span><span class="ledger-kv-value">Cao · Mở từ chương 3 · Lần tiến gần nhất: chương 14</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa tuyến (trang mẫu).">Sửa</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã đánh dấu tuyến đã xong (trang mẫu).">Đánh dấu đã xong</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 3: Đã xong / Tạm gác / Đã xóa (gập mặc định) -->
+                <details class="plot-details">
+                  <summary>
+                    <span>Đã xong · Tạm gác · Đã xóa (2)</span>
+                    <span class="ledger-row-note">Bấm để xem hoặc khôi phục</span>
+                  </summary>
+                  <div class="plot-details-body">
+                    <div class="ledger-list">
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-thread-done" aria-expanded="false">▸ Sửa lại mái nhà chờ bến</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Đã xong</span>
+                            <span class="ledger-row-note">ch. 2 → 8</span>
+                          </div>
+                        </div>
+                        <div id="det-thread-done" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Kết quả</span><span class="ledger-kv-value">Bà Tư đồng ý giao chìa khóa kho gỗ sau đêm gió bấc.</span></div>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã mở lại tuyến (trang mẫu).">Mở lại</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-thread-del" aria-expanded="false">▸ Chuyến hàng cá ngày rằm</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Đã xóa</span>
+                          </div>
+                        </div>
+                        <div id="det-thread-del" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <p class="world-card-desc">Tuyến phụ cũ đã bỏ sau khi rút gọn tuyến ở Hồi 1.</p>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã lấy lại tuyến «Chuyến hàng cá ngày rằm» (trang mẫu).">Lấy lại</button>
+                              <button type="button" class="btn btn-danger btn-sm" data-open-form="confirm-purge-thread">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                                Xóa hẳn
+                              </button>
+                            </div>
+                          </div>
+                          <div id="confirm-purge-thread" class="ledger-confirm-box hidden">
+                            <span>Xóa hẳn khỏi sổ? Thao tác này không hoàn tác được.</span>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-danger btn-sm" data-save-form="confirm-purge-thread" data-toast-msg="Đã xóa hẳn tuyến (trang mẫu).">Xóa hẳn</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-close-form="confirm-purge-thread">Giữ lại</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </section>
+
+              <!-- ==================== THẺ 3: MẠCH NGẦM ==================== -->
+              <section id="tab-hidden" class="plot-ledger-section hidden" role="tabpanel">
+                <div class="plot-ledger-actions-bar">
+                  <div class="plot-ledger-filter-row" role="group" aria-label="Lọc loại mạch ngầm">
+                    <button type="button" class="plot-ledger-filter-btn is-active" data-filter-hidden="all">Tất cả (5)</button>
+                    <button type="button" class="plot-ledger-filter-btn" data-filter-hidden="foreshadow">Phục bút</button>
+                    <button type="button" class="plot-ledger-filter-btn" data-filter-hidden="secret">Bí mật</button>
+                    <button type="button" class="plot-ledger-filter-btn" data-filter-hidden="misunderstanding">Hiểu lầm</button>
+                    <button type="button" class="plot-ledger-filter-btn" data-filter-hidden="question">Câu hỏi &amp; Hậu quả</button>
+                  </div>
+                  <button type="button" id="btn-add-hidden" class="btn btn-primary" data-open-form="form-add-hidden" data-hide-trigger="btn-add-hidden">+ Thêm mục mạch ngầm</button>
+                </div>
+
+                <!-- Biểu mẫu thêm mục mạch ngầm (ẩn mặc định) -->
+                <form id="form-add-hidden" class="ledger-form-box hidden">
+                  <div class="form-label">Thêm mục mạch ngầm mới</div>
+                  <div class="character-form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="add-hn-label">Tên gọi ngắn (không lộ lời giải)</label>
+                      <input id="add-hn-label" class="input" type="text" placeholder="Ví dụ: Vết sơn đỏ dưới đáy xuồng">
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-hn-kind">Loại mục</label>
+                      <select id="add-hn-kind" class="input">
+                        <option value="foreshadow">Phục bút</option>
+                        <option value="secret">Bí mật</option>
+                        <option value="misunderstanding">Hiểu lầm</option>
+                        <option value="question">Câu hỏi mở</option>
+                        <option value="consequence">Hậu quả phải thấy</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="add-hn-weight">Mức</label>
+                      <select id="add-hn-weight" class="input">
+                        <option value="main">Chính</option>
+                        <option value="sub" selected>Phụ</option>
+                      </select>
+                    </div>
+                    <div class="form-field character-form-field-wide">
+                      <label class="form-label" for="add-hn-content">Nội dung thật</label>
+                      <textarea id="add-hn-content" class="textarea" rows="2" placeholder="Điều thật sự xảy ra hoặc ý nghĩa thật phía sau"></textarea>
+                    </div>
+                    <div class="form-field character-form-field-wide">
+                      <label class="form-label" for="add-hn-payoff">Lời giải dự kiến</label>
+                      <textarea id="add-hn-payoff" class="textarea" rows="2" placeholder="Mục này sẽ lộ ra hoặc giải quyết bằng cách nào?"></textarea>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-hn-long" type="checkbox">
+                        <label class="form-label" for="add-hn-long">Chạy qua nhiều hồi</label>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-hn-reader" type="checkbox">
+                        <label class="form-label" for="add-hn-reader">Cho người đọc biết trước</label>
+                      </div>
+                    </div>
+                  </div>
+                  <details class="plot-details">
+                    <summary>Cổng giải &amp; Luật nuôi (tùy chọn)</summary>
+                    <div class="plot-details-body">
+                      <div class="character-form-grid">
+                        <div class="form-field">
+                          <label class="form-label" for="add-hn-earliest">Không giải trước chương</label>
+                          <input id="add-hn-earliest" class="input" type="number" placeholder="Để trống nếu không khóa">
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="add-hn-due">Nên giải trước chương</label>
+                          <input id="add-hn-due" class="input" type="number" placeholder="Để trống nếu không đặt hạn">
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="add-hn-min-plants">Số lần gieo tối thiểu</label>
+                          <input id="add-hn-min-plants" class="input" type="number" placeholder="Mặc định theo mức">
+                        </div>
+                        <div class="form-field">
+                          <label class="form-label" for="add-hn-remind">Nhắc mỗi N chương</label>
+                          <input id="add-hn-remind" class="input" type="number" placeholder="Mặc định theo mức">
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                  <div class="character-form-actions section-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-save-form="form-add-hidden" data-toast-msg="Đã lưu mục mạch ngầm mới (trang mẫu).">Lưu mục</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-hidden">Hủy</button>
+                  </div>
+                </form>
+
+                <!-- Nhóm 1: Cần để ý ngay -->
+                <div class="ledger-group" data-hidden-group>
+                  <h3 class="ledger-group-title">Cần để ý ngay (3)</h3>
+                  <div class="ledger-list">
+                    <!-- Mục 1: Quá hạn -->
+                    <div class="ledger-item" data-hidden-item data-categories="question">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-2" aria-expanded="false">▸ Khoản tiền thiếu trong sổ bến đò</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Chính</span>
+                          <span class="lvl lvl-block">Phải sửa · Quá hạn ch. 12</span>
+                        </div>
+                      </div>
+                      <div id="det-hn-2" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Loại &amp; Phạm vi</span><span class="ledger-kv-value">Hậu quả phải thấy · Người mang: Bà Tư · Chưa vượt nhiều hồi</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Bà Tư từng tự bù tiền gỗ chuyến tháng Chín nhưng không ghi vào sổ công khai.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nuôi &amp; Hạn</span><span class="ledger-kv-value">Đã gieo 3/3 lần · Có thể giải · Nên giải trước chương 12 (đang ở ch. 15)</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Ai đang biết</span><span class="know-inline-list"><span class="know know-full">Bà Tư</span><span class="know know-full">Hiền</span></span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-open-form="form-touch-hn-2">+ Ghi một lần chạm</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-off-hn-2">+ Việc ngoài trang</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-hn-2">Sửa mục này</button>
+                          </div>
+                        </div>
+
+                        <form id="form-touch-hn-2" class="ledger-form-box hidden">
+                          <div class="form-label">Ghi một lần chạm trên trang</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="t-hn2-ch">Ở chương</label>
+                              <input id="t-hn2-ch" class="input" type="number" value="15">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="t-hn2-act">Việc của lần chạm</label>
+                              <select id="t-hn2-act" class="input">
+                                <option>Gieo</option>
+                                <option>Gợi</option>
+                                <option>Nhắc</option>
+                                <option>Giải một phần</option>
+                                <option selected>Giải</option>
+                              </select>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="t-hn2-mode">Cách gieo / giải</label>
+                              <select id="t-hn2-mode" class="input">
+                                <option>Chi tiết lướt qua</option>
+                                <option>Sự kiện song song</option>
+                                <option>Vật chứng</option>
+                                <option>Thú nhận</option>
+                              </select>
+                            </div>
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="t-hn2-quote">Câu trích trong chương</label>
+                              <input id="t-hn2-quote" class="input" type="text" placeholder="Chép câu dẫn chứng nếu có">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-touch-hn-2" data-toast-msg="Đã ghi một lần chạm (trang mẫu).">Lưu lần chạm</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-touch-hn-2">Hủy</button>
+                          </div>
+                        </form>
+
+                        <form id="form-off-hn-2" class="ledger-form-box hidden">
+                          <div class="form-label">Thêm việc ngoài trang cho mục này</div>
+                          <div class="character-form-grid">
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="off2-what">Việc gì đã xảy ra (ghi kèm nơi nếu cần)</label>
+                              <textarea id="off2-what" class="textarea" rows="2" placeholder="Ví dụ: Bà Tư tự bỏ tiền túi trả xưởng gỗ ở bến dưới trước ngày kiểm sổ."></textarea>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="off2-day">Ngày truyện (được nhập ≤ 0)</label>
+                              <input id="off2-day" class="input" type="number" value="-8">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="off2-who">Ai tham gia</label>
+                              <input id="off2-who" class="input" type="text" value="Bà Tư">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-off-hn-2" data-toast-msg="Đã thêm việc ngoài trang (trang mẫu).">Lưu việc ngoài trang</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-off-hn-2">Hủy</button>
+                          </div>
+                        </form>
+
+                        <form id="form-edit-hn-2" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa mục: Khoản tiền thiếu trong sổ bến đò</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="ehn2-label">Tên gọi ngắn (không lộ lời giải)</label>
+                              <input id="ehn2-label" class="input" type="text" value="Khoản tiền thiếu trong sổ bến đò">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="ehn2-due">Nên giải trước chương</label>
+                              <input id="ehn2-due" class="input" type="number" value="12">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-hn-2" data-toast-msg="Đã lưu mục mạch ngầm (trang mẫu).">Lưu</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-hn-2">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <!-- Mục 2: Sắp tới hạn (gộp Phục bút + Bí mật) -->
+                    <div class="ledger-item" data-hidden-item data-categories="foreshadow,secret">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-1" aria-expanded="false">▸ Khải giấu lá thư chưa gửi của ông chủ cũ</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Chính</span>
+                          <span class="lvl lvl-observe">Nên xem · Sắp tới hạn ch. 16</span>
+                        </div>
+                      </div>
+                      <div id="det-hn-1" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Loại &amp; Phạm vi</span><span class="ledger-kv-value">Phục bút · Bí mật · Chạy qua nhiều hồi</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Ông chủ cũ đã viết thư dặn Khải chỉ giao bản gốc tờ khế ước khi có mặt cả Hiền lẫn bà Tư.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Lời giải dự kiến</span><span class="ledger-kv-value">Khải mở ngăn kéo bàn thờ ông chủ cũ lấy lá thư có dấu niêm phong đặt lên bàn.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Cổng &amp; Luật nuôi</span><span class="ledger-kv-value">Đã gieo 2/3 lần · Không giải trước chương 10 · Không giải trước Hồi 2 · Nên giải trước chương 16 · Nhắc mỗi 15 chương · Cho người đọc biết trước: Tắt</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <span class="ledger-kv-label">Ai đang biết:</span>
+                            <span class="know know-full">Khải</span>
+                            <span class="know know-part">Hiền</span>
+                            <button type="button" class="btn btn-ghost btn-sm" data-jump-fact="det-sf-1">Mở ở bảng Ai biết</button>
+                          </div>
+                        </div>
+
+                        <div class="character-subcard">
+                          <div class="character-subcard-head">
+                            <strong>Lần chạm trên trang (2)</strong>
+                            <button type="button" class="btn btn-sm" data-open-form="form-touch-hn-1">+ Ghi một lần chạm</button>
+                          </div>
+                          <div class="ledger-inline-list">
+                            <div class="ledger-inline-row">
+                              <span><strong>Chương 4 · Gieo</strong> (Chi tiết lướt qua · Tác giả) — <em>“Mép phong bì màu nâu ló ra sau khung ảnh ông chủ cũ rồi bị Khải đẩy vào.”</em></span>
+                            </div>
+                            <div class="ledger-inline-row">
+                              <span><strong>Chương 11 · Gợi</strong> (Sự kiện song song · Dàn ý) — <em>“Khải khóa lại ngăn kéo dưới bàn thờ trước khi bước ra sân.”</em></span>
+                            </div>
+                          </div>
+                          <form id="form-touch-hn-1" class="ledger-form-box hidden">
+                            <div class="form-label">Ghi lần chạm mới cho «Khải giấu lá thư chưa gửi của ông chủ cũ»</div>
+                            <div class="character-form-grid">
+                              <div class="form-field">
+                                <label class="form-label" for="t-hn1-ch">Ở chương</label>
+                                <input id="t-hn1-ch" class="input" type="number" value="15">
+                              </div>
+                              <div class="form-field">
+                                <label class="form-label" for="t-hn1-act">Việc của lần chạm</label>
+                                <select id="t-hn1-act" class="input">
+                                  <option>Gieo</option>
+                                  <option>Gợi</option>
+                                  <option selected>Nhắc</option>
+                                  <option>Giải một phần</option>
+                                  <option>Giải</option>
+                                </select>
+                              </div>
+                              <div class="form-field">
+                                <label class="form-label" for="t-hn1-mode">Cách gieo</label>
+                                <select id="t-hn1-mode" class="input">
+                                  <option>Sự kiện song song</option>
+                                  <option>Chi tiết lướt qua</option>
+                                  <option>Cư xử lệch</option>
+                                  <option>Lời người thứ ba</option>
+                                </select>
+                              </div>
+                              <div class="form-field character-form-field-wide">
+                                <label class="form-label" for="t-hn1-quote">Câu trích</label>
+                                <input id="t-hn1-quote" class="input" type="text" placeholder="Câu trích trong chương">
+                              </div>
+                            </div>
+                            <div class="character-form-actions section-actions">
+                              <button type="button" class="btn btn-sm" data-save-form="form-touch-hn-1" data-toast-msg="Đã ghi một lần chạm (trang mẫu).">Lưu lần chạm</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-touch-hn-1">Hủy</button>
+                            </div>
+                          </form>
+                        </div>
+
+                        <div class="character-subcard">
+                          <div class="character-subcard-head">
+                            <strong>Việc ngoài trang (1)</strong>
+                            <button type="button" class="btn btn-sm" data-open-form="form-off-hn-1">+ Việc ngoài trang</button>
+                          </div>
+                          <div class="ledger-inline-list">
+                            <div class="ledger-inline-row">
+                              <span><span class="badge">Ngoài trang</span> <strong>Ngày -12 · 20/10/2026</strong> — Ông chủ cũ đưa phong bì niêm phong cho Khải cất giữ tại kho gỗ bến sông. <em>(Khải)</em></span>
+                            </div>
+                          </div>
+                          <form id="form-off-hn-1" class="ledger-form-box hidden">
+                            <div class="form-label">Thêm việc ngoài trang</div>
+                            <div class="character-form-grid">
+                              <div class="form-field character-form-field-wide">
+                                <label class="form-label" for="off1-what">Việc gì đã xảy ra (ghi kèm nơi nếu cần)</label>
+                                <textarea id="off1-what" class="textarea" rows="2" placeholder="Ví dụ: Ông Phát hẹn riêng chú Bảy ở quán nước đầu cầu để hỏi bản sao sổ công nợ."></textarea>
+                              </div>
+                              <div class="form-field">
+                                <label class="form-label" for="off1-day">Ngày truyện (được nhập ≤ 0)</label>
+                                <input id="off1-day" class="input" type="number" value="-5">
+                              </div>
+                              <div class="form-field">
+                                <label class="form-label" for="off1-who">Ai tham gia</label>
+                                <input id="off1-who" class="input" type="text" value="Ông Phát, Chú Bảy Đò">
+                              </div>
+                              <div class="form-field character-form-field-wide">
+                                <label class="form-label" for="off1-target">Mục mạch ngầm gắn vào (bắt buộc)</label>
+                                <select id="off1-target" class="input">
+                                  <option selected>Khải giấu lá thư chưa gửi của ông chủ cũ (Phục bút · Bí mật)</option>
+                                  <option>Khoản tiền thiếu trong sổ bến đò (Hậu quả phải thấy)</option>
+                                  <option>Người gọi điện báo ông Phát trước buổi kiểm kho (Hiểu lầm · Bí mật độc lập)</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="character-form-actions section-actions">
+                              <button type="button" class="btn btn-sm" data-save-form="form-off-hn-1" data-toast-msg="Đã lưu việc ngoài trang (trang mẫu).">Lưu việc ngoài trang</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-off-hn-1">Hủy</button>
+                            </div>
+                          </form>
+                        </div>
+
+                        <div class="ledger-actions-row">
+                          <button type="button" class="btn btn-sm" data-open-form="form-edit-hn-1">Sửa mục này</button>
+                          <button type="button" class="btn btn-danger btn-sm" data-open-form="confirm-del-hn-1">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                            Chuyển vào đã xóa
+                          </button>
+                        </div>
+                        <div id="confirm-del-hn-1" class="ledger-confirm-box hidden">
+                          <span>Chuyển mục «Khải giấu lá thư chưa gửi của ông chủ cũ» vào Đã xóa?</span>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-danger btn-sm" data-save-form="confirm-del-hn-1" data-toast-msg="Đã chuyển mục vào Đã xóa (trang mẫu).">Xác nhận</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="confirm-del-hn-1">Giữ lại</button>
+                          </div>
+                        </div>
+                        <form id="form-edit-hn-1" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa mục: Khải giấu lá thư chưa gửi của ông chủ cũ</div>
+                          <div class="character-form-grid">
+                            <div class="form-field">
+                              <label class="form-label" for="ehn1-label">Tên gọi ngắn (không lộ lời giải)</label>
+                              <input id="ehn1-label" class="input" type="text" value="Khải giấu lá thư chưa gửi của ông chủ cũ">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="ehn1-due">Nên giải trước chương</label>
+                              <input id="ehn1-due" class="input" type="number" value="16">
+                            </div>
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="ehn1-payoff">Lời giải dự kiến</label>
+                              <textarea id="ehn1-payoff" class="textarea" rows="2">Khải mở ngăn kéo bàn thờ ông chủ cũ lấy lá thư có dấu niêm phong đặt lên bàn.</textarea>
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-hn-1" data-toast-msg="Đã lưu mục mạch ngầm (trang mẫu).">Lưu</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-hn-1">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <!-- Mục 3: Lâu chưa nhắc -->
+                    <div class="ledger-item" data-hidden-item data-categories="question">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-4" aria-expanded="false">▸ Vết khắc chữ T. dưới đáy hộp sắt</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Phụ</span>
+                          <span class="lvl lvl-observe">Nên xem · 16 chương chưa nhắc</span>
+                        </div>
+                      </div>
+                      <div id="det-hn-4" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Loại</span><span class="ledger-kv-value">Câu hỏi mở · Đã gieo 1/1 lần · Có thể giải</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Ai đã khắc chữ T. lên hộp sắt và đặt dưới gầm cầu thang từ nhiều năm trước?</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung ghi lần chạm (trang mẫu).">+ Ghi một lần chạm</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa mục (trang mẫu).">Sửa mục này</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 2: Đang ủ & theo dõi -->
+                <div class="ledger-group" data-hidden-group>
+                  <h3 class="ledger-group-title">Đang ủ &amp; theo dõi (2)</h3>
+                  <div class="ledger-list">
+                    <div class="ledger-item" data-hidden-item data-categories="misunderstanding,secret">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-3" aria-expanded="false">▸ Người gọi điện báo ông Phát trước buổi kiểm kho</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Hiểu lầm</span>
+                          <span class="ledger-row-note">1 người tin sai</span>
+                        </div>
+                      </div>
+                      <div id="det-hn-3" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Loại</span><span class="ledger-kv-value">Hiểu lầm · Bí mật độc lập (sự thật theo dõi)</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Sự thật</span><span class="ledger-kv-value">Chú Bảy Đò là người nhắn tin báo ông Phát, không phải Khải.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Đang lệch nhận thức</span><span class="ledger-kv-value">Hiền tin sai rằng Khải gọi điện cho ông Phát · Người đọc đã biết qua sự kiện song song ở ch. 11</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <span class="know know-false">Hiền</span>
+                            <span class="know know-full">Ông Phát</span>
+                            <span class="know know-full">Chú Bảy Đò</span>
+                            <button type="button" class="btn btn-ghost btn-sm" data-jump-fact="det-sf-2">Mở ở bảng Ai biết</button>
+                            <button type="button" class="btn btn-sm" data-open-form="form-off-hn-3">+ Việc ngoài trang</button>
+                          </div>
+                        </div>
+
+                        <form id="form-off-hn-3" class="ledger-form-box hidden">
+                          <div class="form-label">Thêm việc ngoài trang gắn với sự thật này</div>
+                          <div class="character-form-grid">
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="off3-what">Việc gì đã xảy ra (ghi kèm nơi nếu cần)</label>
+                              <textarea id="off3-what" class="textarea" rows="2" placeholder="Ví dụ: Chú Bảy Đò lén gọi từ trạm điện thoại đầu chợ lúc sáu giờ sáng."></textarea>
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="off3-day">Ngày truyện (được nhập ≤ 0)</label>
+                              <input id="off3-day" class="input" type="number" value="10">
+                            </div>
+                            <div class="form-field">
+                              <label class="form-label" for="off3-who">Ai tham gia</label>
+                              <input id="off3-who" class="input" type="text" value="Chú Bảy Đò, Ông Phát">
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-off-hn-3" data-toast-msg="Đã gắn việc ngoài trang vào mục hiểu lầm (trang mẫu).">Lưu việc ngoài trang</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-off-hn-3">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <div class="ledger-item" data-hidden-item data-categories="foreshadow">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-5" aria-expanded="false">▸ Chìa khóa sơ cua của kho gỗ bờ bắc</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Phục bút</span>
+                          <span class="ledger-row-note">Đã gieo 1/2</span>
+                        </div>
+                      </div>
+                      <div id="det-hn-5" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Chìa khóa nằm dưới gốc cây bàng sau trạm từ mùa nước năm ngoái.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nuôi</span><span class="ledger-kv-value">Đã gieo 1/2 lần · Gieo lần đầu ở chương 7</span></div>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung ghi lần chạm (trang mẫu).">+ Ghi một lần chạm</button>
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa mục (trang mẫu).">Sửa mục này</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 3: Đã giải / AI tự bỏ / Đã xóa (gập mặc định) -->
+                <details class="plot-details">
+                  <summary>
+                    <span>Đã giải · AI tự bỏ · Đã xóa (2)</span>
+                    <span class="ledger-row-note">Bấm để xem hoặc mở lại</span>
+                  </summary>
+                  <div class="plot-details-body">
+                    <div class="ledger-list">
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-dropped" aria-expanded="false">▸ Chiếc đèn bão treo lệch ở cầu bến</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Nợ phụ AI tự bỏ</span>
+                            <span class="ledger-row-note">ch. 65</span>
+                          </div>
+                        </div>
+                        <div id="det-hn-dropped" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <p class="world-card-desc">Bị hệ thống tự chuyển sang Đã bỏ vì quá trần chương không nhắc tới (chỉ áp dụng với nợ phụ).</p>
+                            <div class="ledger-actions-row">
+                              <button type="button" class="btn btn-sm" data-demo-action="Đã mở lại mục «Chiếc đèn bão treo lệch ở cầu bến» (trang mẫu).">Mở lại</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-hn-resolved" aria-expanded="false">▸ Tiếng gõ ván kho đêm mùng một</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Đã giải</span>
+                            <span class="ledger-row-note">ch. 7</span>
+                          </div>
+                        </div>
+                        <div id="det-hn-resolved" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <p class="world-card-desc">Hóa ra là chú Bảy Đò chèn lại tấm ván bung trước cơn gió lớn.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </section>
+
+              <!-- ==================== THẺ 4: SỰ THẬT & AI BIẾT ==================== -->
+              <section id="tab-facts" class="plot-ledger-section hidden" role="tabpanel">
+                <div class="plot-ledger-actions-bar">
+                  <h2 class="settings-section-title characters-title">Sự thật &amp; Ai biết</h2>
+                  <button type="button" id="btn-add-fact" class="btn btn-primary" data-open-form="form-add-fact" data-hide-trigger="btn-add-fact">+ Thêm sự thật</button>
+                </div>
+
+                <form id="form-add-fact" class="ledger-form-box hidden">
+                  <div class="form-label">Thêm sự thật theo dõi mới</div>
+                  <div class="character-form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="add-sf-label">Tên gọi ngắn (không lộ nội dung)</label>
+                      <input id="add-sf-label" class="input" type="text" placeholder="Ví dụ: Người giữ chìa khóa tủ sắt phụ">
+                    </div>
+                    <div class="form-field character-form-field-wide">
+                      <label class="form-label" for="add-sf-content">Nội dung thật</label>
+                      <textarea id="add-sf-content" class="textarea" rows="2" placeholder="Sự thật này thực sự là gì?"></textarea>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-sf-secret" type="checkbox" checked>
+                        <label class="form-label" for="add-sf-secret">Là bí mật</label>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-sf-author" type="checkbox">
+                        <label class="form-label" for="add-sf-author">Chỉ tác giả thấy</label>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-sf-common" type="checkbox">
+                        <label class="form-label" for="add-sf-common">Ai cũng biết</label>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <div class="settings-checkbox-row">
+                        <input id="add-sf-reader" type="checkbox">
+                        <label class="form-label" for="add-sf-reader">Cho người đọc biết trước</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="character-form-actions section-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-save-form="form-add-fact" data-toast-msg="Đã thêm sự thật mới (trang mẫu).">Lưu sự thật</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-fact">Hủy</button>
+                  </div>
+                </form>
+
+                <div class="know-legend" aria-label="Chú giải bốn mức biết">
+                  <strong>Chú giải mức biết:</strong>
+                  <span class="know know-full">Biết</span>
+                  <span class="know know-part">Ngờ</span>
+                  <span class="know know-false">Tin sai</span>
+                  <span class="know know-none">Chưa biết</span>
+                </div>
+
+                <!-- Nhóm 1: Đang giấu hoặc lệch nhận thức (theo sửa mục 9: chỉ liệt kê người đã có mức biết + Thêm người) -->
+                <div class="ledger-group">
+                  <h3 class="ledger-group-title">Đang giấu hoặc lệch nhận thức (3)</h3>
+                  <div class="ledger-list">
+                    <!-- Sự thật 1 -->
+                    <div class="ledger-item" data-fact-item="sf1" data-fact-title="Khải giấu lá thư chưa gửi của ông chủ cũ">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-sf-1" aria-expanded="false">▸ Khải giấu lá thư chưa gửi của ông chủ cũ</button>
+                        <div class="ledger-row-badges">
+                          <span class="ledger-row-note" data-fact-summary="sf1">Biết 1 · Ngờ 1</span>
+                        </div>
+                      </div>
+                      <div id="det-sf-1" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Ông chủ cũ đã viết thư dặn Khải chỉ giao bản gốc tờ khế ước khi có mặt cả Hiền lẫn bà Tư.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Lưu ý</span><span class="ledger-kv-value">Bí mật</span></div>
+                          </div>
+                          <div class="ledger-kv">
+                            <span class="ledger-kv-label">Ai biết (nhân vật chưa biết là mặc định, không liệt kê)</span>
+                            <div class="know-person-list" data-fact-known-list="sf1"></div>
+                          </div>
+                          <div class="know-add-bar" data-fact-add-bar="sf1">
+                            <div class="form-field">
+                              <label class="form-label" for="add-know-sf1">Thêm người</label>
+                              <select id="add-know-sf1" class="input" data-add-person="sf1"></select>
+                            </div>
+                            <button type="button" class="btn btn-sm" data-open-add-know="sf1">Thêm người</button>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-open-form="form-edit-sf-1">Sửa sự thật</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-demo-action="Đã chuyển sự thật vào Đã xóa (trang mẫu).">Chuyển vào đã xóa</button>
+                          </div>
+                        </div>
+                        <form id="form-edit-sf-1" class="ledger-form-box hidden">
+                          <div class="form-label">Sửa sự thật: Khải giấu lá thư chưa gửi của ông chủ cũ</div>
+                          <div class="character-form-grid">
+                            <div class="form-field character-form-field-wide">
+                              <label class="form-label" for="esf1-content">Nội dung thật</label>
+                              <textarea id="esf1-content" class="textarea" rows="2">Ông chủ cũ đã viết thư dặn Khải chỉ giao bản gốc tờ khế ước khi có mặt cả Hiền lẫn bà Tư.</textarea>
+                            </div>
+                            <div class="form-field">
+                              <div class="settings-checkbox-row">
+                                <input id="esf1-reader" type="checkbox">
+                                <label class="form-label" for="esf1-reader">Cho người đọc biết trước</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="character-form-actions section-actions">
+                            <button type="button" class="btn btn-sm" data-save-form="form-edit-sf-1" data-toast-msg="Đã lưu sự thật (trang mẫu).">Lưu</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-edit-sf-1">Hủy</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+
+                    <!-- Sự thật 2 -->
+                    <div class="ledger-item" data-fact-item="sf2" data-fact-title="Chú Bảy Đò mới là người nhắn tin báo ông Phát">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-sf-2" aria-expanded="false">▸ Chú Bảy Đò mới là người nhắn tin báo ông Phát</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge badge-accent">Cho người đọc biết trước</span>
+                          <span class="ledger-row-note" data-fact-summary="sf2">Biết 1 · Tin sai 1</span>
+                        </div>
+                      </div>
+                      <div id="det-sf-2" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Chú Bảy Đò nhắn tin báo giờ kiểm kho vì bị ông Phát giữ giấy nợ ghe.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Người đọc biết</span><span class="ledger-kv-value">Cho người đọc biết trước: Bật · Người đọc biết từ chương 11 (qua sự kiện song song)</span></div>
+                          </div>
+                          <div class="ledger-kv">
+                            <span class="ledger-kv-label">Ai biết (nhân vật chưa biết là mặc định, không liệt kê)</span>
+                            <div class="know-person-list" data-fact-known-list="sf2"></div>
+                          </div>
+                          <div class="know-add-bar" data-fact-add-bar="sf2">
+                            <div class="form-field">
+                              <label class="form-label" for="add-know-sf2">Thêm người</label>
+                              <select id="add-know-sf2" class="input" data-add-person="sf2"></select>
+                            </div>
+                            <button type="button" class="btn btn-sm" data-open-add-know="sf2">Thêm người</button>
+                          </div>
+                          <div class="ledger-actions-row">
+                            <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa sự thật (trang mẫu).">Sửa sự thật</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-demo-action="Đã chuyển sự thật vào Đã xóa (trang mẫu).">Chuyển vào đã xóa</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Sự thật 3 -->
+                    <div class="ledger-item" data-fact-item="sf3" data-fact-title="Khoản nợ gỗ có hai bản khế ước khác chữ ký">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-sf-3" aria-expanded="false">▸ Khoản nợ gỗ có hai bản khế ước khác chữ ký</button>
+                        <div class="ledger-row-badges">
+                          <span class="ledger-row-note" data-fact-summary="sf3">Biết 3 · Ngờ 1</span>
+                        </div>
+                      </div>
+                      <div id="det-sf-3" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv"><span class="ledger-kv-label">Nội dung thật</span><span class="ledger-kv-value">Bản sao trong tủ bà Tư có nét chữ ký khác với bản gốc đang giấu.</span></div>
+                          <div class="ledger-kv">
+                            <span class="ledger-kv-label">Ai biết (nhân vật chưa biết là mặc định, không liệt kê)</span>
+                            <div class="know-person-list" data-fact-known-list="sf3"></div>
+                          </div>
+                          <div class="know-add-bar" data-fact-add-bar="sf3">
+                            <div class="form-field">
+                              <label class="form-label" for="add-know-sf3">Thêm người</label>
+                              <select id="add-know-sf3" class="input" data-add-person="sf3"></select>
+                            </div>
+                            <button type="button" class="btn btn-sm" data-open-add-know="sf3">Thêm người</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Khung sửa / thêm mức biết mở khi bấm Sửa mức biết hoặc Thêm người -->
+                <form id="know-editor-box" class="ledger-form-box hidden">
+                  <div class="form-label" id="know-editor-title">Sửa mức biết</div>
+                  <div class="character-form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="know-status-select">Mức biết</label>
+                      <select id="know-status-select" class="input">
+                        <option value="knows">Biết</option>
+                        <option value="suspects">Ngờ</option>
+                        <option value="believes_false">Tin sai</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="know-how-select">Cách biết</label>
+                      <select id="know-how-select" class="input">
+                        <option value="">(không ghi)</option>
+                        <option value="Tận mắt">Tận mắt</option>
+                        <option value="Được kể">Được kể</option>
+                        <option value="Tự suy ra">Tự suy ra</option>
+                        <option value="Bị lừa">Bị lừa</option>
+                      </select>
+                    </div>
+                    <div id="know-belief-field" class="form-field character-form-field-wide hidden">
+                      <label class="form-label" for="know-belief-input">Điều người đó tin</label>
+                      <input id="know-belief-input" class="input" type="text" placeholder="Ví dụ: Tin rằng Khải là người báo tin cho ông Phát.">
+                    </div>
+                  </div>
+                  <div class="character-form-actions section-actions">
+                    <button type="button" id="btn-save-know" class="btn btn-sm">Lưu mức biết</button>
+                    <button type="button" id="btn-reset-know" class="btn btn-ghost btn-sm">Đặt về Chưa biết</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-close-form="know-editor-box">Đóng</button>
+                  </div>
+                </form>
+
+                <!-- Nhóm 2: Ai cũng biết / Chỉ tác giả giữ / Đã xóa (gập mặc định) -->
+                <details class="plot-details">
+                  <summary>
+                    <span>Ai cũng đã biết · Chỉ tác giả giữ · Đã xóa (2)</span>
+                    <span class="ledger-row-note">Bấm để mở danh sách nền</span>
+                  </summary>
+                  <div class="plot-details-body">
+                    <div class="ledger-list">
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-sf-author" aria-expanded="false">▸ Sổ công nợ năm ngoái từng bị thay trang bìa</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Chỉ tác giả thấy</span>
+                          </div>
+                        </div>
+                        <div id="det-sf-author" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <p class="world-card-desc">Chỉ các vai lập kế hoạch và cập nhật sổ được thấy để giữ nhịp truyện; vai viết chưa được biết.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ledger-item">
+                        <div class="ledger-row-head">
+                          <button type="button" class="ledger-row-trigger" data-toggle-detail="det-sf-common" aria-expanded="false">▸ Trạm đò mở lại từ đầu tháng Mười</button>
+                          <div class="ledger-row-badges">
+                            <span class="badge">Ai cũng biết</span>
+                          </div>
+                        </div>
+                        <div id="det-sf-common" class="ledger-item-body hidden">
+                          <div class="ledger-detail-card">
+                            <p class="world-card-desc">Mọi nhân vật đều biết bến đò vừa mở lại sau đợt sửa cầu phao.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </section>
+            </div>
+
+            <!-- ============================================================
+                 MÀN 2: DÒNG THỜI GIAN (CÓ NGƯỜI BIẾT LÉN + NGOÀI TRANG)
+                 ============================================================ -->
+            <div id="screen-story-events" class="plot-ledger-section hidden">
+              <div class="plot-ledger-actions-bar">
+                <h2 class="settings-section-title characters-title">Dòng thời gian</h2>
+                <button type="button" id="btn-add-event" class="btn btn-primary" data-open-form="form-add-event" data-hide-trigger="btn-add-event">+ Thêm sự kiện</button>
+              </div>
+
+              <form id="form-add-event" class="ledger-form-box hidden">
+                <div class="form-label">Thêm sự kiện mới</div>
+                <div class="character-form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="ev-day">Ngày truyện (được nhập ≤ 0)</label>
+                    <input id="ev-day" class="input" type="number" value="15">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="ev-who">Người có mặt</label>
+                    <input id="ev-who" class="input" type="text" placeholder="Ví dụ: Hiền, Bà Tư">
+                  </div>
+                  <div class="form-field character-form-field-wide">
+                    <label class="form-label" for="ev-what">Việc gì đã xảy ra (ghi kèm nơi nếu cần)</label>
+                    <textarea id="ev-what" class="textarea" rows="2" placeholder="Nội dung sự kiện"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="ev-witness">Người biết lén (nghe lén / thấy lén)</label>
+                    <input id="ev-witness" class="input" type="text" placeholder="Ví dụ: Khải">
+                  </div>
+                  <div class="form-field">
+                    <div class="settings-checkbox-row">
+                      <input id="ev-offstage" type="checkbox">
+                      <label class="form-label" for="ev-offstage">Việc ngoài trang</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="character-form-actions section-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-form="form-add-event" data-toast-msg="Đã lưu sự kiện lên Dòng thời gian (trang mẫu).">Lưu sự kiện</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-close-form="form-add-event">Hủy</button>
+                </div>
+              </form>
+
+              <details class="plot-details">
+                <summary>
+                  <span>Việc ngoài trang trước khi mở truyện (ngày ≤ 0) (1)</span>
+                  <span class="ledger-row-note">Bấm để mở</span>
+                </summary>
+                <div class="plot-details-body">
+                  <div class="ledger-list">
+                    <div class="ledger-item">
+                      <div class="ledger-row-head">
+                        <button type="button" class="ledger-row-trigger" data-toggle-detail="det-ev-off1" aria-expanded="false">▸ Ngày -12 (20/10/2026) · Ông chủ cũ giao phong bì niêm phong cho Khải</button>
+                        <div class="ledger-row-badges">
+                          <span class="badge">Ngoài trang</span>
+                        </div>
+                      </div>
+                      <div id="det-ev-off1" class="ledger-item-body hidden">
+                        <div class="ledger-detail-card">
+                          <div class="ledger-kv-grid">
+                            <div class="ledger-kv"><span class="ledger-kv-label">Nội dung</span><span class="ledger-kv-value">Ông chủ cũ đưa phong bì niêm phong cho Khải cất giữ tại kho gỗ bến sông trước lúc lên chuyến xe sớm.</span></div>
+                            <div class="ledger-kv"><span class="ledger-kv-label">Người tham gia &amp; Mạch ngầm</span><span class="ledger-kv-value">Khải · Gắn mạch ngầm: Khải giấu lá thư chưa gửi của ông chủ cũ</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="ledger-group">
+                <h3 class="ledger-group-title">Diễn biến trong truyện (2)</h3>
+                <div class="ledger-list">
+                  <div class="ledger-item">
+                    <div class="ledger-row-head">
+                      <button type="button" class="ledger-row-trigger" data-toggle-detail="det-ev-1" aria-expanded="false">▸ Ngày 12 (13/11/2026, tối) · Bà Tư và Ông Phát bàn riêng về tờ khế ước cũ</button>
+                      <div class="ledger-row-badges">
+                        <span class="ledger-row-note">Chương 10</span>
+                        <span class="badge badge-accent">Người biết lén: Khải</span>
+                      </div>
+                    </div>
+                    <div id="det-ev-1" class="ledger-item-body hidden">
+                      <div class="ledger-detail-card">
+                        <div class="ledger-kv-grid">
+                          <div class="ledger-kv"><span class="ledger-kv-label">Nội dung sự kiện</span><span class="ledger-kv-value">Bà Tư và Ông Phát trao đổi riêng bên hiên kho về tờ khế ước năm ngoái; Khải đứng khuất sau đống lưới nghe trọn cuộc nói chuyện.</span></div>
+                          <div class="ledger-kv"><span class="ledger-kv-label">Người có mặt &amp; Người biết lén</span><span class="ledger-kv-value">Có mặt: Bà Tư, Ông Phát · Người biết lén: Khải · Quan trọng · Loại: lời nói</span></div>
+                        </div>
+                        <div class="ledger-actions-row">
+                          <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa sự kiện (trang mẫu).">Sửa</button>
+                          <button type="button" class="btn btn-danger btn-sm" data-demo-action="Đã xóa sự kiện (trang mẫu).">Xóa</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ledger-item">
+                    <div class="ledger-row-head">
+                      <button type="button" class="ledger-row-trigger" data-toggle-detail="det-ev-2" aria-expanded="false">▸ Ngày 14 (15/11/2026, sáng) · Hiền đối chiếu chữ ký ở nhà kho</button>
+                      <div class="ledger-row-badges">
+                        <span class="ledger-row-note">Chương 14</span>
+                        <span class="badge">Quan trọng</span>
+                      </div>
+                    </div>
+                    <div id="det-ev-2" class="ledger-item-body hidden">
+                      <div class="ledger-detail-card">
+                        <div class="ledger-kv-grid">
+                          <div class="ledger-kv"><span class="ledger-kv-label">Nội dung sự kiện</span><span class="ledger-kv-value">Hiền mang sổ công nợ cũ ra ánh sáng cửa kho và khẳng định nét chữ ký ở bản sao không giống chữ ông chủ cũ.</span></div>
+                          <div class="ledger-kv"><span class="ledger-kv-label">Người có mặt</span><span class="ledger-kv-value">Hiền</span></div>
+                        </div>
+                        <div class="ledger-actions-row">
+                          <button type="button" class="btn btn-sm" data-demo-action="Đã mở khung sửa sự kiện (trang mẫu).">Sửa</button>
+                          <button type="button" class="btn btn-danger btn-sm" data-demo-action="Đã xóa sự kiện (trang mẫu).">Xóa</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="demo-toast" class="demo-toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+      const toastEl = $("#demo-toast");
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toastEl || !msg) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+      };
+
+      const setVisible = (el, visible) => {
+        if (!el) return;
+        el.classList.toggle("hidden", !visible);
+      };
+
+      // Đổi phông Giấy dó / Sơn mài
+      $$("[data-demo-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.setAttribute("data-theme", btn.dataset.demoTheme);
+          $$("[data-demo-theme]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn))
+          );
+        });
+      });
+
+      // Chuyển màn Sổ cốt truyện / Dòng thời gian
+      const showScreen = (name) => {
+        setVisible($("#screen-plot-ledger"), name === "plot_ledger");
+        setVisible($("#screen-story-events"), name === "story_events");
+        $$("[data-demo-screen]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.demoScreen === name))
+        );
+        $$("[data-nav-sub]").forEach((a) => {
+          const isCur = a.dataset.navSub === name;
+          a.classList.toggle("active", isCur);
+          if (isCur) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+      };
+
+      $$("[data-demo-screen]").forEach((btn) => {
+        btn.addEventListener("click", () => showScreen(btn.dataset.demoScreen));
+      });
+      $$("[data-nav-sub]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          showScreen(a.dataset.navSub);
+        });
+      });
+      $$("[data-demo-nav]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Trang mẫu chỉ dựng hai màn Sổ cốt truyện và Dòng thời gian.");
+        });
+      });
+
+      // Chuyển 4 thẻ chọn trong Sổ cốt truyện
+      const showTab = (target) => {
+        $$("[data-tab]").forEach((b) => {
+          const on = b.dataset.tab === target;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+        ["arcs", "threads", "hidden", "facts"].forEach((id) => {
+          setVisible($("#tab-" + id), id === target);
+        });
+      };
+
+      $$("[data-tab]").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => showTab(tabBtn.dataset.tab));
+      });
+
+      // Mở / gập từng dòng chi tiết
+      const toggleRowDetail = (btn, forceOpen) => {
+        const box = $("#" + btn.dataset.toggleDetail);
+        if (!box) return;
+        const willOpen =
+          typeof forceOpen === "boolean"
+            ? forceOpen
+            : box.classList.contains("hidden");
+        setVisible(box, willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        const label = btn.textContent.replace(/^[▸▾]\s*/, "");
+        btn.textContent = (willOpen ? "▾ " : "▸ ") + label;
+      };
+
+      $$("[data-toggle-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleRowDetail(btn));
+      });
+
+      // Nút Mở hết chi tiết / Thu gọn hết chi tiết trên thanh xem thử
+      let allExpanded = false;
+      $("#btn-toggle-all-details").addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        $$("[data-toggle-detail]").forEach((btn) => toggleRowDetail(btn, allExpanded));
+        $$("details.plot-details").forEach((d) => {
+          d.open = allExpanded;
+        });
+        $("#btn-toggle-all-details").textContent = allExpanded
+          ? "Thu gọn chi tiết"
+          : "Mở hết chi tiết";
+      });
+
+      // Mở / đóng biểu mẫu và hộp xác nhận tại chỗ
+      const closeBox = (id) => {
+        const box = $("#" + id);
+        if (!box) return;
+        setVisible(box, false);
+        const trig = box.dataset.hiddenTrigger;
+        if (trig) setVisible($("#" + trig), true);
+      };
+
+      $$("[data-open-form]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.openForm;
+          const box = $("#" + targetId);
+          if (!box) return;
+          setVisible(box, true);
+          const hideTrig = btn.dataset.hideTrigger;
+          if (hideTrig) {
+            box.dataset.hiddenTrigger = hideTrig;
+            setVisible($("#" + hideTrig), false);
+          }
+        });
+      });
+
+      $$("[data-close-form]").forEach((btn) => {
+        btn.addEventListener("click", () => closeBox(btn.dataset.closeForm));
+      });
+
+      $$("[data-save-form]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeBox(btn.dataset.saveForm);
+          showToast(btn.dataset.toastMsg || "Đã lưu (trang mẫu).");
+        });
+      });
+
+      $$("[data-demo-action]").forEach((btn) => {
+        btn.addEventListener("click", () => showToast(btn.dataset.demoAction));
+      });
+
+      // Bộ lọc loại ở thẻ Mạch ngầm
+      $$("[data-filter-hidden]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filterHidden;
+          $$("[data-filter-hidden]").forEach((b) =>
+            b.classList.toggle("is-active", b === btn)
+          );
+          $$("[data-hidden-item]").forEach((item) => {
+            const cats = (item.dataset.categories || "").split(",");
+            setVisible(item, cat === "all" || cats.includes(cat));
+          });
+          $$("[data-hidden-group]").forEach((grp) => {
+            const visibleCount = $$("[data-hidden-item]", grp).filter(
+              (el) => !el.classList.contains("hidden")
+            ).length;
+            setVisible(grp, visibleCount > 0);
+          });
+        });
+      });
+
+      // Nhảy thẳng từ Mạch ngầm sang dòng tương ứng ở Sự thật & Ai biết
+      $$("[data-jump-fact]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showTab("facts");
+          const rowId = btn.dataset.jumpFact;
+          const trig = $(`[data-toggle-detail="${rowId}"]`);
+          if (trig) toggleRowDetail(trig, true);
+        });
+      });
+
+      // Danh sách Ai biết dạng danh sách người đã biết + Thêm người (theo sửa mục 9)
+      const ALL_FACT_CHARACTERS = ["Hiền", "Khải", "Bà Tư", "Ông Phát", "Chú Bảy Đò"];
+      const factKnowledgeState = {
+        sf1: [
+          { char: "Khải", status: "knows", how: "Tận mắt", belief: "" },
+          { char: "Hiền", status: "suspects", how: "Tự suy ra", belief: "" },
+        ],
+        sf2: [
+          { char: "Ông Phát", status: "knows", how: "Tận mắt", belief: "" },
+          { char: "Hiền", status: "believes_false", how: "Tự suy ra", belief: "Tin rằng Khải là người gọi điện báo trước cho ông Phát." },
+        ],
+        sf3: [
+          { char: "Hiền", status: "knows", how: "Tận mắt", belief: "" },
+          { char: "Khải", status: "knows", how: "Tận mắt", belief: "" },
+          { char: "Bà Tư", status: "suspects", how: "Được kể", belief: "" },
+          { char: "Ông Phát", status: "knows", how: "Tận mắt", belief: "" },
+        ],
+      };
+
+      const knowBox = $("#know-editor-box");
+      const knowTitle = $("#know-editor-title");
+      const knowStatus = $("#know-status-select");
+      const knowHow = $("#know-how-select");
+      const knowBeliefField = $("#know-belief-field");
+      const knowBeliefInput = $("#know-belief-input");
+      let activeKnowTarget = null;
+
+      const STATUS_LABELS = {
+        knows: ["know-full", "Biết"],
+        suspects: ["know-part", "Ngờ"],
+        believes_false: ["know-false", "Tin sai"],
+        none: ["know-none", "Chưa biết"],
+      };
+
+      const syncBeliefVisibility = () => {
+        setVisible(knowBeliefField, knowStatus.value === "believes_false");
+      };
+      knowStatus.addEventListener("change", syncBeliefVisibility);
+
+      const openKnowEditor = (factId, charName, existingRow) => {
+        const itemEl = $(`[data-fact-item="${factId}"]`);
+        const factTitle = itemEl ? itemEl.dataset.factTitle : factId;
+        activeKnowTarget = { factId, charName };
+        knowTitle.textContent =
+          (existingRow ? "Sửa mức biết: " : "Thêm mức biết: ") +
+          charName +
+          " — " +
+          factTitle;
+        knowStatus.value = existingRow ? existingRow.status : "knows";
+        knowHow.value = existingRow ? existingRow.how || "" : "";
+        knowBeliefInput.value = existingRow ? existingRow.belief || "" : "";
+        syncBeliefVisibility();
+        setVisible(knowBox, true);
+      };
+
+      const renderFactKnowledge = (factId) => {
+        const listEl = $(`[data-fact-known-list="${factId}"]`);
+        const sumEl = $(`[data-fact-summary="${factId}"]`);
+        const selEl = $(`[data-add-person="${factId}"]`);
+        const rows = factKnowledgeState[factId] || [];
+
+        if (sumEl) {
+          const cKnows = rows.filter((r) => r.status === "knows").length;
+          const cSusp = rows.filter((r) => r.status === "suspects").length;
+          const cFalse = rows.filter((r) => r.status === "believes_false").length;
+          const parts = [];
+          if (cKnows) parts.push("Biết " + cKnows);
+          if (cSusp) parts.push("Ngờ " + cSusp);
+          if (cFalse) parts.push("Tin sai " + cFalse);
+          sumEl.textContent = parts.length ? parts.join(" · ") : "Chưa ai biết";
+        }
+
+        if (listEl) {
+          listEl.replaceChildren();
+          if (!rows.length) {
+            const emptyNote = document.createElement("span");
+            emptyNote.className = "ledger-row-note";
+            emptyNote.textContent = "Chưa có nhân vật nào biết, ngờ hay tin sai sự thật này.";
+            listEl.appendChild(emptyNote);
+          } else {
+            for (const entry of rows) {
+              const rowEl = document.createElement("div");
+              rowEl.className = "know-person-row";
+              const mainEl = document.createElement("div");
+              mainEl.className = "know-person-main";
+              const pair = STATUS_LABELS[entry.status] || STATUS_LABELS.knows;
+              const knowSpan = document.createElement("span");
+              knowSpan.className = "know " + pair[0];
+              knowSpan.textContent = entry.char + " — " + pair[1];
+              mainEl.appendChild(knowSpan);
+              const metaBits = [];
+              if (entry.how) metaBits.push("Cách biết: " + entry.how);
+              if (entry.status === "believes_false" && entry.belief) {
+                metaBits.push("Tin: " + entry.belief);
+              }
+              if (metaBits.length) {
+                const metaSpan = document.createElement("span");
+                metaSpan.className = "know-person-meta";
+                metaSpan.textContent = metaBits.join(" · ");
+                mainEl.appendChild(metaSpan);
+              }
+              rowEl.appendChild(mainEl);
+
+              const actsEl = document.createElement("div");
+              actsEl.className = "ledger-actions-row";
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "btn btn-sm";
+              editBtn.textContent = "Sửa mức biết";
+              editBtn.addEventListener("click", () => openKnowEditor(factId, entry.char, entry));
+              const resetBtn = document.createElement("button");
+              resetBtn.type = "button";
+              resetBtn.className = "btn btn-ghost btn-sm";
+              resetBtn.textContent = "Đặt về Chưa biết";
+              resetBtn.addEventListener("click", () => {
+                factKnowledgeState[factId] = rows.filter((r) => r.char !== entry.char);
+                renderFactKnowledge(factId);
+                showToast("Đã đặt " + entry.char + " về Chưa biết.");
+              });
+              actsEl.appendChild(editBtn);
+              actsEl.appendChild(resetBtn);
+              rowEl.appendChild(actsEl);
+              listEl.appendChild(rowEl);
+            }
+          }
+        }
+
+        if (selEl) {
+          const usedNames = new Set(rows.map((r) => r.char));
+          const avail = ALL_FACT_CHARACTERS.filter((name) => !usedNames.has(name));
+          selEl.replaceChildren();
+          if (!avail.length) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "(Mọi nhân vật đã có mức biết)";
+            selEl.appendChild(opt);
+            selEl.disabled = true;
+          } else {
+            selEl.disabled = false;
+            for (const name of avail) {
+              const opt = document.createElement("option");
+              opt.value = name;
+              opt.textContent = name;
+              selEl.appendChild(opt);
+            }
+          }
+        }
+      };
+
+      ["sf1", "sf2", "sf3"].forEach(renderFactKnowledge);
+
+      $$("[data-open-add-know]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const factId = btn.dataset.openAddKnow;
+          const selEl = $(`[data-add-person="${factId}"]`);
+          const chosen = selEl ? selEl.value : "";
+          if (!chosen) {
+            showToast("Không còn nhân vật nào đang ở mức Chưa biết.");
+            return;
+          }
+          openKnowEditor(factId, chosen, null);
+        });
+      });
+
+      $("#btn-save-know").addEventListener("click", () => {
+        if (!activeKnowTarget) return;
+        const { factId, charName } = activeKnowTarget;
+        const rows = factKnowledgeState[factId] || [];
+        const nextRow = {
+          char: charName,
+          status: knowStatus.value,
+          how: knowHow.value,
+          belief: knowStatus.value === "believes_false" ? knowBeliefInput.value.trim() : "",
+        };
+        const idx = rows.findIndex((r) => r.char === charName);
+        if (idx >= 0) rows[idx] = nextRow;
+        else rows.push(nextRow);
+        factKnowledgeState[factId] = rows;
+        renderFactKnowledge(factId);
+        setVisible(knowBox, false);
+        showToast("Đã cập nhật mức biết cho " + charName + ".");
+      });
+
+      $("#btn-reset-know").addEventListener("click", () => {
+        if (!activeKnowTarget) return;
+        const { factId, charName } = activeKnowTarget;
+        factKnowledgeState[factId] = (factKnowledgeState[factId] || []).filter(
+          (r) => r.char !== charName
+        );
+        renderFactKnowledge(factId);
+        setVisible(knowBox, false);
+        showToast("Đã đặt " + charName + " về Chưa biết.");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3237 @@
+{
+  "format_version": 1,
+  "calendar_note": "Ngày truyện 1 = thứ Bảy 06/09/2025 (dương lịch). Ngày truyện đếm bằng số; GĐ7 đổi sang lớp lịch.",
+  "book": {
+    "title": "Tiếng tích tắc dưới hiên nhà",
+    "description": "Truyện tình cảm đời thường ở Hà Nội về hành trình gìn giữ tiệm sửa đồng hồ cũ dưới chân cầu thang khu tập thể và sự gắn kết giữa những con người cùng chung ký ức."
+  },
+  "setting_profile": {
+    "cultural_sphere": "vn_indigenous",
+    "temporal_era": "contemporary_modern",
+    "world_rule_mode": "mundane_realistic",
+    "narrative_pov": "third_limited",
+    "pov_character": "Hiền"
+  },
+  "character": [
+    {
+      "name": "Hiền",
+      "aliases": [
+        "cô Hiền",
+        "chị Hiền"
+      ],
+      "gender": "female",
+      "age": 28,
+      "generation": "young_adult",
+      "tier": "main",
+      "dialogue_color_slot": 1,
+      "core_json": {
+        "identity": "Hiền (cô Hiền, chị Hiền), nữ 28 tuổi, nguyên kế toán xây dựng vừa xin nghỉ việc về tiếp quản tiệm sửa đồng hồ nhỏ dưới chân cầu thang khu tập thể khi bố nằm viện.",
+        "knowledge_voice": "Cô thạo tính toán sổ sách, ghi phiếu tiếp nhận rành mạch từng món đồ và quen chăm bố ốm ở viện; tay nghề sửa cơ khí chính xác mới tập làm nên các ca cân chỉnh dây tóc khó vẫn lúng túng, ngoài ra cô biết pha trà thảo mộc dịu giúp dễ ngủ. Câu nói thường ngắn gọn, xưng hô đúng mực; khi giận hay nói chậm từng chữ và giữ khoảng cách. Bị khách vặn trước đông người thường mang phiếu ký ra đối chiếu nhẹ nhàng, trừ phi họ xúc phạm bố mới mời khu vực can thiệp; được biếu tiền mặt thường từ chối, trừ phi là tiền thuốc cấp cứu cho bố mới viết giấy vay.",
+        "inner_nature": "Cô dồn sức giữ tiệm sửa đồng hồ đỏ đèn để bố an tâm dưỡng bệnh và học cho vững nghề. Giữa trách nhiệm gia đình và cuộc sống riêng, cô luôn đặt bố và tiệm lên trước; sợ nhất bố trở nặng trước khi kịp làm ông yên lòng hoặc tiệm bị dỡ bỏ. Cô tự thấy mình cứng cỏi độc lập, trọng chữ tín, dễ tự ái khi bị coi thường phận nữ, hay ôm đồm việc khó đến mức em trai và bạn bè thấy bị gạt ra rìa, đồng thời dễ vội đoán người làm quy hoạch đều vô cảm.",
+        "appearance": "Dáng người dong dỏng cao, gầy mảnh nhưng bước đi dứt khoát. Gương mặt thanh tú, sống mũi thẳng, gò má hơi xanh sau những đêm thức viện; tóc đen dài buộc gọn sau gáy bằng kẹp kim loại bạc, mắt nâu sáng chăm chú không chớp khi soi bánh răng. Mu bàn tay phải có vết sẹo nhỏ mờ do mảnh kính vỡ từ bé. Thường mặc sơ mi thô kẻ ca rô nhạt với quần tây tối màu, ngồi bàn kính khoác thêm tạp dề vải ghi xám; giọng trong hơi trầm ở âm cuối, ấn tượng ban đầu hơi nghiêm nghị khó gần.",
+        "backstory": "Mẹ mất năm cô học lớp mười, cô nhìn bố một mình cặm cụi bên kính lúp nuôi hai chị em; từng thi trượt đại học năm đầu vì phụ việc nhà trước khi đỗ ngành tài chính và gom góp suốt năm năm đi làm để dành tiền chữa tim cho bố."
+      }
+    },
+    {
+      "name": "Khải",
+      "aliases": [
+        "anh Khải"
+      ],
+      "gender": "male",
+      "age": 31,
+      "generation": "young_adult",
+      "tier": "main",
+      "dialogue_color_slot": 2,
+      "core_json": {
+        "identity": "Khải (anh Khải), nam 31 tuổi, kiến trúc sư chủ trì đồ án khảo sát và cải tạo cụm nhà tập thể cũ thuộc Công ty Tư vấn Kiến trúc Hà Nội.",
+        "knowledge_voice": "Anh vững tư duy không gian, phác thảo tay và dựng mô hình 3D nhanh, nắm chắc quy chuẩn an toàn phòng cháy và kết cấu công trình; thổi kèn harmonica cổ điển rất thạo nhưng còn vụng chuyện tình cảm riêng. Ăn nói mạch lạc, hay dùng ví von nhẹ làm dịu căng thẳng. Bị cấp trên ép hay dân phố chỉ trích thường trải bản vẽ và số liệu ra chứng minh bình tĩnh hoặc lắng nghe hết lời phàn nàn, trừ phi quá khích gây mất an toàn; được nhà thầu gạ hoa hồng thì dứt khoát trả lại.",
+        "inner_nature": "Anh muốn hoàn thành đồ án vừa đạt chuẩn an toàn vừa giữ được góc sinh hoạt nhiều ký ức cho cư dân. Giữa chỉ tiêu tiến độ công ty và nguyện vọng người dân, anh luôn tìm cách dung hòa dù chịu sức ép; sợ nhất bản vẽ của mình thành cớ đẩy người nghèo ra đường. Tự coi là người duy lý cứng rắn nhưng thật ra dễ mủi lòng trước những phận đời lam lũ; quá cầu toàn nên hay sửa bản vẽ thâu đêm làm cả nhóm phải chạy theo, thoạt đầu dễ ngỡ người dân bám tiệm chỉ vì buôn bán nhỏ.",
+        "appearance": "Dáng cao ráo vai rộng hơi gầy, hay đeo ba lô da và ống đựng bản vẽ; mặt góc cạnh, lông mày rậm có vết sẹo nhỏ ở đuôi mày trái, mắt sắc sau cặp kính titan mỏng, tóc đen rẽ ngôi gọn. Thường mặc sơ mi sáng màu xắn tay áo, quần kaki be và giày da nâu sờn mũi; giọng nam trung ấm chuẩn Hà Nội.",
+        "backstory": "Lớn lên ở khu tập thể đường sắt Gia Lâm trước khi bị giải tỏa trắng, anh mang nỗi tiếc ký ức cũ; tốt nghiệp thủ khoa Kiến trúc, từng tu nghiệp hai năm ở Pháp rồi từ chối tập đoàn ngoại để về làm các dự án đô thị công cộng."
+      }
+    },
+    {
+      "name": "Ông Thịnh",
+      "aliases": [
+        "bố Hiền",
+        "chú Thịnh",
+        "ông thợ đồng hồ"
+      ],
+      "gender": "male",
+      "age": 63,
+      "generation": "elderly",
+      "tier": "main",
+      "dialogue_color_slot": 3,
+      "core_json": {
+        "identity": "Ông Thịnh (bố Hiền, chú Thịnh), 63 tuổi, thợ sửa đồng hồ thủ công hơn bốn mươi năm gắn với tiệm nhỏ dưới chân cầu thang khu tập thể, hiện đang nằm viện điều trị suy tim.",
+        "knowledge_voice": "Ông bắt bệnh đồng hồ cơ tinh tường chỉ qua tiếng gõ bánh xe gai và từng đoạt giải nhì cờ tướng quận Hoàn Kiếm thời trẻ, nhưng sức khỏe tim mạch giờ suy giảm nặng. Nói nhỏ nhẹ, dùng xưng hô Hà Nội xưa. Bị gặng hỏi về chiếc đồng hồ bỏ túi khắc chữ thường cười gạt đi bảo của khách gửi lâu năm, trừ phi con gái đã mở ra xem mới thở dài hé một phần sự thật; lên cơn khó thở thường bấm chuông và tập thở đều để con cái khỏi hoảng.",
+        "inner_nature": "Ông mong chữa khỏi cơn đau tim để về phục chế trọn vẹn chiếc đồng hồ kỷ vật cũ và truyền lại ngọn lửa nghề cho Hiền. Giữa giữ nghề truyền thống và lo con gái vất vả, ông luôn day dứt; sợ nhất thành gánh nặng nợ nần cho các con và món nợ ân tình thời trẻ bị chôn vùi. Giữ danh dự người thợ hơn vàng bạc, tự nhận mình già gàn dở nhưng kỳ thực là điểm tựa tinh thần của cả nhà; hay giấu bệnh tật chịu một mình và từng ác cảm với dự án cải tạo.",
+        "appearance": "Người hơi gầy, lưng còng nhẹ do nhiều năm cúi bên bàn kính; mặt chữ điền nhiều nếp nhăn hiền hậu, tóc hoa râm thái dương bạc trắng, ngón cái và trỏ tay phải chai sần. Ở viện mặc đồ bệnh nhân xanh nhạt, giọng ấm hơi khàn ngắt quãng vì hụt hơi.",
+        "backstory": "Từng là thợ đo lường cơ khí chính xác nhà máy Trần Hưng Đạo thời bao cấp; sau khi tinh giản biên chế đã mở tiệm sửa đồng hồ nuôi hai con mồ côi mẹ và vẫn day dứt vì mất liên lạc với người bạn thân sau chuyến đi năm 1989."
+      }
+    },
+    {
+      "name": "Ngọc Mai",
+      "aliases": [
+        "cô Mai",
+        "chị Mai",
+        "Mai"
+      ],
+      "gender": "female",
+      "age": 28,
+      "generation": "young_adult",
+      "tier": "main",
+      "dialogue_color_slot": 4,
+      "core_json": {
+        "identity": "Ngọc Mai (cô Mai, chị Mai, Mai), nữ 28 tuổi, chủ quán cà phê Góc Nhỏ thuê mặt bằng ngay cạnh tiệm sửa đồng hồ, bạn thân nối khố của Hiền.",
+        "knowledge_voice": "Cô pha chế điêu luyện, khéo giao tiếp cộng đồng, nhạy nắm bắt tâm lý khách và rất khéo cắm hoa, làm bánh ngọt Pháp; tính đôi lúc bốc đồng và hay chi tay quá rộng cho bạn bè. Nói năng dí dỏm, hay pha trò châm chọc nhẹ nhưng khuyên bạn rất gan ruột. Thấy Hiền thiếu tiền thuốc thường lẳng lặng dúi tiền két vào túi áo bạn rồi quay đi, trừ phi bạn từ chối mới nói khéo là tiền đặt bánh; gặp hàng xóm nói kháy vẫn nhã nhặn mời trà, trừ phi đụng tới danh dự người nhà.",
+        "inner_nature": "Cô muốn gây dựng quán thành chốn tụ họp ấm áp cho cả khu tập thể và tích vốn mở rộng chuỗi nhỏ. Coi trọng tình bạn chân thành, ghét thói đạo đức giả và ích kỷ; sợ nhất cảnh cô độc hoặc bị bạn thân giấu nỗi buồn chịu một mình. Tự coi mình vô tư ít sầu nhưng thật ra hay trăn trở và dễ tổn thương; nết nhanh mồm dễ xen hơi sâu chuyện người khác và hay mặc định người nói năng bài bản là cổ hủ.",
+        "appearance": "Dáng nhỏ nhắn nhanh nhẹn, luôn tay luôn chân; mặt tròn có má lúm đồng tiền, răng khểnh trắng và nốt ruồi nhỏ nơi khóe môi trên bên phải. Tóc nâu hạt dẻ uốn xoăn ngắn chấm vai hay cài nơ, mắt đen láy tinh nhanh. Thích mặc áo phông rộng in hình, chân váy bò ngắn và tạp dề hoa nâu của quán; giọng giòn tan, tiếng cười sảng khoái dễ lan khắp sân.",
+        "backstory": "Lớn lên trong gia đình buôn bán phố cổ, làm pha chế chuỗi suốt năm năm trước khi gom vốn mở quán riêng; từng tan vỡ một mối tình sâu vì nhà bên kia chê xuất thân buôn bán bình dân nên luôn sát cánh bên Hiền những lúc ngặt nghèo."
+      }
+    },
+    {
+      "name": "Bác Dũng",
+      "aliases": [
+        "ông Dũng",
+        "bác tổ trưởng"
+      ],
+      "gender": "male",
+      "age": 58,
+      "generation": "elderly",
+      "tier": "support",
+      "core_json": {
+        "identity": "Bác Dũng (ông Dũng, bác tổ trưởng), nam 58 tuổi, sĩ quan quân đội về hưu, tổ trưởng tổ dân phố 12 phụ trách hòa giải và đoàn thể của khu tập thể.",
+        "knowledge_voice": "Bác quen đứng ra dàn xếp bằng cả lý lẽ quy định lẫn tình hàng xóm và sửa đồ điện quạt hỏng cho người già neo đơn rất nhanh. Nói to, rành rọt, giữ nhịp kỷ luật nhưng giọng đượm chân tình. Khi bị dân phố nghi thiên vị thường mở ngay sổ họp và biên bản ra công khai, trừ phi bị xúc phạm danh dự mới yêu cầu lập biên bản tại chỗ.",
+        "inner_nature": "Bác mong giữ trật tự trị an, gắn kết tình làng nghĩa xóm và bảo vệ quyền lợi chính đáng cho bà con trong đợt cải tạo khu nhà. Hãnh diện vì được dân tin bầu suốt ba nhiệm kỳ, ghét thói cậy quyền nhưng đôi khi hơi máy móc giấy tờ làm chậm việc cần xử lý linh hoạt.",
+        "appearance": "Dáng vạm vỡ, lưng thẳng tắp và bước đi vững chãi; mặt vuông sạm nắng, quai hàm bạnh, hay mặc đồ cựu chiến binh xanh lá hoặc sơ mi cộc tay cài bút túi ngực.",
+        "backstory": "Xuất ngũ về hưu tại khu tập thể hơn chục năm, chứng kiến từng hộ dân chuyển đến chuyển đi dưới tán cây bàng sân chung."
+      }
+    },
+    {
+      "name": "Huy",
+      "aliases": [
+        "em Huy"
+      ],
+      "gender": "male",
+      "age": 22,
+      "generation": "young_adult",
+      "tier": "support",
+      "core_json": {
+        "identity": "Huy (em Huy), nam 22 tuổi, sinh viên năm cuối ngành Cơ điện tử Bách khoa Hà Nội, em trai ruột của Hiền, chạy xe ôm công nghệ phụ tiền nhà.",
+        "knowledge_voice": "Cậu giỏi lập trình vi điều khiển và sửa mạch điện, từng tự chế mạch chuông báo cho tiệm của bố, nhưng còn ít va chạm chuyện xã hội. Ít nói, xưng hô lễ phép với chị và bố, hay gãi đầu bẽn lẽn khi được khen; thấy bố mệt trong viện thường chạy gọi bác sĩ và báo ngay cho chị gái, quen âm thầm làm thay phần nặng hơn là kể lể.",
+        "inner_nature": "Cậu muốn tốt nghiệp đúng hạn với tấm bằng khá để sớm tìm việc ổn định, đỡ đần chị gái gánh thuốc thang cho bố. Hãnh diện vì tự lo được học phí, nặng lòng hiếu thảo nhưng dễ bồng bột nóng nảy khi thấy người nhà bị ức hiếp.",
+        "appearance": "Dáng cao gầy hơi lòng khòng, mặt sáng với đôi mắt một mí tinh anh và nụ cười hiền giống bố; thường mặc áo khoác sinh viên hoặc áo gió xe ôm, tay dính dầu mỡ.",
+        "backstory": "Mất mẹ từ bé, lớn lên dưới bàn tay chăm nom của bố Thịnh và chị Hiền nên quen tự lập kiếm thêm từ năm nhất."
+      }
+    },
+    {
+      "name": "Anh Tuân",
+      "aliases": [
+        "Tuân",
+        "trưởng phòng Tuân"
+      ],
+      "gender": "male",
+      "age": 38,
+      "generation": "middle_aged",
+      "tier": "support",
+      "core_json": {
+        "identity": "Anh Tuân (Tuân, trưởng phòng Tuân), nam 38 tuổi, trưởng phòng thiết kế số 2 của Công ty Tư vấn Kiến trúc, cấp trên trực tiếp quản lý đồ án của Khải.",
+        "knowledge_voice": "Anh thạo quan hệ đối ngoại, xử lý hồ sơ pháp lý và hát quan họ giao lưu rất ngọt, hay dùng thuật ngữ quản trị sắc sảo mang tính áp đặt ngầm. Thấy Khải nộp chậm bản vẽ thường gõ bàn nhắc tiến độ và dọa trừ thưởng cả nhóm, trừ phi chỉ ra sai số kết cấu có nguy cơ sập công trình mới chịu nới thêm hai ngày.",
+        "inner_nature": "Anh nhắm hoàn thành dự án cải tạo đúng hạn để được cất nhắc lên phó giám đốc kỹ thuật. Đặt tiến độ hợp đồng và ý muốn chủ đầu tư lên đầu, thực dụng đến mức dễ bỏ qua kế sinh nhai của cư dân khu tập thể.",
+        "appearance": "Dáng người hơi đậm, bước đi bệ vệ tự tin; mặt tròn, mắt híp khi cười tính toán, tóc chải gel bóng và mặc com-lê đeo đồng hồ Thụy Sĩ.",
+        "backstory": "Từ kỹ sư thiết kế đi lên nhờ khéo giữ tiến độ hợp đồng và xử lý êm thấm nhiều dự án phức tạp cho ban giám đốc."
+      }
+    },
+    {
+      "name": "Cô Yến",
+      "aliases": [
+        "điều dưỡng Yến",
+        "y tá Yến"
+      ],
+      "gender": "female",
+      "age": 45,
+      "generation": "middle_aged",
+      "tier": "support",
+      "core_json": {
+        "identity": "Cô Yến (điều dưỡng Yến, y tá Yến), nữ 45 tuổi, điều dưỡng trưởng khoa Tim mạch Bệnh viện Bạch Mai, phụ trách theo dõi trực tiếp ca bệnh của ông Thịnh.",
+        "knowledge_voice": "Cô nắm chắc phác đồ chăm sóc tim mạch và có trí nhớ phi thường về tên tuổi, nhóm máu, bệnh án của hàng trăm bệnh nhân từng qua khoa. Giọng nói ấm áp nhưng dứt khoát có uy lực; gặp người nhà xin vào ngoài giờ thăm bệnh thường kiên quyết giải thích để giữ yên cho buồng tim, trừ phi người từ quê xa mới lên mới linh động cho nhìn qua cửa kính.",
+        "inner_nature": "Cô mong bệnh nhân tim mạch hồi phục ổn định để xuất viện an toàn. Tự hào vì danh hiệu điều dưỡng ưu tú nhiều năm và giữ lương tâm nghề nghiêm cẩn, ghét sự cẩu thả dù sự nghiêm khắc ban đầu dễ làm thân nhân hồi hộp.",
+        "appearance": "Dáng người vừa phải hơi đậm, tác phong thoăn thoắt chuẩn xác; gương mặt đôn hậu với ánh nhìn nghiêm nghị sau cặp kính trắng. Mặc áo blouse trắng tinh tươm, mũ trùm điều dưỡng chỉnh tề và đeo thẻ tên ngay ngắn trên ngực.",
+        "backstory": "Hơn hai chục năm gắn bó với buồng cấp cứu và điều trị khoa Tim mạch tuyến đầu, quen cả nỗi vất vả lẫn những lần giành giật từng nhịp thở cho người bệnh."
+      }
+    },
+    {
+      "name": "Ông Bách",
+      "aliases": [
+        "bác Bách",
+        "ông giáo Bách"
+      ],
+      "gender": "male",
+      "age": 65,
+      "generation": "elderly",
+      "tier": "support",
+      "core_json": {
+        "identity": "Ông Bách (bác Bách, ông giáo Bách), nam 65 tuổi, cán bộ hưu trí ngành bưu điện ở phòng 204 tầng hai, bạn cờ tướng quen thuộc của ông Thịnh dưới gốc bàng.",
+        "knowledge_voice": "Ông am hiểu lịch sử phố cổ, nghệ thuật pha trà sen và viết thư pháp Hán Nôm rất đẹp, nói năng từ tốn lịch thiệp đậm giọng Hà Nội cũ. Khi ông Thịnh nằm viện lâu, chiều nào ông cũng ra gốc bàng pha trà, tiếp chuyện và cập nhật sức khỏe bạn cho bà con lối xóm, trừ phi mưa to mới dọn vào hành lang tầng một.",
+        "inner_nature": "Ông mong giữ nếp sống văn hóa tao nhã nơi khu tập thể và tự tay sưu tầm phục chế bộ đồng hồ quả lắc Pháp cổ. Trọng tình bạn tuổi già bền bỉ nhưng hay hoài niệm so sánh xưa nay khiến lớp trẻ thoạt nghe thấy khó gần.",
+        "appearance": "Dáng thanh mảnh khoan thai, mặt quắc thước với chòm râu bạc dài tỉa gọn và đôi mắt sáng; hay mặc áo sơ mi đũi khuy tàu hoặc bộ lụa mềm.",
+        "backstory": "Sống gần trọn đời người ở khu tập thể, từng nhiều năm viết câu đối mừng thọ giúp các cụ già trong ngõ mỗi dịp xuân về."
+      }
+    },
+    {
+      "name": "Chị Thảo",
+      "aliases": [
+        "cô Thảo",
+        "Thảo hoa quả"
+      ],
+      "gender": "female",
+      "age": 34,
+      "generation": "middle_aged",
+      "tier": "support",
+      "core_json": {
+        "identity": "Chị Thảo (cô Thảo, Thảo hoa quả), nữ 34 tuổi, chủ sạp hoa quả tươi ở cổng phụ khu tập thể, khách quen nhiều năm của tiệm sửa đồng hồ ông Thịnh.",
+        "knowledge_voice": "Chị buôn bán xởi lởi, cân đo thật thà và khéo gọt tỉa mâm ngũ quả lễ Tết đẹp mắt, hay biếu thêm quả thơm giữ khách quen lối xóm. Giọng sang sảng cười giòn khắp cổng chợ; gặp mối lạ chào bán hàng rẻ không rõ nguồn gốc thường dứt khoát từ chối để giữ sức khỏe cho bà con, trừ phi có giấy kiểm định rõ ràng.",
+        "inner_nature": "Chị mong việc buôn bán ổn định để góp tiền mua một căn chung cư nhỏ cho hai mẹ con ra ở riêng. Tự hào tự tay nuôi con gái học giỏi không dựa dẫm ai, trọng tình láng giềng che chở nhưng đôi lúc tin người quá dễ nên từng bị lừa mất tiền hàng.",
+        "appearance": "Dáng đẫy đà khỏe khoắn, gánh hai sọt hoa quả thoăn thoắt không biết mệt; gương mặt đầy đặn, da bánh mật chất phác hiền hậu. Thường mặc áo bà ba tối màu hoặc áo chống nắng hoa nhí, đeo tạp dề vải có túi lớn đựng tiền lẻ.",
+        "backstory": "Một mình bươn chải nuôi con gái từ sạp quả cổng chợ phụ, từng nhiều lần được bố con ông Thịnh giúp sửa đồng hồ mà chẳng lấy tiền công."
+      }
+    },
+    {
+      "name": "Bác Vinh",
+      "aliases": [
+        "Vinh thợ cạo"
+      ],
+      "gender": "male",
+      "age": 52,
+      "generation": "middle_aged",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Thợ cắt tóc vỉa hè 52 tuổi dưới gốc bàng đối diện tiệm đồng hồ, đang mở ghế tiếp khách và rôm rả chuyện phố; người gầy da ngăm, áo choàng trắng dính tóc con, tay kéo tông-đơ thoăn thoắt và nói chuyện bình dân hay góp tin hàng xóm."
+      }
+    },
+    {
+      "name": "Chú Quang",
+      "aliases": [
+        "ông Quang",
+        "chú bảo vệ"
+      ],
+      "gender": "male",
+      "age": 55,
+      "generation": "elderly",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Bảo vệ trông nhà xe khu tập thể 55 tuổi, trực cổng nhắc cư dân khóa cổ xe ban đêm; dáng thấp đậm trong bộ đồ bảo vệ xanh bạc màu, chùm chìa khóa lủng lẳng bên hông, ăn nói cẩn trọng đúng giờ giấc."
+      }
+    },
+    {
+      "name": "Lam",
+      "aliases": [
+        "bé Lam"
+      ],
+      "gender": "female",
+      "age": 20,
+      "generation": "young_adult",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Sinh viên năm hai 20 tuổi phụ việc bưng bê rửa tách tại quán cà phê của Ngọc Mai; dáng nhỏ nhắn buộc tóc đuôi ngựa, đeo kính cận tròn to, luôn mỉm cười chào khách và nhanh tay dọn bàn theo lời dặn của chị chủ."
+      }
+    },
+    {
+      "name": "Anh Hùng",
+      "aliases": [
+        "Hùng giao hàng"
+      ],
+      "gender": "male",
+      "age": 35,
+      "generation": "middle_aged",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Người giao linh kiện đồng hồ từ Hàng Buồm 35 tuổi quen tiệm ông Thịnh hơn chục năm; đi xe máy cũ chở thùng xốp sau yên, mặc áo gió sờn vai, ăn nói xốc vác gọn lẹ và nắm giá phụ tùng ngoài phố."
+      }
+    },
+    {
+      "name": "Bà Mùi",
+      "aliases": [
+        "bà Mùi xôi sáng"
+      ],
+      "gender": "female",
+      "age": 68,
+      "generation": "elderly",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Cụ bà bán xôi sáng 68 tuổi đầu hồi nhà A, sống một mình ở tầng bốn khu tập thể; lưng còng, tóc bạc búi tó sau gáy, tay thoăn thoắt xới xôi nóng bọc lá sen và hay hỏi thăm nhẹ nhàng người quen ghé mua sớm."
+      }
+    },
+    {
+      "name": "Bác Tân",
+      "aliases": [
+        "ông Tân"
+      ],
+      "gender": "male",
+      "age": 60,
+      "generation": "elderly",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Cán bộ khí tượng về hưu 60 tuổi, mang chiếc đồng hồ Poljot kỷ vật Liên Xô tới tiệm nhờ Hiền lau dầu; dáng nho nhã, mặc sơ mi kẻ cắm thùng và đeo kính lão gọng vàng, ăn nói chừng mực trân trọng kỷ vật."
+      }
+    },
+    {
+      "name": "Cô Hòa",
+      "aliases": [
+        "chị Hòa"
+      ],
+      "gender": "female",
+      "age": 42,
+      "generation": "middle_aged",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Cán bộ phòng quản lý đô thị quận 42 tuổi đi cùng đoàn khảo sát đo đạc tầng một; trang phục công sở chỉn chu, tay cầm kẹp hồ sơ và máy ghi âm, nói năng chuẩn mực chỉ làm theo biên bản quy hoạch."
+      }
+    },
+    {
+      "name": "Nam",
+      "aliases": [
+        "Nam kiến trúc"
+      ],
+      "gender": "male",
+      "age": 27,
+      "generation": "young_adult",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Kiến trúc sư trẻ 27 tuổi trong nhóm dự án của Khải, đi cùng đo đạc hiện trường bằng máy laser; người mảnh khảnh, đeo kính gọng vuông đen, ít phát biểu trước dân phố và làm theo chỉ dẫn kỹ thuật của anh Khải."
+      }
+    },
+    {
+      "name": "Chị Phượng",
+      "aliases": [
+        "cô Phượng"
+      ],
+      "gender": "female",
+      "age": 30,
+      "generation": "young_adult",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Nhân viên ngân hàng 30 tuổi gần khu phố, khách vãng lai ghé tiệm nhờ thay chốt quai da đồng hồ; mặc áo dài đồng phục xanh coban thanh lịch, nói năng nhỏ nhẹ vội vã cho kịp giờ làm."
+      }
+    },
+    {
+      "name": "Bác Thắng",
+      "aliases": [
+        "thợ Thắng"
+      ],
+      "gender": "male",
+      "age": 59,
+      "generation": "elderly",
+      "tier": "extra",
+      "core_json": {
+        "snapshot": "Thợ nề kiêm sửa ống nước 59 tuổi quen mặt trong khu tập thể, thường nhận thông tắc cống rãnh cho các hộ; dáng vạm vỡ, áo quần dính vôi vữa xách theo xô tôn đựng bay kìm, nói thẳng tiếng thợ bình dân."
+      }
+    }
+  ],
+  "chapter": [
+    {
+      "number": 1,
+      "title": "Tiếng kim dưới chân cầu thang",
+      "chapter_summary": "Sáng thứ Bảy đầu tháng Chín, Hiền mở cửa tiếp quản tiệm sửa đồng hồ dưới chân cầu thang khu tập thể cũ trong lúc bố đang nằm viện. Cô tiếp đón bác Tân mang chiếc đồng hồ cơ Poljot kỷ vật Liên Xô tới lau dầu, đồng thời gặp Khải cùng nhóm khảo sát đến đo đạc hiện trạng tầng trệt. Chiều hôm ấy tại sân chung khu tập thể, Khải giải thích với bác Dũng tổ trưởng phương án dỡ bỏ dãy ki-ốt cơi nới để mở đường cứu hỏa, khiến Hiền kiên quyết lên tiếng phản đối để bảo vệ tiệm của gia đình.",
+      "one_line": "Hiền tiếp quản tiệm sửa đồng hồ của bố và chạm trán Khải khi anh đo đạc dỡ bỏ tầng trệt.",
+      "hanging": "Hiền đứng trước cửa tiệm nhìn bóng Khải rời đi, lòng trĩu nặng âu lo về số phận góc tiệm nhỏ.",
+      "scene": [
+        {
+          "text": "Sáng sớm thứ Bảy đầu tháng Chín, tiếng còi xe ngoài phố vọng vào khoảng sân râm mát dưới tán cây bàng già. Hiền mở hai cánh cửa gỗ đã tróc sơn của tiệm sửa đồng hồ dưới chân cầu thang nhà A, lau sạch lớp bụi mỏng phủ trên mặt bàn kính. Mùi dầu máy và mùi kim loại quen thuộc từ chiếc hộp gỗ của bố khiến sống mũi cô cay cay. Bác Tân bước vào tiệm, cẩn thận đặt chiếc đồng hồ Poljot mặt tròn màu sữa lên tấm nỉ nhung màu xanh. Vừa lúc Hiền lồng kính lúp vào mắt để kiểm tra cót thì Khải bước tới trước bậc thềm, tay cầm tập hồ sơ và máy đo laser. Anh nhìn quanh những hộp linh kiện nhỏ xếp ngay ngắn dọc vách tường vôi bong tróc, cất giọng lịch thiệp hỏi: “Chào cô, đây có phải phần diện tích cơi nới thuộc diện khảo sát cải tạo không?” Hiền ngẩng đầu nhìn người thanh niên lạ mặt, đáp gọn gàng rằng tiệm đã đóng thuế đầy đủ mấy chục năm nay.",
+          "story_day": 1,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Tân",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền mở cửa tiệm nhận sửa đồng hồ cho bác Tân thì Khải ghé đo đạc hiện trạng.",
+          "story_event": [
+            {
+              "content": "Hiền lau lớp bụi mỏng trên mặt bàn kính của tiệm sửa đồng hồ dưới chân cầu thang.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "lau sạch lớp bụi mỏng phủ trên mặt bàn kính.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Bác Tân đặt chiếc đồng hồ Poljot kỷ vật lên tấm nỉ nhung nhờ kiểm tra cót.",
+              "participants": [
+                "Bác Tân",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "Bác Tân bước vào tiệm, cẩn thận đặt chiếc đồng hồ Poljot mặt tròn màu sữa lên tấm nỉ nhung màu xanh.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải cầm máy đo laser hỏi Hiền về diện tích cơi nới thuộc diện cải tạo.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "Chào cô, đây có phải phần diện tích cơi nới thuộc diện khảo sát cải tạo không?",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Nắng chiều xiên qua kẽ lá rọi xuống khoảng sân chung khu tập thể, nơi mấy cụ già đang ngồi xem đánh cờ tướng. Bác Dũng tổ trưởng dân phố kéo chiếc ghế nhựa ngồi cạnh Khải, xem xét bản vẽ sơ đồ mặt bằng tầng trệt được trải rộng trên mặt bàn đá. Khải chỉ vào đường nét đứt màu đỏ, giải thích rằng dãy ki-ốt hiện tại đang chắn lối thoát nạn và cần phải dỡ bỏ hoàn toàn để xe chữa cháy có thể tiếp cận khi xảy ra sự cố. Vừa mang ấm trà sen từ quán Ngọc Mai sang, Hiền nghe trọn lời Khải nói liền đứng sững lại. Cô đặt khay chén xuống bàn, giọng đanh lại: “Tiệm của bố tôi ở đây suốt bốn mươi năm, chưa từng cản trở một ai trong khu nhà này cả.” Khải ngẩng lên nhìn ánh mắt cương quyết của cô gái trẻ, cảm nhận rõ rệt sự giằng xé giữa quy chuẩn an toàn và ký ức gắn bó của cư dân.",
+          "story_day": 1,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải giải thích lý do dỡ ki-ốt với bác Dũng, Hiền nghe thấy và lên tiếng phản đối gay gắt.",
+          "story_event": [
+            {
+              "content": "Khải giải thích trên bản vẽ lý do cần dỡ bỏ dãy ki-ốt để mở đường thoát nạn.",
+              "participants": [
+                "Khải",
+                "Bác Dũng"
+              ],
+              "kind": "reveal",
+              "quote": "Khải chỉ vào đường nét đứt màu đỏ, giải thích rằng dãy ki-ốt hiện tại đang chắn lối thoát nạn",
+              "importance": 3,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền khẳng định tiệm của gia đình tồn tại suốt bốn mươi năm không hề cản trở ai.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "Tiệm của bố tôi ở đây suốt bốn mươi năm, chưa từng cản trở một ai trong khu nhà này cả.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải nhận ra sự giằng xé giữa quy chuẩn an toàn và ký ức lâu đời của khu nhà.",
+              "participants": [
+                "Khải"
+              ],
+              "kind": "change",
+              "quote": "cảm nhận rõ rệt sự giằng xé giữa quy chuẩn an toàn và ký ức gắn bó của cư dân.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Thước đo để quên",
+      "chapter_summary": "Chiều thứ Hai đầu tuần, Khải quay lại tiệm sửa đồng hồ để kiểm tra khả năng chịu lực của bức tường dầm gạch chịu tải dưới chân cầu thang. Hiền vừa bàn giao chiếc đồng hồ Poljot chạy êm ru cho bác Tân vừa đối đáp thẳng thắn với Khải về lịch sử kết cấu tòa nhà. Vì mải ghi chép số liệu đo đạc, Khải vô tình bỏ quên chiếc thước cuộn kim loại trên bàn kính. Buổi tối tại quán cà phê Góc Nhỏ, Hiền mang thước sang trả lại Khải, hai người có cuộc trò chuyện cởi mở hơn dưới sự vun vén của Ngọc Mai.",
+      "one_line": "Khải để quên thước cuộn ở tiệm và được Hiền mang sang trả tại quán cà phê Góc Nhỏ.",
+      "hanging": "Khải cầm chiếc thước cuộn vừa nhận lại, trầm ngâm suy nghĩ về lời đề nghị giữ góc tiệm của Hiền.",
+      "scene": [
+        {
+          "text": "Tiếng tích tắc gõ đều đặn vang lên trong không gian tĩnh lặng của tiệm sửa đồng hồ vào buổi chiều đầu tuần. Hiền dùng nỉ mềm lau sạch bóng mặt kính chiếc Poljot vừa căn chỉnh xong và trao tận tay cho Bác Tân. Vừa lúc đó, Khải gõ cửa bước vào, mang theo cây thước dây và cuốn sổ tay bìa da màu ghi. Anh xin phép đo lại chiều rộng bức tường ngăn giữa tiệm và gầm cầu thang, giải thích rằng dầm gạch này là kết cấu chịu lực nguyên bản từ năm 1985. Hiền tự tay vịn đầu thước giúp anh đo từng kích thước mép cửa cuốn. Khi nghe Khải nhận xét tường gạch ở đây được xây bằng vữa vôi cát rất chắc chắn, cô không giấu được nét tự hào: “Bố tôi tự tay trát lại mảng tường này sau đợt ngập lịch sử đấy.” Đo đạc xong xuôi, Khải vội vã cất sổ bút vào cặp rồi chào ra về, để quên chiếc thước cuộn kim loại mạ vàng ngay cạnh khay ốc vít.",
+          "story_day": 3,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Tân",
+              "mode": "silent"
+            }
+          ],
+          "summary": "Khải đo đạc tường chịu lực của tiệm và bỏ quên chiếc thước cuộn kim loại trên bàn.",
+          "story_event": [
+            {
+              "content": "Hiền trao lại chiếc đồng hồ cơ Poljot đã căn chỉnh chạy êm ru cho bác Tân.",
+              "participants": [
+                "Hiền",
+                "Bác Tân"
+              ],
+              "kind": "action",
+              "quote": "Hiền dùng nỉ mềm lau sạch bóng mặt kính chiếc Poljot vừa căn chỉnh xong và trao tận tay cho Bác Tân.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Khải nhận định bức tường gạch ngăn dưới chân cầu thang là kết cấu chịu lực nguyên bản.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "giải thích rằng dầm gạch này là kết cấu chịu lực nguyên bản từ năm 1985.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải bỏ quên chiếc thước cuộn kim loại mạ vàng trên mặt bàn cạnh khay ốc vít.",
+              "participants": [
+                "Khải"
+              ],
+              "kind": "action",
+              "quote": "để quên chiếc thước cuộn kim loại mạ vàng ngay cạnh khay ốc vít.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Ánh đèn vàng ấm áp hắt ra từ hiên quán cà phê Góc Nhỏ, hòa cùng tiếng nhạc Trịnh dìu dặt trong gió đêm. Ngọc Mai bưng hai tách cà phê trứng thơm phức đặt lên chiếc bàn gỗ góc ban công nơi Khải đang cắm cúi vẽ đồ họa trên máy tính xách tay. Đúng lúc đó, Hiền bước sang, đặt chiếc thước cuộn kim loại sáng loáng trước mặt anh. Khải giật mình sờ túi áo rồi cười ngượng ngùng nói lời cảm ơn. Ngọc Mai kéo ghế cho Hiền ngồi, chớp mắt trêu đùa: “Anh kiến trúc sư đo khắp khu này mà lại để quên đồ nghề ở nơi hiểm hóc nhất.” Hiền nhấp một ngụm nước ấm, nhìn sang Khải và khẽ hỏi liệu có phương án nào vừa mở được lối đi vừa giữ lại dầm chịu lực của tiệm không. Khải nhìn thẳng vào mắt cô, gật đầu hứa sẽ suy nghĩ nghiêm túc về phương án điều chỉnh mặt bằng.",
+          "story_day": 3,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Ngọc Mai",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền mang thước sang trả Khải tại quán Ngọc Mai và gợi mở hướng điều chỉnh bản vẽ.",
+          "story_event": [
+            {
+              "content": "Hiền mang trả chiếc thước cuộn kim loại cho Khải tại quán cà phê Góc Nhỏ.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "action",
+              "quote": "Hiền bước sang, đặt chiếc thước cuộn kim loại sáng loáng trước mặt anh.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải hứa sẽ suy nghĩ nghiêm túc về phương án điều chỉnh mặt bằng giữ dầm chịu lực.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "decision",
+              "quote": "gật đầu hứa sẽ suy nghĩ nghiêm túc về phương án điều chỉnh mặt bằng.",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Ngăn kéo khóa kín",
+      "chapter_summary": "Đầu chương, Hiền hồi tưởng lại buổi trưa ngày đầu tiên khi cô đứng một mình dưới gốc bàng quét lá rụng, xúc động nhìn tấm biển hiệu gỗ cũ kỹ bố treo suốt bốn mươi năm. Trở lại thực tại vào một sáng giữa tuần, Hiền mang cặp lồng cháo cá vào bệnh viện thăm bố. Ông Thịnh dặn dò con gái cách chăm sóc tiệm nhưng nghiêm giọng dặn tuyệt đối không được tự ý cậy mở ngăn kéo khóa kín dưới đáy bàn gỗ. Khi cô Yến điều dưỡng vào kiểm tra huyết áp, ông Thịnh vội giấu vẻ bối rối trong ánh mắt.",
+      "one_line": "Nhớ lại ngày đầu, Hiền vào viện thăm bố vào sáng giữa tuần và nghe ông dặn không được mở ngăn kéo bí mật.",
+      "hanging": "Hiền rời bệnh viện với câu hỏi canh cánh trong lòng về món đồ cất giấu trong ngăn kéo của bố.",
+      "scene": [
+        {
+          "text": "Buổi trưa ngày đầu tiên chuyển về tiếp quản tiệm, khoảng sân chung vắng lặng không một bóng người dưới cái nắng gắt cuối hạ. Hiền cầm chiếc chổi tre quét từng đống lá bàng khô rụng quanh gốc cây cổ thụ đối diện cửa tiệm. Đứng tựa vào thân cây xù xì, cô ngước nhìn lên tấm biển gỗ thông khắc ba chữ “Thời Gian” đã phai màu sơn đỏ, nơi bố cô từng tự tay đóng từng chiếc đinh bốn mươi năm về trước. Những giọt nước mắt tủi thân bỗng lăn dài trên má khi cô nhớ tới cảnh bố lên cơn đau tim ngã quỵ bên bàn kính vào đêm tuần trước. Cô siết chặt cán chổi, tự nhủ bằng mọi giá phải giữ bằng được tiệm nhỏ này để bố có chốn trở về sau khi lành bệnh.",
+          "story_day": 1,
+          "is_flashback": 1,
+          "time_of_day": "afternoon",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hồi tưởng trưa ngày đầu tiên Hiền quét lá bàng và quyết tâm giữ tiệm cho bố.",
+          "story_event": [
+            {
+              "content": "Tấm biển gỗ thông khắc ba chữ Thời Gian phai màu treo trên cửa tiệm suốt bốn mươi năm.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "ngước nhìn lên tấm biển gỗ thông khắc ba chữ “Thời Gian” đã phai màu sơn đỏ",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền hạ quyết tâm giữ bằng được tiệm sửa đồng hồ để bố có chốn quay về.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "decision",
+              "quote": "tự nhủ bằng mọi giá phải giữ bằng được tiệm nhỏ này để bố có chốn trở về sau khi lành bệnh.",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Mùi thuốc sát trùng nồng nặc trong hành lang phòng bệnh khoa Tim mạch vào buổi sáng giữa tuần mát mẻ. Hiền mở chiếc cặp lồng giữ nhiệt, múc từng thìa cháo cá nóng bốc khói đưa tận tay cho Ông Thịnh đang tựa lưng vào thành giường bệnh. Ông Thịnh ăn được nửa bát thì đặt thìa xuống, nắm lấy bàn tay gầy của con gái. Ông dặn dò tỉ mỉ cách vặn núm cót cho khách quen, rồi bất chợt hạ giọng rất thấp: “Bàn làm việc của bố, ngăn kéo dưới cùng khóa bằng ổ đồng nhỏ, con đừng bao giờ tò mò cậy mở ra đấy nhé.” Vừa lúc đó, Cô Yến điều dưỡng trưởng đẩy xe thuốc bước vào, tươi cười nhắc Ông Thịnh giữ nhịp thở đều để đo huyết áp. Ông Thịnh vội buông tay con gái ra, giấu ánh mắt bối rối nhìn ra khoảng trời xanh ngoài khung cửa sổ kính mờ.",
+          "story_day": 6,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Phòng bệnh khoa Tim mạch",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Cô Yến",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền vào viện đưa cháo cho bố và nghe ông dặn không được cậy mở ngăn kéo khóa kín.",
+          "story_event": [
+            {
+              "content": "Ông Thịnh dặn Hiền tuyệt đối không được tự ý cậy mở ngăn kéo dưới cùng bàn làm việc.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "ngăn kéo dưới cùng khóa bằng ổ đồng nhỏ, con đừng bao giờ tò mò cậy mở ra đấy nhé.",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Cô Yến điều dưỡng đẩy xe thuốc vào kiểm tra huyết áp và nhắc nhở ông Thịnh giữ nhịp thở.",
+              "participants": [
+                "Cô Yến",
+                "Ông Thịnh"
+              ],
+              "kind": "action",
+              "quote": "Cô Yến điều dưỡng trưởng đẩy xe thuốc bước vào, tươi cười nhắc Ông Thịnh giữ nhịp thở đều để đo huyết áp.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Bản vẽ trên bàn cà phê",
+      "chapter_summary": "Sáng thứ Hai tuần sau, Khải mang tập tài liệu kỹ thuật về kết cấu khu tập thể ghé quán cà phê Góc Nhỏ ngồi làm việc. Ngọc Mai nhận ra anh liền đon đả pha món cà phê muối đặc biệt và gọi Hiền sang cùng trò chuyện. Tại góc bàn quen thuộc, Khải trải bản thảo phác thảo sơ bộ phương án mở rộng lối thoát hiểm sang phía hành lang chung thay vì phá dỡ tiệm. Hiền chăm chú lắng nghe, lần đầu tiên nhìn nhận Khải như một người có trách nhiệm thật lòng với khu nhà cũ.",
+      "one_line": "Khải đưa ra bản vẽ phác thảo lối thoát hiểm mới tại quán cà phê Góc Nhỏ để tìm cách giữ tiệm.",
+      "hanging": "Hiền giữ lại tờ giấy phác thảo của Khải, lòng bớt đi phần nào nỗi ác cảm ban đầu.",
+      "scene": [
+        {
+          "text": "Nắng sớm mùa thu chiếu xuyên qua giàn hoa giấy trước hiên quán cà phê Góc Nhỏ. Khải ngồi ở chiếc bàn gỗ sát mép ban công, mở máy tính đối chiếu các chỉ số chịu lực của mảng tường gầm cầu thang. Nhìn thấy Khải, Ngọc Mai liền tự tay bưng ra một ly cà phê muối bồng bềnh lớp kem trắng rồi cất tiếng gọi Hiền vừa mở cửa tiệm bên cạnh sang ngồi cùng. Hiền bước sang, mang theo ấm trà mạn vừa hãm còn bốc khói nghi ngút. Khải chủ động kéo ghế mời cô ngồi, rồi mở tập tài liệu kỹ thuật lấy ra một bản vẽ phác thảo bằng bút chì. Anh chỉ vào vách tường giáp ranh lối đi chung và giải thích: “Nếu gia cố dầm thép chữ I ở đoạn này, chúng ta có thể nới rộng lối thoát hiểm mà không phải đụng vào góc tiệm của Ông Thịnh.” Hiền lặng nhìn từng nét vẽ tỉ mỉ, giọng mềm hẳn lại: “Anh đã thức đêm để vẽ phương án này sao?”",
+          "story_day": 10,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Khải",
+          "present": [
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải cho Hiền xem bản vẽ phác thảo dùng dầm thép chữ I để giữ lại góc tiệm.",
+          "story_event": [
+            {
+              "content": "Khải trải bản vẽ phác thảo bằng bút chì đề xuất gia cố dầm thép chữ I.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "reveal",
+              "quote": "mở tập tài liệu kỹ thuật lấy ra một bản vẽ phác thảo bằng bút chì.",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Khải giải thích giải pháp nới rộng lối thoát hiểm mà không phải phá dỡ tiệm.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "chúng ta có thể nới rộng lối thoát hiểm mà không phải đụng vào góc tiệm của Ông Thịnh.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền xúc động nhận ra Khải đã thức đêm tìm giải pháp kỹ thuật cứu tiệm.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "change",
+              "quote": "Hiền lặng nhìn từng nét vẽ tỉ mỉ, giọng mềm hẳn lại",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Trưa hôm ấy, Hiền quay về tiệm sửa đồng hồ sắp xếp lại các hộp đựng bánh răng trên giá gỗ. Chị Thảo bán hoa quả đầu ngõ xách giỏ ổi găng giòn ngọt sang biếu, tiện thể hỏi thăm tin tức về chuyện giải tỏa mặt bằng. Hiền cười tươi trấn an người hàng xóm rằng mọi việc đang có hướng giải quyết tích cực nhờ sự trợ giúp của một kiến trúc sư tốt bụng. Đúng lúc đó, Anh Hùng giao hàng tấp xe máy vào cửa tiệm, giao bọc linh kiện nhíp gắp và kính lúp ba tròng mới toanh từ phố Hàng Buồm. Hiền ký nhận hàng rồi cẩn thận xếp chiếc kính lúp vào góc bàn, trong lòng dâng lên niềm tin rằng tiệm sửa đồng hồ sẽ tiếp tục tồn tại.",
+          "story_day": 10,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Thảo",
+              "mode": "active"
+            },
+            {
+              "character": "Anh Hùng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Chị Thảo sang hỏi thăm chuyện tiệm, anh Hùng giao linh kiện kính lúp mới.",
+          "story_event": [
+            {
+              "content": "Chị Thảo xách giỏ ổi găng sang biếu và hỏi thăm chuyện giải tỏa mặt bằng.",
+              "participants": [
+                "Chị Thảo",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "Chị Thảo bán hoa quả đầu ngõ xách giỏ ổi găng giòn ngọt sang biếu",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Anh Hùng giao kiện nhíp gắp và kính lúp ba tròng mới từ phố Hàng Buồm.",
+              "participants": [
+                "Anh Hùng",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "giao bọc linh kiện nhíp gắp và kính lúp ba tròng mới toanh từ phố Hàng Buồm.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Bàn tay giữ nhíp",
+      "chapter_summary": "Chiều thứ Sáu se lạnh, tiệm sửa đồng hồ tiếp đón chị Phượng mang chiếc đồng hồ cơ nữ mạ vàng kỷ vật của mẹ tới căn chỉnh do bị đứng kim. Hiền tập trung tháo lắp bộ phận dây tóc nhưng tay run khiến nhíp kẹp suýt làm cong sợi dây cót mong manh. Đúng lúc Khải ghé tiệm để kiểm tra lại cốt cao độ bậc thềm, anh đã nhanh tay kẹp giữ chiếc kính phóng đại hỗ trợ Hiền đặt đúng bánh xe gai vào trục xoay. Cả hai phối hợp nhịp nhàng, chiếc đồng hồ chạy lại trong niềm vui mừng của khách hàng.",
+      "one_line": "Khải tình cờ ghé tiệm và hỗ trợ Hiền căn chỉnh chiếc đồng hồ cơ mạ vàng cho khách quen.",
+      "hanging": "Hiền nhìn những đầu ngón tay khéo léo của Khải, nhận ra anh cũng có sự tinh tế của một người thợ.",
+      "scene": [
+        {
+          "text": "Gió mùa thu lành lạnh thổi từng đợt qua ô cửa sổ nhỏ của tiệm sửa đồng hồ vào chiều thứ Sáu. Chị Phượng trong bộ áo dài ngân hàng bước vội vào tiệm, lo lắng đưa ra chiếc đồng hồ nữ dây da mạ vàng bị chết cót sau cú va đập mạnh. Hiền thắp sáng ngọn đèn bàn kính, kẹp kính lúp vào mắt rồi dùng nhíp nhọn tách nhẹ nắp đáy kim loại. Phía trong cỗ máy, bánh xe cân bằng bị kẹt và sợi dây tóc mảnh như tơ đang cuộn rối. Hiền nín thở đưa đầu nhíp gắp vào nhưng bàn tay chưa quen việc vi cơ khí bỗng khẽ run lên. Đúng lúc nguy cấp ấy, Khải đẩy cửa bước vào, tay cầm thước kẹp kim loại. Thấy Hiền đang căng thẳng, anh bước tới đứng sát sau lưng cô, cúi người dùng đầu que gỗ chuyên dụng nhẹ nhàng giữ cố định đế trục cân bằng: “Đừng vội, cô kẹp vào đuôi chốt rồi nâng nhẹ ba milimét xem sao.”",
+          "story_day": 14,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Phượng",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            }
+          ],
+          "summary": "Chị Phượng mang đồng hồ nữ hỏng cót đến tiệm, Khải ghé qua hỗ trợ Hiền giữ trục.",
+          "story_event": [
+            {
+              "content": "Chị Phượng đưa chiếc đồng hồ nữ mạ vàng bị chết cót sau va chạm nhờ sửa.",
+              "participants": [
+                "Chị Phượng",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "lo lắng đưa ra chiếc đồng hồ nữ dây da mạ vàng bị chết cót sau cú va đập mạnh.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Khải cúi người dùng que gỗ giữ cố định đế trục cân bằng giúp Hiền thao tác.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "dùng đầu que gỗ chuyên dụng nhẹ nhàng giữ cố định đế trục cân bằng",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Dưới ánh đèn vàng tập trung, tiếng thở của cả hai người như hòa vào nhịp điệu tĩnh lặng của căn phòng nhỏ. Nghe theo lời hướng dẫn điềm tĩnh của Khải, Hiền điều chỉnh góc nhíp kẹp, khẽ gạt nhẹ mấu hãm. Tách một tiếng trong trẻo, sợi dây tóc bung đều và bánh xe gai bắt đầu lắc lư qua lại nhịp nhàng. Tiếng tích tắc giòn giã sống lại khiến Chị Phượng reo lên vui sướng. Chị liên tục cảm ơn hai người rồi vui vẻ trả tiền công trước khi ra về. Hiền tháo kính lúp ra, ngẩng lên bắt gặp nụ cười ấm áp của Khải đang nhìn mình. Cô bối rối lấy vạt tạp dề lau tay, khẽ nói lời cảm ơn vì sự giúp đỡ kịp thời. Khải mỉm cười đáp rằng anh từng học bộ môn mô hình cơ khí chính xác thời đại học nên rất mê những chuyển động tinh xảo này.",
+          "story_day": 14,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Phượng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền và Khải phối hợp sửa xong đồng hồ, Khải chia sẻ niềm đam mê cơ khí.",
+          "story_event": [
+            {
+              "content": "Sợi dây tóc bung đều và bánh xe gai chuyển động nhịp nhàng làm đồng hồ chạy lại.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "detail",
+              "quote": "sợi dây tóc bung đều và bánh xe gai bắt đầu lắc lư qua lại nhịp nhàng.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải mỉm cười chia sẻ niềm đam mê với những chuyển động cơ khí tinh xảo.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "Khải mỉm cười đáp rằng anh từng học bộ môn mô hình cơ khí chính xác",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Mưa dột trong đêm",
+      "chapter_summary": "Đêm mưa bão giữa tháng Chín, trận mưa rào bất ngờ đổ xuống khiến mái ngói sau tiệm đồng hồ bị nứt dột nước lênh láng. Huy vội vã chạy xe máy về phụ chị dọn đồ, tình cờ gặp Khải đang khảo sát đêm ghé vào ứng cứu. Trong lúc kéo tấm bạt nhựa dưới đáy bàn gỗ cũ, Hiền nhìn thấy chiếc hộp gỗ khóa lỏng và phát hiện chiếc đồng hồ bỏ túi vỏ bạc mạ khắc hai chữ cái T - L có vết nứt nhỏ. Sáng hôm sau tại bệnh viện, Hiền băn khoăn gặng hỏi bố nhưng ông Thịnh lộ rõ vẻ bối rối.",
+      "one_line": "Mưa dột đêm làm lộ chiếc đồng hồ bỏ túi vỏ bạc khắc chữ T - L trong ngăn kéo của bố.",
+      "hanging": "Hiền cất chiếc đồng hồ vỏ bạc vào túi xách, quyết tâm tìm hiểu câu chuyện ẩn giấu của bố.",
+      "scene": [
+        {
+          "text": "Mưa rào xối xả đập vào mái tôn và những viên ngói xi măng cũ kỹ lúc nửa đêm thứ Ba. Nước mưa từ vết nứt trần nhà chảy thành dòng xuống ngay góc kê tủ phụ tùng linh kiện của tiệm sửa đồng hồ. Huy mặc nguyên chiếc áo mưa tài xế ướt sũng, cùng Hiền hối hả khuân từng chồng hộp đồ nghề sang góc khô ráo. Đúng lúc đó, Khải đi ngang qua sau buổi làm thêm muộn ở công ty, thấy đèn tiệm sáng và tiếng xô chậu va lách cách liền chạy vội vào hỗ trợ. Khải nhanh nhẹn trèo lên thang gỗ, dùng áo mưa cũ của mình bịt tạm vào điểm dột trên xà gồ. Ở bên dưới, Hiền cúi người tìm tấm bạt che trong ngăn kéo dưới cùng của bàn làm việc vốn đã bung lỏng ổ khóa sau va chạm. Ánh đèn pin quét qua đáy ngăn kéo, để lộ một chiếc hộp bọc nhung đã sờn. Bên trong là chiếc đồng hồ bỏ túi bằng bạc mạ sáng bóng, trên nắp lưng khắc chìm hai chữ cái “T - L” uốn lượn sắc sảo.",
+          "story_day": 18,
+          "is_flashback": 0,
+          "time_of_day": "night",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Huy",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            }
+          ],
+          "summary": "Mưa dột trong đêm, Khải cùng Huy giúp Hiền che dột, Hiền phát hiện chiếc đồng hồ bỏ túi.",
+          "story_event": [
+            {
+              "content": "Khải trèo thang gỗ dùng áo mưa bịt tạm điểm dột trên mái ngói tiệm đồng hồ.",
+              "participants": [
+                "Khải",
+                "Hiền",
+                "Huy"
+              ],
+              "kind": "action",
+              "quote": "dùng áo mưa cũ của mình bịt tạm vào điểm dột trên xà gồ.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền phát hiện chiếc đồng hồ bỏ túi vỏ bạc khắc hai chữ T - L trong ngăn kéo cũ.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "trên nắp lưng khắc chìm hai chữ cái “T - L” uốn lượn sắc sảo.",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Sáng sớm hôm sau, trời tạnh ráo nhưng không khí vẫn còn vương mùi đất ẩm sau cơn mưa đêm. Hiền vào phòng bệnh khoa Tim mạch mang theo cặp lồng cháo hạt sen nóng hổi. Cô ngồi bên mép giường, lặng lẽ nhìn Ông Thịnh đang tựa lưng đọc tờ báo Hà Nội Mới. Sau vài câu hỏi han sức khỏe, Hiền ngập ngừng nhắc đến chuyện chiếc ngăn kéo bị bung khóa đêm qua và bóng gió hỏi về người có tên viết tắt chữ L. Nghe đến đó, tách trà trên tay Ông Thịnh khẽ chao đảo làm sánh vài giọt nước ra ga trải giường trắng muốt. Ánh mắt ông thoáng nét bàng hoàng rồi chuyển sang vẻ trầm mặc xa xăm. Ông thở dài một hơi thật khẽ, bảo rằng đó là chuyện của hơn ba mươi năm trước từ thời ông còn làm ở nhà máy, rồi dặn Hiền cất kỹ món đồ ấy lại cho ông.",
+          "story_day": 19,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Phòng bệnh khoa Tim mạch",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền hỏi bố về chữ cái khắc trên đồng hồ, ông Thịnh xúc động và bảo con cất kỹ.",
+          "story_event": [
+            {
+              "content": "Ông Thịnh chao đảo tách trà khi nghe Hiền nhắc đến tên viết tắt chữ L.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "change",
+              "quote": "tách trà trên tay Ông Thịnh khẽ chao đảo làm sánh vài giọt nước ra ga trải giường trắng muốt.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Thịnh tiết lộ đó là chuyện hơn ba mươi năm trước và dặn con gái cất kỹ chiếc đồng hồ.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "bảo rằng đó là chuyện của hơn ba mươi năm trước từ thời ông còn làm ở nhà máy",
+              "importance": 3,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cuộc họp trù bị",
+      "chapter_summary": "Sáng thứ Bảy cuối tháng Chín, cuộc họp trù bị của tổ dân phố diễn ra căng thẳng tại sân chung khu tập thể. Anh Tuân đại diện công ty tư vấn lớn tiếng thúc giục bà con sớm ký vào biên bản đồng thuận giải tỏa toàn bộ tầng trệt để bàn giao mặt bằng dự án. Trước sự bức xúc của các hộ kinh doanh và bác Dũng tổ trưởng, Khải bất ngờ đứng lên phản đối ý kiến của cấp trên và công khai bản vẽ đề xuất giữ lại dãy ki-ốt lịch sử. Hiền và Ngọc Mai xúc động đứng cạnh ủng hộ sự dũng cảm của anh.",
+      "one_line": "Khải công khai phản đối cấp trên trong cuộc họp dân phố để bảo vệ phương án giữ tiệm.",
+      "hanging": "Anh Tuân rời cuộc họp với vẻ mặt hằm hằm, báo trước những sóng gió sắp tới cho Khải.",
+      "scene": [
+        {
+          "text": "Khoảng sân chung khu tập thể chật kín những hàng ghế nhựa đỏ dưới bóng mát tán bàng vào sáng thứ Bảy cuối tháng Chín. Bác Dũng tổ trưởng dân phố gõ nhẹ chiếc micro phát ra tiếng hú vang báo hiệu cuộc họp bắt đầu. Anh Tuân trong bộ com-lê bóng bẩy bước lên bục, giơ tập hồ sơ dày cộp và cất giọng đanh thép yêu cầu các hộ dân tầng một nhanh chóng ký tên đồng thuận giải tỏa trắng toàn bộ các ki-ốt để phục vụ thi công hạ tầng bãi đỗ xe và đường cứu nạn. Tiếng xì xào phản đối rộ lên từ các dãy ghế của bà con lối xóm. Ông Bách bạn cờ của Ông Thịnh đập mạnh quạt nan xuống đùi phàn nàn về việc xóa sạch lịch sử khu nhà. Đứng ở cuối sân cạnh quầy nước, Hiền siết chặt nắm tay, ngực phập phồng vì phẫn nộ trước thái độ trịch thượng ép người của vị trưởng phòng thiết kế.",
+          "story_day": 22,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Anh Tuân",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Bách",
+              "mode": "active"
+            }
+          ],
+          "summary": "Anh Tuân ép cư dân ký biên bản giải tỏa trắng ki-ốt tầng trệt trong cuộc họp dân.",
+          "story_event": [
+            {
+              "content": "Anh Tuân yêu cầu các hộ dân tầng một ký đồng thuận giải tỏa trắng toàn bộ ki-ốt.",
+              "participants": [
+                "Anh Tuân",
+                "Bác Dũng"
+              ],
+              "kind": "talk",
+              "quote": "cất giọng đanh thép yêu cầu các hộ dân tầng một nhanh chóng ký tên đồng thuận giải tỏa trắng",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Ông Bách đập quạt nan phản đối việc xóa bỏ các không gian lịch sử khu nhà.",
+              "participants": [
+                "Ông Bách"
+              ],
+              "kind": "action",
+              "quote": "Ông Bách bạn cờ của Ông Thịnh đập mạnh quạt nan xuống đùi phàn nàn về việc xóa sạch lịch sử khu nhà.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Đúng lúc không khí cuộc họp trở nên căng thẳng nghẹt thở, Khải bất ngờ bước lên phía trước bục phát biểu. Trước ánh mắt kinh ngạc của Anh Tuân, Khải mở cuộn bản vẽ khổ lớn dán lên bảng tin tổ dân phố. Bác Dũng tổ trưởng đứng bên cạnh gật đầu đồng tình, yêu cầu Anh Tuân lắng nghe trọn vẹn giải pháp kỹ thuật. Khải dõng dạc trình bày: “Tôi xin chịu trách nhiệm chuyên môn khẳng định rằng việc gia cố kết cấu dầm thép kết hợp hành lang thông gió hoàn toàn đáp ứng tiêu chuẩn cứu hỏa mà không cần dỡ bỏ tiệm sửa đồng hồ và các gian sinh hoạt truyền thống.” Toàn bộ sân chung vỡ òa trong những tràng pháo tay tán thưởng của cư dân. Anh Tuân tái mặt vì tức giận, nghiến răng cảnh cáo Khải đã vượt quyền quản lý. Hiền đứng lặng giữa đám đông, ánh mắt long lanh nhìn người kiến trúc sư trẻ dám đánh đổi tiền đồ vì sự thật.",
+          "story_day": 22,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Khải",
+          "present": [
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Anh Tuân",
+              "mode": "active"
+            },
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải công khai phương án bảo tồn tiệm đồng hồ, đối đầu trực diện với anh Tuân.",
+          "story_event": [
+            {
+              "content": "Khải dán bản vẽ mới và tuyên bố phương án giữ tiệm đáp ứng chuẩn an toàn cứu nạn.",
+              "participants": [
+                "Khải",
+                "Anh Tuân",
+                "Bác Dũng"
+              ],
+              "kind": "decision",
+              "quote": "việc gia cố kết cấu dầm thép kết hợp hành lang thông gió hoàn toàn đáp ứng tiêu chuẩn cứu hỏa",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Anh Tuân nghiến răng cảnh cáo Khải đã vượt quyền và vi phạm kỷ luật công ty.",
+              "participants": [
+                "Anh Tuân",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "Anh Tuân tái mặt vì tức giận, nghiến răng cảnh cáo Khải đã vượt quyền quản lý.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Món nợ ân tình",
+      "chapter_summary": "Một chiều đầu tháng Mười, Hiền mang theo chiếc đồng hồ bỏ túi vỏ bạc vào bệnh viện thăm bố. Nhìn thấy kỷ vật xưa, ông Thịnh xúc động rơi nước mắt và kể lại toàn bộ câu chuyện về người bạn thân tên Liêm, kỹ sư đo lường từng cùng ông chia ngọt sẻ bùi thời gian khó. Năm 1989 trước khi chuyển vào Nam, bác Liêm đã gửi lại chiếc đồng hồ kèm lời hẹn ngày tái ngộ nhưng bặt vô âm tín suốt hơn ba mươi năm. Hiền hứa với bố sẽ tự tay phục chế cho chiếc đồng hồ chạy lại thật hoàn hảo.",
+      "one_line": "Ông Thịnh kể lại câu chuyện về người bạn thân thời trẻ tặng chiếc đồng hồ bỏ túi hơn ba mươi năm trước.",
+      "hanging": "Hiền ôm chiếc đồng hồ vỏ bạc vào lòng, nhận ra trách nhiệm thiêng liêng của một người thợ.",
+      "scene": [
+        {
+          "text": "Nắng chiều vàng vọt hắt qua rèm cửa sổ phòng bệnh khoa Tim mạch, nơi Ông Thịnh đang ngồi tựa gối trắng. Hiền nhẹ nhàng đặt chiếc hộp nhung đỏ mở sẵn lên tấm khăn trải bàn cạnh giường bệnh. Nhìn thấy chiếc đồng hồ bỏ túi vỏ bạc mạ sáng lấp lánh với vết nứt nhỏ nơi góc kính, đôi bàn tay gầy gò của người thợ già run rẩy nâng niu món đồ lên sát ngực. Ông Thịnh xúc động kể rằng chữ L khắc trên nắp là tên bác Liêm, người bạn thân chí cốt từng cùng ông chia nhau nửa củ khoai lang luộc trong những đêm trực máy cơ khí mùa đông năm xưa. Bác Liêm chính là người đã tặng ông chiếc đồng hồ Thụy Sĩ quý giá này trước chuyến tàu vào phương Nam năm 1989 kèm lời ước hẹn sẽ cùng mở một xưởng đồng hồ chung khi đất nước đổi mới.",
+          "story_day": 26,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Phòng bệnh khoa Tim mạch",
+          "pov_character": "Ông Thịnh",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            }
+          ],
+          "summary": "Ông Thịnh xúc động kể về nguồn gốc chiếc đồng hồ do người bạn thân tên Liêm trao tặng.",
+          "story_event": [
+            {
+              "content": "Ông Thịnh run rẩy nâng niu chiếc đồng hồ bỏ túi vỏ bạc áp lên ngực.",
+              "participants": [
+                "Ông Thịnh"
+              ],
+              "kind": "action",
+              "quote": "đôi bàn tay gầy gò của người thợ già run rẩy nâng niu món đồ lên sát ngực.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Thịnh tiết lộ chữ L là tên bác Liêm, bạn thân chí cốt cùng hẹn mở xưởng năm xưa.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "reveal",
+              "quote": "chữ L khắc trên nắp là tên bác Liêm, người bạn thân chí cốt từng cùng ông chia nhau nửa củ khoai lang",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Giọt nước mắt đục mờ lăn qua những nếp nhăn sâu trên gò má người thợ già khi ông nhắc đến nỗi tiếc nuối vì mất liên lạc suốt hơn ba mươi năm qua. Ông Thịnh xoa đầu con gái, nghẹn ngào bảo rằng ông luôn day dứt vì cỗ máy đồng hồ bị kẹt bánh răng trung gian mà ông chưa đủ sức khỏe để tự tay thay thế. Hiền nắm chặt bàn tay ấm áp của bố, ánh mắt kiên định ngời sáng niềm tin: “Bố cứ yên tâm tịnh dưỡng ở viện. Con sẽ đọc kỹ từng trang nhật ký nghề của bố, tìm cho bằng được bánh xe thay thế để chiếc đồng hồ của hai bác lại chạy giòn giã đón ngày bố về.” Ông Thịnh mỉm cười gật đầu, ánh mắt ánh lên niềm tự hào vô bờ bến đối với đứa con gái hiếu thảo.",
+          "story_day": 26,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Phòng bệnh khoa Tim mạch",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền hứa với bố sẽ tự tay thay bánh răng phục chế chiếc đồng hồ kỷ vật.",
+          "story_event": [
+            {
+              "content": "Ông Thịnh thổ lộ nỗi day dứt vì chiếc đồng hồ kẹt bánh răng trung gian chưa sửa được.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "day dứt vì cỗ máy đồng hồ bị kẹt bánh răng trung gian mà ông chưa đủ sức khỏe",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền hứa với bố sẽ tìm bánh xe thay thế và phục chế chiếc đồng hồ kỷ vật hoàn hảo.",
+              "participants": [
+                "Hiền",
+                "Ông Thịnh"
+              ],
+              "kind": "decision",
+              "quote": "tìm cho bằng được bánh xe thay thế để chiếc đồng hồ của hai bác lại chạy giòn giã",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Ánh trăng đêm rằm",
+      "chapter_summary": "Tối rằm Trung thu, sân chung khu tập thể rực rỡ ánh đèn lồng ông sao và rộn rã tiếng cười của trẻ nhỏ. Bà Mùi chia từng phong xôi cốm thơm ngọt bọc lá sen cho các cháu thiếu nhi, bác Dũng tổ trưởng đánh trống khai hội phá cỗ. Giữa không khí ấm áp, Khải ghé quán cà phê Góc Nhỏ tìm gặp Hiền, trao tận tay cô một chiếc đèn kéo quân nhỏ bằng giấy kiếng và tập bản vẽ cải tạo đã được chỉnh sửa chi tiết. Cả hai cùng ngắm trăng rằm, khoảng cách giữa họ dần tan biến.",
+      "one_line": "Đêm Trung thu ở sân chung khu tập thể, Khải tặng Hiền chiếc đèn kéo quân và bản vẽ cải tạo mới.",
+      "hanging": "Hiền thắp ngọn nến nhỏ trong chiếc đèn kéo quân, mỉm cười đón nhận sự quan tâm chân thành của Khải.",
+      "scene": [
+        {
+          "text": "Đêm rằm tháng Tám, vầng trăng tròn vành vạnh treo lơ lửng trên nóc dãy nhà tập thể năm tầng, tỏa ánh sáng bàng bạc xuống khoảng sân chung. Dưới gốc cây bàng già, trẻ con rước đèn ông sao chạy vòng quanh chiếc bàn dài bày mâm cỗ Trung thu với bưởi đào, hồng ngâm và bánh dẻo. Bà Mùi ngồi ở đầu bàn, thoăn thoắt chia từng phần xôi cốm dẻo quánh thơm mùi lá sen cho các bạn nhỏ. Bác Dũng tổ trưởng mặc áo cựu chiến binh, cầm dùi đánh vang từng hồi trống hội giòn giã. Hiền và Ngọc Mai đứng bên quầy nước pha trà hoa cúc phục vụ các cụ già trong khu xóm. Tiếng cười nói rôm rả hòa cùng giai điệu bài hát thiếu nhi rộn ràng khắp các ô cửa sổ sáng đèn.",
+          "story_day": 31,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            },
+            {
+              "character": "Bà Mùi",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Đêm hội Trung thu rộn rã ở sân chung, bà Mùi chia xôi cốm, bác Dũng gõ trống hội.",
+          "story_event": [
+            {
+              "content": "Bà Mùi chia từng phần xôi cốm dẻo thơm bọc lá sen cho thiếu nhi trên sân chung.",
+              "participants": [
+                "Bà Mùi",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Bà Mùi ngồi ở đầu bàn, thoăn thoắt chia từng phần xôi cốm dẻo quánh thơm mùi lá sen",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Bác Dũng gõ từng hồi trống hội Trung thu khai tiệc phá cỗ cho khu tập thể.",
+              "participants": [
+                "Bác Dũng"
+              ],
+              "kind": "action",
+              "quote": "cầm dùi đánh vang từng hồi trống hội giòn giã.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Khi đám trẻ rồng rắn kéo nhau đi rước đèn quanh các dãy nhà, Khải bất ngờ xuất hiện trước hiên quán cà phê Góc Nhỏ. Anh cầm trên tay một chiếc đèn kéo quân mini bằng khung tre dán giấy kiếng màu đỏ thắm. Ngọc Mai tinh ý nháy mắt với bạn rồi lách người vào quầy pha chế, để lại khoảng không gian riêng tư bên góc bàn gỗ. Khải đặt chiếc đèn lồng cùng tập hồ sơ bìa xanh lên bàn, khẽ nói: “Tôi thấy một cụ già bán dạo bên bờ hồ Hoàn Kiếm, nhìn những hình cắt bóng xoay tròn nhớ tới tiệm đồng hồ của cô nên mua tặng.” Hiền đón lấy chiếc đèn, ánh nến lung linh rọi sáng ánh mắt bối rối của cô. Khải mở tập bản vẽ, cho Hiền xem phương án kiến trúc hoàn chỉnh đã được anh đưa thêm khoảng giếng trời lấy sáng cho cả góc tiệm.",
+          "story_day": 31,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Ngọc Mai",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải tặng Hiền chiếc đèn kéo quân và cho xem phương án giếng trời mới tại quán cà phê.",
+          "story_event": [
+            {
+              "content": "Khải tặng Hiền chiếc đèn kéo quân bằng khung tre dán giấy kiếng đỏ thắm.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "Anh cầm trên tay một chiếc đèn kéo quân mini bằng khung tre dán giấy kiếng màu đỏ thắm.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải giới thiệu phương án mở giếng trời lấy sáng cho góc tiệm sửa đồng hồ.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "đưa thêm khoảng giếng trời lấy sáng cho cả góc tiệm.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Áp lực dồn nén",
+      "chapter_summary": "Chiều muộn hai hôm sau rằm Trung thu, Khải bị anh Tuân triệu tập và khiển trách gay gắt vì tự ý thay đổi hồ sơ thiết kế cơ sở khi chưa được ban lãnh đạo thông qua. Anh Tuân đe dọa sẽ đình chỉ công tác của Khải và chuyển giao dự án cho người khác nếu anh không tuân lệnh. Buổi tối, Khải lặng lẽ đến quán cà phê Góc Nhỏ ngồi trầm ngâm với ly cà phê nguội ngắt. Ngọc Mai nhận ra tâm sự của anh liền pha một tách trà gừng nóng và gọi Hiền sang để cùng chia sẻ gánh nặng.",
+      "one_line": "Khải bị cấp trên đe dọa kỷ luật vì cố bảo vệ tiệm và được Ngọc Mai, Hiền động viên.",
+      "hanging": "Khải nhìn hai cô gái bên bàn trà, củng cố quyết tâm không lùi bước trước sức ép.",
+      "scene": [
+        {
+          "text": "Mưa thu rải rác làm mặt đường nhựa ướt bóng khi Khải bước vào quán cà phê Góc Nhỏ lúc xế chiều muộn. Anh chọn chiếc bàn khuất sau chậu cây lưỡi hổ, buông chiếc cặp da nặng trĩu xuống sàn rồi ngồi bất động. Vừa trải qua hai tiếng căng thẳng tại phòng họp công ty, tai anh vẫn còn văng vẳng những lời mắng mỏ của Anh Tuân về việc cứng đầu chống lệnh. Ngọc Mai nhìn nét mặt mệt mỏi hốc hác của Khải, không nói một lời liền tự tay pha một tách trà gừng mật ong nóng hổi mang ra đặt trước mặt anh. Khải ngước lên, nở nụ cười gượng gạo: “Hôm nay cho tôi xin một góc yên tĩnh nhé.” Ngọc Mai kéo ghế ngồi đối diện, giọng chân thành: “Anh đã vì cả khu nhà này mà chịu trận, bọn em đâu thể để anh chịu một mình được.”",
+          "story_day": 33,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Khải",
+          "present": [
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải mệt mỏi sau cuộc họp căng thẳng, Ngọc Mai mang trà gừng ra an ủi.",
+          "story_event": [
+            {
+              "content": "Ngọc Mai pha tách trà gừng mật ong ấm nóng động viên Khải đang mệt mỏi vì áp lực.",
+              "participants": [
+                "Ngọc Mai",
+                "Khải"
+              ],
+              "kind": "action",
+              "quote": "tự tay pha một tách trà gừng mật ong nóng hổi mang ra đặt trước mặt anh.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Ngọc Mai khẳng định khu xóm không bao giờ để Khải phải gánh chịu áp lực một mình.",
+              "participants": [
+                "Ngọc Mai",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "Anh đã vì cả khu nhà này mà chịu trận, bọn em đâu thể để anh chịu một mình được.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Hiền vừa khép cửa tiệm bước sang, trên tay vẫn cầm chiếc kẹp bấm tóc kim loại quen thuộc. Ngọc Mai rót thêm nước nóng vào tách trà cho hai người rồi đứng tựa quầy lắng nghe. Nghe Khải kể về nguy cơ bị tước quyền chủ trì đồ án vào đầu tuần tới, lòng Hiền dâng lên nỗi xót xa khôn xiết. Cô ngồi xuống bên cạnh anh, đặt bàn tay ấm áp lên mu bàn tay gầy của người kiến trúc sư: “Nếu vì bảo vệ tiệm của bố tôi mà anh mất đi công việc yêu quý, tôi sẽ ân hận suốt đời. Hay là chúng ta chấp nhận dời đi…” Khải lắc đầu dứt khoát, ánh mắt kiên định bừng sáng sau tròng kính cận: “Không phải chỉ vì tiệm của cô đâu Hiền. Đây là danh dự nghề nghiệp của tôi. Tôi muốn chứng minh rằng kiến trúc hiện đại có thể dung hòa với những giá trị cũ.”",
+          "story_day": 33,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền áy náy muốn nhượng bộ nhưng Khải kiên quyết bảo vệ lý tưởng nghề nghiệp.",
+          "story_event": [
+            {
+              "content": "Hiền áy náy đề nghị chấp nhận dời tiệm để Khải không bị kỷ luật mất việc.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "Nếu vì bảo vệ tiệm của bố tôi mà anh mất đi công việc yêu quý, tôi sẽ ân hận suốt đời.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải kiên quyết bảo vệ phương án cải tạo vì danh dự và lương tâm của người kiến trúc sư.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "decision",
+              "quote": "Tôi muốn chứng minh rằng kiến trúc hiện đại có thể dung hòa với những giá trị cũ.",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Nhịp đập hồi sinh",
+      "chapter_summary": "Sáng thứ Bảy se lạnh giữa tháng Mười, Hiền ngồi một mình bên bàn kính tiệm sửa đồng hồ, cẩn thận thay thế bánh xe cân bằng cho chiếc đồng hồ vỏ bạc của bố. Trong giây phút tập trung cao độ, cô nhớ lại đêm mưa bão khi lần đầu nhìn thấy chiếc đồng hồ dưới đáy ngăn kéo cũ. Trở lại thực tại, nhíp gắp đưa bánh răng vào đúng khớp trục, chiếc đồng hồ bỏ túi cất lên từng tiếng tích tắc giòn giã sau hơn ba mươi năm câm lặng. Đến trưa, chị Thảo và chú Quang bảo vệ ghé qua chia vui cùng Hiền.",
+      "one_line": "Nhớ lại đêm mưa bão, Hiền tự tay phục chế thành công chiếc đồng hồ bỏ túi của bố.",
+      "hanging": "Hiền nâng niu chiếc đồng hồ đang chạy trên tay, háo hức chờ ngày bố được xuất viện.",
+      "scene": [
+        {
+          "text": "Nắng sớm chiếu rọi vào góc bàn làm việc của tiệm sửa đồng hồ, làm sáng lên những dụng cụ kim loại nhỏ li ti xếp ngay ngắn trên khay gỗ. Hiền đeo chiếc kính lúp ba tròng vào mắt phải, ngón tay giữ chiếc nhíp thép Thụy Sĩ nhọn hoắt. Trên tấm nỉ xanh, cỗ máy đồng hồ bỏ túi vỏ bạc đã được tháo rời từng bộ phận nhỏ xíu. Hiền dùng lọ dầu tổng hợp số năm nhỏ một giọt li ti vào chân kính hồng ngọc. Bàn tay cô hôm nay không còn run rẩy như những ngày đầu mới vào nghề nữa mà trở nên điềm tĩnh, chuẩn xác đến lạ kỳ. Từng lời dặn tỉ mỉ trong cuốn sổ tay bìa cứng bạc màu của bố như đang vang vọng bên tai, dẫn lối cho từng cử động tinh tế của cô gái trẻ.",
+          "story_day": 36,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền tập trung cao độ tra dầu chân kính phục chế cỗ máy đồng hồ bỏ túi của bố.",
+          "story_event": [
+            {
+              "content": "Hiền nhỏ giọt dầu tổng hợp vào chân kính hồng ngọc của cỗ máy đồng hồ bỏ túi.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Hiền dùng lọ dầu tổng hợp số năm nhỏ một giọt li ti vào chân kính hồng ngọc.",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền làm chủ các thao tác vi cơ khí nhờ ghi nhớ nhật ký truyền nghề của bố.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "change",
+              "quote": "Bàn tay cô hôm nay không còn run rẩy như những ngày đầu mới vào nghề nữa",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Giữa khoảnh khắc nín thở lắp chiếc bánh xe cân bằng vào trục, tâm trí Hiền bỗng trôi về đêm mưa tầm tã giữa tháng Chín. Lúc ấy, mưa xối xả đập rát mái ngói phía sau tiệm, nước ngập sàn gạch và ánh đèn pin chập chờn chiếu vào ngăn kéo bung ổ khóa. Cô nhớ lại cảm giác bàng hoàng khi chạm tay vào lớp vỏ bạc lạnh ngắt có khắc hai chữ cái T - L, cùng nỗi xót xa khi thấy mặt kính bị rạn nứt vì thời gian. Nỗi niềm thương bố trong đêm bão bùng ấy bỗng tiếp thêm cho cô một nguồn sức mạnh kỳ diệu. Tách một tiếng thật khẽ, chiếc bánh xe gai khớp chặt vào chốt hãm. Dây tóc bung đều và cỗ máy bắt đầu chuyển động, cất lên những tiếng tích tắc trong veo, giòn giã sau hơn ba mươi năm nằm im trong bóng tối.",
+          "story_day": 18,
+          "is_flashback": 1,
+          "time_of_day": "night",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hồi tưởng đêm mưa bão thúc đẩy Hiền hoàn thành việc phục chế chiếc đồng hồ.",
+          "story_event": [
+            {
+              "content": "Hiền nhớ lại đêm mưa bão khi lần đầu phát hiện chiếc đồng hồ bỏ túi vỏ bạc bị nứt kính.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "reveal",
+              "quote": "nhớ lại cảm giác bàng hoàng khi chạm tay vào lớp vỏ bạc lạnh ngắt có khắc hai chữ cái T - L",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Chiếc đồng hồ bỏ túi cất lên tiếng tích tắc giòn giã sau hơn ba mươi năm câm lặng.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "cất lên những tiếng tích tắc trong veo, giòn giã sau hơn ba mươi năm nằm im trong bóng tối.",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Đến gần trưa, ánh nắng vàng rọi ấm áp khắp hiên tiệm sửa đồng hồ. Chị Thảo xách giỏ hoa quả đi ngang qua, tiện tay ghé vào gửi tặng Hiền một chùm nhãn chín muộn cùi dày mọng nước. Đúng lúc đó, Chú Quang bảo vệ nhà xe trong bộ đồng phục xanh bạc màu đi tuần tra quanh chân cầu thang, ghé mắt nhìn vào bàn kính. Nghe tiếng kim tích tắc đều đặn và vang trong trẻo phát ra từ cỗ máy bạc, Chú Quang cười khà khà gật đầu khen ngợi: “Bác Thịnh mà về nghe tiếng máy này chắc khỏe lại ngay đấy cháu ạ.” Hiền bóc quả nhãn mời chú bảo vệ, trong lòng rộn lên niềm hân hoan khi thấy cỗ máy kỷ vật của bố đã thực sự sống lại giữa tình cảm ấm áp của lối xóm.",
+          "story_day": 36,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Thảo",
+              "mode": "active"
+            },
+            {
+              "character": "Chú Quang",
+              "mode": "active"
+            }
+          ],
+          "summary": "Chị Thảo và chú Quang bảo vệ ghé tiệm chia vui khi nghe tiếng đồng hồ phục chế chạy lại.",
+          "story_event": [
+            {
+              "content": "Chị Thảo tặng Hiền chùm nhãn chín muộn cùi dày chúc mừng tiệm sửa xong việc khó.",
+              "participants": [
+                "Chị Thảo",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "tiện tay ghé vào gửi tặng Hiền một chùm nhãn chín muộn cùi dày mọng nước.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Chú Quang bảo vệ lắng nghe tiếng kim đồng hồ chạy đều và khen ngợi tay nghề của Hiền.",
+              "participants": [
+                "Chú Quang",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "Bác Thịnh mà về nghe tiếng máy này chắc khỏe lại ngay đấy cháu ạ.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Ngày trở về hiên nhà",
+      "chapter_summary": "Sáng thứ Hai đầu tuần, ông Thịnh hoàn thành đợt điều trị tim và được làm thủ tục xuất viện tại bệnh viện. Cô Yến ân cần trao lại hồ sơ bệnh án cho Huy và dặn dò ông không được làm việc quá sức. Trở về khu tập thể trong sự chào đón nồng nhiệt của bà con lối xóm, ông Thịnh ngồi uống trà cùng ông Bách tại quán cà phê Góc Nhỏ, mãn nguyện nhìn con gái làm việc bên bàn kính. Tối hôm đó tại gian nhà sau tiệm, ba bố con cùng ăn bữa cơm sum họp ấm cúng đầu tiên.",
+      "one_line": "Ông Thịnh xuất viện về nhà trong niềm hân hoan của gia đình và bà con lối xóm.",
+      "hanging": "Ông Thịnh nhấp ngụm trà nóng, lòng nhẹ nhõm khi thấy tiệm đồng hồ vẫn sáng đèn.",
+      "scene": [
+        {
+          "text": "Nắng thu vàng rực rỡ trải dọc hành lang phòng bệnh khoa Tim mạch trong buổi sáng thứ Hai mát lành. Cô Yến điều dưỡng trưởng cẩn thận kiểm tra lại chỉ số điện tim lần cuối rồi trao túi hồ sơ ra viện cho Huy. Cô mỉm cười quay sang dặn dò Ông Thịnh đang chỉnh lại vạt áo sơ mi kẻ: “Bác về nhà nhớ uống thuốc huyết áp đúng giờ, tuyệt đối không được cúi gập người khiêng vác nặng nhé.” Ông Thịnh chắp hai tay cảm ơn người điều dưỡng tận tụy đã chăm sóc mình suốt hơn một tháng qua. Bước chân qua cánh cửa kính bệnh viện ra phố, hít một hơi thật sâu làn gió thu thơm mùi hoa sữa thoang thoảng, người thợ già mỉm cười nhẹ nhõm như vừa được sinh ra lần thứ hai.",
+          "story_day": 38,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Phòng bệnh khoa Tim mạch",
+          "pov_character": "Ông Thịnh",
+          "present": [
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Cô Yến",
+              "mode": "active"
+            },
+            {
+              "character": "Huy",
+              "mode": "active"
+            }
+          ],
+          "summary": "Cô Yến dặn dò ông Thịnh chu đáo trước khi ông xuất viện trở về nhà.",
+          "story_event": [
+            {
+              "content": "Cô Yến trao hồ sơ xuất viện và dặn dò ông Thịnh kiêng mang vác nặng.",
+              "participants": [
+                "Cô Yến",
+                "Ông Thịnh"
+              ],
+              "kind": "talk",
+              "quote": "nhớ uống thuốc huyết áp đúng giờ, tuyệt đối không được cúi gập người khiêng vác nặng nhé.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Thịnh hít thở làn gió mùa thu thơm mùi hoa sữa khi bước chân rời khỏi bệnh viện.",
+              "participants": [
+                "Ông Thịnh"
+              ],
+              "kind": "change",
+              "quote": "người thợ già mỉm cười nhẹ nhõm như vừa được sinh ra lần thứ hai.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Khoảng sân hiên trước quán cà phê Góc Nhỏ trở nên nhộn nhịp hẳn lên khi chiếc xe đưa Ông Thịnh dừng lại đầu ngõ. Chị Thảo mang sang đĩa cam sành tươi rói, Bác Vinh thợ cắt tóc cũng chạy sang bắt tay chúc mừng người hàng xóm bình phục. Ông Bách kéo ghế mời bạn già ngồi xuống góc bàn quen thuộc, tự tay rót chén trà sen thơm ngát. Qua khung cửa sổ mở rộng của tiệm sửa đồng hồ ngay bên cạnh, Ông Thịnh lặng ngắm nhìn con gái Hiền đang đeo kính lúp, tỉ mỉ kẹp từng chiếc chốt quai da cho một vị khách trẻ. Đôi mắt người cha già hoe đỏ vì xúc động khi nhận ra ngọn lửa nghề và tình yêu mái nhà này đã được con gái gìn giữ vẹn nguyên.",
+          "story_day": 38,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Ông Thịnh",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Bách",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Thảo",
+              "mode": "silent"
+            },
+            {
+              "character": "Bác Vinh",
+              "mode": "silent"
+            }
+          ],
+          "summary": "Bà con lối xóm chào đón ông Thịnh trở về, ông xúc động nhìn con gái giữ tiệm.",
+          "story_event": [
+            {
+              "content": "Bà con lối xóm tặng cam tươi và trà sen chúc mừng ông Thịnh bình phục xuất viện.",
+              "participants": [
+                "Ông Bách",
+                "Ông Thịnh"
+              ],
+              "kind": "action",
+              "quote": "Ông Bách kéo ghế mời bạn già ngồi xuống góc bàn quen thuộc, tự tay rót chén trà sen thơm ngát.",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Thịnh xúc động nhìn con gái say sưa làm việc bên bàn kính tiệm đồng hồ.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Đôi mắt người cha già hoe đỏ vì xúc động khi nhận ra ngọn lửa nghề",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Buổi tối hôm ấy, mùi canh cua mồng tơi nấu mướp và đĩa cà pháo giòn tan thơm lừng gian bếp nhỏ phía sau tiệm sửa đồng hồ. Huy bày mâm cơm tươm tất lên chiếc bàn gỗ tròn, kéo ghế cho bố ngồi vào vị trí quen thuộc đầu bàn. Hiền xới bát cơm trắng dẻo đưa hai tay mời bố, nụ cười rạng rỡ làm sáng bừng căn phòng ấm cúng. Ông Thịnh gắp miếng chả quế bỏ vào bát cho hai con, giọng nghẹn ngào bảo rằng bao nhiêu năm qua chưa bữa cơm nào ông thấy ngon và bình yên đến thế. Ngoài hiên nhà, tiếng tích tắc của những cỗ máy đồng hồ cơ trên giá gỗ hòa cùng tiếng gió thu rì rào, dệt nên khúc ca êm đềm của tổ ấm sau bao ngày giông bão cách xa.",
+          "story_day": 38,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Huy",
+              "mode": "active"
+            }
+          ],
+          "summary": "Ba bố con ông Thịnh quây quần bên mâm cơm sum họp ấm cúng sau ngày xuất viện.",
+          "story_event": [
+            {
+              "content": "Huy bày mâm cơm canh cua mồng tơi thơm lừng đón bố xuất viện trở về nhà.",
+              "participants": [
+                "Huy",
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "mùi canh cua mồng tơi nấu mướp và đĩa cà pháo giòn tan thơm lừng gian bếp nhỏ",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Thịnh xúc động chia sẻ bữa cơm sum họp gia đình là khoảnh khắc bình yên nhất đời mình.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền",
+                "Huy"
+              ],
+              "kind": "talk",
+              "quote": "bao nhiêu năm qua chưa bữa cơm nào ông thấy ngon và bình yên đến thế.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Bốn người bên bàn kính",
+      "chapter_summary": "Chiều giữa tuần tháng Mười, Khải mang tập hồ sơ đồ án kiến trúc hoàn chỉnh sang tiệm sửa đồng hồ để xin ý kiến gia đình ông Thịnh. Cả bốn người gồm Hiền, Khải, ông Thịnh và Ngọc Mai cùng quây quần bên chiếc bàn kính làm việc quen thuộc. Khải trải bản vẽ chi tiết chứng minh giải pháp giữ lại nguyên vẹn không gian tiệm và gia cố dầm chịu lực. Đúng lúc đó, Hiền lấy chiếc đồng hồ bỏ túi vỏ bạc đã chạy êm ru trao lại cho bố, khiến ông Thịnh nghẹn ngào rơi lệ. Khải bước ra sân chung trao đổi thêm với bác Dũng tổ trưởng.",
+      "one_line": "Cả bốn người cùng có mặt tại tiệm đồng hồ, Hiền trao lại chiếc đồng hồ kỷ vật đã phục chế cho bố.",
+      "hanging": "Bốn người nhìn chiếc đồng hồ chạy nhịp nhàng, gắn kết chặt chẽ trong niềm tin chung.",
+      "scene": [
+        {
+          "text": "Nắng chiều chiếu rọi vào gian phòng nhỏ mười hai mét vuông của tiệm sửa đồng hồ dưới chân cầu thang. Không khí trở nên ấm áp và đông đủ khi cả bốn người Hiền, Khải, Ông Thịnh và Ngọc Mai cùng ngồi quây quần quanh chiếc bàn kính phủ nỉ nhung xanh. Khải cẩn thận trải cuộn bản vẽ phối cảnh 3D lên bàn, dùng những thỏi chì giữ phẳng các góc giấy. Anh lễ phép thưa chuyện với Ông Thịnh: “Thưa bác, cháu đã tính toán kỹ thuật gia cố dầm thép dọc hành lang. Tiệm sửa đồng hồ của bác không những được giữ nguyên vị trí mà còn có thêm khoảng hiên đón gió và giếng trời lấy sáng tự nhiên.” Ông Thịnh đeo chiếc kính lão gọng đồi mồi, chăm chú soi từng nét vẽ kết cấu, tấm tắc gật đầu khen ngợi sự chu đáo và hiểu biết sâu sắc của người kiến trúc sư trẻ.",
+          "story_day": 40,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Cả bốn người cùng ngồi tại tiệm xem Khải trình bày bản vẽ bảo tồn giữ nguyên góc tiệm.",
+          "story_event": [
+            {
+              "content": "Khải trải bản vẽ phối cảnh 3D giải thích phương án giữ tiệm và mở giếng trời với ông Thịnh.",
+              "participants": [
+                "Khải",
+                "Ông Thịnh",
+                "Hiền",
+                "Ngọc Mai"
+              ],
+              "kind": "reveal",
+              "quote": "Tiệm sửa đồng hồ của bác không những được giữ nguyên vị trí mà còn có thêm khoảng hiên đón gió",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Ông Thịnh đeo kính lão khen ngợi phương án kết cấu gia cố dầm thép của Khải.",
+              "participants": [
+                "Ông Thịnh",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "chăm chú soi từng nét vẽ kết cấu, tấm tắc gật đầu khen ngợi sự chu đáo",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Ngọc Mai rót trà thơm mời mọi người và khen ngợi thiết kế hài hòa không gian.",
+              "participants": [
+                "Ngọc Mai",
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "dùng những thỏi chì giữ phẳng các góc giấy.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Ngay giữa lúc cuộc trò chuyện đang sôi nổi, Hiền khẽ mở ngăn kéo bàn lấy ra chiếc hộp bọc nhung đỏ thắm. Cô trân trọng nâng chiếc đồng hồ bỏ túi vỏ bạc mạ sáng bóng, trên nắp lưng khắc hai chữ cái T - L đặt vào lòng bàn tay chai sần của bố. Tiếng tích tắc đều đặn, giòn giã vang lên trong căn phòng nhỏ khiến Ông Thịnh sững sờ. Người thợ già run rẩy đưa đồng hồ lên sát tai lắng nghe, những giọt nước mắt lăn dài trên má: “Nó chạy lại thật rồi… Con gái của bố giỏi lắm.” Ngọc Mai xúc động nắm chặt vai Hiền, còn Khải đứng bên mỉm cười với ánh mắt tràn đầy sự ngưỡng mộ. Chiếc đồng hồ kỷ vật hơn ba mươi năm như một minh chứng sống động cho sự tiếp nối thế hệ và tình người son sắt.",
+          "story_day": 40,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            }
+          ],
+          "summary": "Hiền trao lại chiếc đồng hồ bỏ túi đã chạy mượt mà cho bố trước sự chứng kiến của Khải và Mai.",
+          "story_event": [
+            {
+              "content": "Hiền trao lại chiếc đồng hồ bỏ túi vỏ bạc khắc chữ T - L đã phục chế xong cho bố.",
+              "participants": [
+                "Hiền",
+                "Ông Thịnh",
+                "Khải",
+                "Ngọc Mai"
+              ],
+              "kind": "action",
+              "quote": "nâng chiếc đồng hồ bỏ túi vỏ bạc mạ sáng bóng, trên nắp lưng khắc hai chữ cái T - L",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Ông Thịnh áp đồng hồ lên tai nghe tiếng máy chạy và bật khóc vì hạnh phúc.",
+              "participants": [
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "change",
+              "quote": "Người thợ già run rẩy đưa đồng hồ lên sát tai lắng nghe, những giọt nước mắt lăn dài trên má",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Khải cảm nhận ý nghĩa thiêng liêng của sự tiếp nối thế hệ qua chiếc đồng hồ cơ.",
+              "participants": [
+                "Khải",
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Chiếc đồng hồ kỷ vật hơn ba mươi năm như một minh chứng sống động",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Hoàng hôn buông xuống nhuộm đỏ các ô cửa sổ khu tập thể khi Khải cuộn bản vẽ bước ra hành lang. Bác Dũng tổ trưởng dân phố đang đứng tựa vào lan can xi măng dưới tán bàng, thấy Khải liền bước lại gần hỏi han tình hình phản hồi của gia đình Ông Thịnh. Nghe Khải báo tin Ông Thịnh hoàn toàn ủng hộ và khen ngợi giải pháp kỹ thuật, nét mặt Bác Dũng giãn ra rạng rỡ. Vị tổ trưởng vỗ vai chàng kiến trúc sư trẻ: “Bác Thịnh là cây đa cây đề của khu này, bác ấy gật đầu thì bà con sẽ vững dạ lắm. Cậu chuẩn bị kỹ bài phát biểu cho hội nghị nhé.” Khải gật đầu chào bác tổ trưởng rồi rảo bước ra cổng khu nhà, lòng tràn đầy nhiệt huyết cho ngày biểu quyết sắp tới.",
+          "story_day": 40,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Khải",
+          "present": [
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải thông báo tin vui với bác Dũng tổ trưởng tại sân chung khu tập thể.",
+          "story_event": [
+            {
+              "content": "Khải thông báo với bác Dũng rằng gia đình ông Thịnh hoàn toàn ủng hộ phương án kiến trúc mới.",
+              "participants": [
+                "Khải",
+                "Bác Dũng"
+              ],
+              "kind": "talk",
+              "quote": "Nghe Khải báo tin Ông Thịnh hoàn toàn ủng hộ và khen ngợi giải pháp kỹ thuật",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Bác Dũng dặn dò Khải chuẩn bị kỹ bài thuyết trình bảo vệ phương án trước hội nghị cư dân.",
+              "participants": [
+                "Bác Dũng",
+                "Khải"
+              ],
+              "kind": "action",
+              "quote": "Cậu chuẩn bị kỹ bài phát biểu cho hội nghị nhé.",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Bản hợp xướng khu xóm",
+      "chapter_summary": "Sáng thứ Sáu trước ngày họp, cả bốn người Hiền, Khải, ông Thịnh và Ngọc Mai lại cùng ngồi họp mặt tại quán cà phê Góc Nhỏ để rà soát phương án trước hội nghị dân cư. Bác Dũng tổ trưởng ghé qua xem xét hồ sơ kỹ thuật, nhiệt liệt hoan nghênh phương án cải tạo nhân văn và cam kết sẽ đưa ra lấy ý kiến biểu quyết công khai. Chị Thảo mang hoa quả sang tiếp sức, tạo nên không khí đoàn kết ấm áp của cả khu tập thể. Chiều hôm đó, bác Dũng và ông Bách cùng dán bản tóm tắt phương án lên bảng tin.",
+      "one_line": "Bốn người họp mặt tại quán cà phê Góc Nhỏ cùng bác Dũng thống nhất phương án đưa ra biểu quyết.",
+      "hanging": "Cả nhóm bắt tay nhau siết chặt, sẵn sàng cho cuộc họp cư dân quyết định vào cuối tuần.",
+      "scene": [
+        {
+          "text": "Gió heo may se lạnh thổi qua hàng hiên ngập nắng của quán cà phê Góc Nhỏ vào sáng thứ Sáu. Bốn người Hiền, Khải, Ông Thịnh và Ngọc Mai ngồi quanh chiếc bàn tròn lớn, cùng kiểm tra lại từng mục trong tập hồ sơ thuyết minh dự án. Ngọc Mai nhanh nhẹn bưng ra bốn cốc nước chanh sả gừng ấm nóng, cười bảo đây là 'thần dược' lấy giọng để chuẩn bị phát biểu trước hội nghị. Vừa lúc đó, Bác Dũng tổ trưởng dân phố xách cặp da bước vào, kéo ghế ngồi cạnh Ông Thịnh. Xem qua tập bản vẽ được in màu sắc nét cùng các bảng đối chiếu tiêu chuẩn phòng cháy chữa cháy, Bác Dũng gật đầu tán thưởng: “Bản vẽ này quá thấu tình đạt lý. Tôi sẽ đưa thẳng phương án này ra cuộc họp toàn thể dân cư tối Chủ nhật tới để bà con biểu quyết.”",
+          "story_day": 42,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Bác Dũng duyệt hồ sơ thuyết minh và cam kết đưa phương án ra biểu quyết trước toàn dân cư.",
+          "story_event": [
+            {
+              "content": "Bốn người cùng rà soát hồ sơ thuyết minh dự án tại quán cà phê Góc Nhỏ.",
+              "participants": [
+                "Hiền",
+                "Khải",
+                "Ông Thịnh",
+                "Ngọc Mai"
+              ],
+              "kind": "action",
+              "quote": "Bốn người Hiền, Khải, Ông Thịnh và Ngọc Mai ngồi quanh chiếc bàn tròn lớn, cùng kiểm tra lại",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Bác Dũng cam kết đưa phương án bảo tồn tiệm ra biểu quyết công khai tại hội nghị cư dân.",
+              "participants": [
+                "Bác Dũng",
+                "Ông Thịnh",
+                "Khải"
+              ],
+              "kind": "decision",
+              "quote": "Tôi sẽ đưa thẳng phương án này ra cuộc họp toàn thể dân cư tối Chủ nhật tới để bà con biểu quyết.",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Ông Thịnh gật đầu tin tưởng vào sự đồng thuận của bà con khu tập thể.",
+              "participants": [
+                "Ông Thịnh",
+                "Bác Dũng"
+              ],
+              "kind": "talk",
+              "quote": "kéo ghế ngồi cạnh Ông Thịnh.",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Không khí tại quán cà phê trở nên rộn ràng khi Chị Thảo mang sang một đĩa bưởi Diễn vàng ươm đã bóc sẵn múi mọng nước mời cả bàn ăn lấy may. Ngọc Mai tươi cười lấy đĩa sứ nhỏ bày từng múi bưởi chia cho mọi người rồi rót thêm trà sen ấm nóng. Khải đón lấy múi bưởi ngọt thanh, quay sang nhìn Hiền đang ngồi bên cạnh. Anh chia sẻ rằng chính sự kiên trì gìn giữ tiệm của cô và những câu chuyện về chiếc đồng hồ của Ông Thịnh đã giúp anh tìm lại ngọn lửa đam mê với nghề kiến trúc. Hiền mỉm cười, đôi má ửng hồng dưới nắng sớm: “Cảm ơn anh Khải. Nhờ có anh mà em hiểu rằng muốn giữ được những điều xưa cũ, đôi khi chúng ta phải học cách đổi mới một cách thông minh.” Hai người nhìn nhau, trong ánh mắt ánh lên sự thấu hiểu và tin cậy sâu sắc vượt qua ranh giới công việc thường ngày.",
+          "story_day": 42,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Quán cà phê Góc Nhỏ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            },
+            {
+              "character": "Ngọc Mai",
+              "mode": "active"
+            },
+            {
+              "character": "Chị Thảo",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải và Hiền chia sẻ sự thấu hiểu sâu sắc về việc kết hợp bảo tồn với đổi mới thông minh.",
+          "story_event": [
+            {
+              "content": "Chị Thảo mang đĩa bưởi Diễn vàng ươm sang mời mọi người ăn lấy may trước ngày họp.",
+              "participants": [
+                "Chị Thảo",
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Chị Thảo mang sang một đĩa bưởi Diễn vàng ươm đã bóc sẵn múi mọng nước",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Ngọc Mai chia từng múi bưởi và rót trà sen mời mọi người trong quán.",
+              "participants": [
+                "Ngọc Mai",
+                "Chị Thảo"
+              ],
+              "kind": "action",
+              "quote": "Ngọc Mai tươi cười lấy đĩa sứ nhỏ bày từng múi bưởi chia cho mọi người",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Hiền khẳng định muốn giữ điều xưa cũ phải học cách đổi mới thông minh.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "talk",
+              "quote": "Nhờ có anh mà em hiểu rằng muốn giữ được những điều xưa cũ, đôi khi chúng ta phải học cách đổi mới",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Buổi chiều cùng ngày, nắng rọi qua kẽ lá xuống bảng tin nhôm kính đặt ngay góc sân chung khu tập thể. Bác Dũng tổ trưởng cầm chiếc búa nhỏ ghim từng mép giấy A3 in tóm tắt phương án kiến trúc cải tạo mới có đóng dấu đỏ của ban đại diện lâm thời. Ông Bách chống cây gậy trúc đứng bên cạnh, chăm chú đọc từng dòng thuyết minh rồi gật gù khen ngợi: “Đưa phương án này lên bảng tin để bà con đọc kỹ từ hôm nay là sáng suốt lắm chú Dũng ạ, tối Chủ nhật mọi người sẽ không còn bỡ ngỡ.” Mấy người dân đi làm về dừng xe đạp lại trước bảng tin, xúm xít chỉ trỏ vào mô hình giếng trời và góc tiệm đồng hồ được giữ nguyên vẹn, râm ran những lời bàn tán đầy phấn khởi và đồng thuận.",
+          "story_day": 42,
+          "is_flashback": 0,
+          "time_of_day": "afternoon",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Bác Dũng",
+          "present": [
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Bách",
+              "mode": "active"
+            }
+          ],
+          "summary": "Bác Dũng và ông Bách niêm yết phương án kiến trúc mới lên bảng tin sân chung.",
+          "story_event": [
+            {
+              "content": "Bác Dũng ghim bản tóm tắt phương án cải tạo mới lên bảng tin sân chung cho cư dân xem trước.",
+              "participants": [
+                "Bác Dũng"
+              ],
+              "kind": "action",
+              "quote": "Bác Dũng tổ trưởng cầm chiếc búa nhỏ ghim từng mép giấy A3 in tóm tắt phương án",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Ông Bách khen ngợi việc công khai phương án giúp người dân thấu suốt trước cuộc họp.",
+              "participants": [
+                "Ông Bách",
+                "Bác Dũng"
+              ],
+              "kind": "talk",
+              "quote": "Đưa phương án này lên bảng tin để bà con đọc kỹ từ hôm nay là sáng suốt lắm",
+              "importance": 1,
+              "pinned": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Trước giờ biểu quyết",
+      "chapter_summary": "Sáng Chủ nhật trước giờ họp dân, không khí hồi hộp bao trùm khắp khu tập thể trước thềm cuộc họp toàn thể dân cư diễn ra vào tối nay. Tại tiệm sửa đồng hồ, chiếc đồng hồ bỏ túi vỏ bạc mạ đặt trên bàn kính đang điểm từng tiếng đều đặn, nhắc nhớ lời hứa hơn ba mươi năm. Khải ghé tiệm trao đổi ánh nhìn đầy tin cậy với Hiền, trong khi phía ngoài sân chung bác Dũng đang cùng thanh niên chuẩn bị hội trường. Đến chập tối, bà con lục tục kéo xuống sân đông đủ, cuộc họp bắt đầu mở ra bước ngoặt mới.",
+      "one_line": "Buổi sáng trước giờ biểu quyết vận mệnh khu nhà, Hiền và Khải trao nhau ánh nhìn vững tin.",
+      "hanging": "Hiền nhìn lên tấm biển gỗ Thời Gian, hồi hộp chờ đợi giờ bỏ phiếu của hội nghị cư dân tối nay.",
+      "scene": [
+        {
+          "text": "Sáng sớm Chủ nhật, bầu trời Hà Nội trong xanh văn vắt, nắng vàng rải đều trên những mảng tường rêu phong của khu tập thể năm tầng. Dưới khoảng sân chung, Bác Dũng cùng các đoàn viên thanh niên đang căng tấm băng rôn đỏ chuẩn bị cho hội trường cuộc họp toàn thể dân cư vào tối nay. Tiếng loa truyền thanh của phường vọng lại thông báo về đề án cải tạo nhà chung cư cũ. Trong tiệm sửa đồng hồ, Hiền mở rộng hai cánh cửa gỗ, cẩn thận đặt chiếc đồng hồ bỏ túi vỏ bạc mạ khắc hai chữ cái T - L lên tấm nỉ nhung ngay chính giữa bàn kính. Chiếc kim giây mảnh mai lướt qua từng vạch số La Mã, phát ra chuỗi âm thanh tích tắc giòn giã và bền bỉ như nhịp tim kiên cường của ngôi nhà cũ qua bao năm tháng thăng trầm.",
+          "story_day": 44,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "silent"
+            }
+          ],
+          "summary": "Sáng trước giờ họp dân, Hiền mở cửa tiệm lắng nghe tiếng tích tắc của chiếc đồng hồ kỷ vật.",
+          "story_event": [
+            {
+              "content": "Bác Dũng cùng thanh niên căng băng rôn chuẩn bị hội trường cuộc họp dân tối nay.",
+              "participants": [
+                "Bác Dũng"
+              ],
+              "kind": "action",
+              "quote": "Bác Dũng cùng các đoàn viên thanh niên đang căng tấm băng rôn đỏ chuẩn bị cho hội trường",
+              "importance": 1,
+              "pinned": 0
+            },
+            {
+              "content": "Chiếc kim giây đồng hồ bỏ túi lướt qua mặt số La Mã với tiếng tích tắc bền bỉ.",
+              "participants": [
+                "Hiền"
+              ],
+              "kind": "detail",
+              "quote": "Chiếc kim giây mảnh mai lướt qua từng vạch số La Mã, phát ra chuỗi âm thanh tích tắc giòn giã",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        },
+        {
+          "text": "Tiếng bước chân quen thuộc vang lên trên bậc thềm gạch đỏ. Khải bước vào tiệm, trên vai vẫn khoác chiếc ba lô da đựng tập tài liệu bản vẽ đã hoàn tất chữ ký kiểm duyệt. Anh đứng lặng bên bàn kính, nhìn chiếc đồng hồ bỏ túi đang chạy nhịp nhàng rồi ngước lên nhìn Hiền. Khải khẽ mỉm cười, giọng trầm ấm đầy tự tin: “Mọi số liệu chịu lực và phương án phân luồng thoát nạn đã được các chuyên gia đầu ngành thẩm định độc lập ủng hộ. Tối nay, chúng ta sẽ cùng đứng trước bà con để bảo vệ tiệm.” Hiền gật đầu, ánh mắt ngời sáng niềm tin kiên định: “Em và bố đã sẵn sàng rồi anh.” Tiếng chuông nhà thờ đằng xa điểm chín tiếng ngân vang, mở đầu cho một ngày trọng đại quyết định tương lai của cả khu nhà.",
+          "story_day": 44,
+          "is_flashback": 0,
+          "time_of_day": "morning",
+          "location": "Tiệm sửa đồng hồ",
+          "pov_character": "Khải",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Khải",
+              "mode": "active"
+            }
+          ],
+          "summary": "Khải ghé tiệm trao đổi với Hiền, khẳng định phương án kỹ thuật đã sẵn sàng cho tối nay.",
+          "story_event": [
+            {
+              "content": "Khải khẳng định phương án kỹ thuật giữ tiệm đã được chuyên gia thẩm định ủng hộ.",
+              "participants": [
+                "Khải",
+                "Hiền"
+              ],
+              "kind": "talk",
+              "quote": "Mọi số liệu chịu lực và phương án phân luồng thoát nạn đã được các chuyên gia đầu ngành thẩm định độc lập ủng hộ.",
+              "importance": 3,
+              "pinned": 1
+            },
+            {
+              "content": "Hiền vững tin khẳng định gia đình đã sẵn sàng bước vào cuộc họp biểu quyết tối nay.",
+              "participants": [
+                "Hiền",
+                "Khải"
+              ],
+              "kind": "decision",
+              "quote": "Hiền gật đầu, ánh mắt ngời sáng niềm tin kiên định: “Em và bố đã sẵn sàng rồi anh.”",
+              "importance": 2,
+              "pinned": 0
+            }
+          ]
+        },
+        {
+          "text": "Chập tối Chủ nhật, những dây bóng đèn tròn giăng ngang sân chung khu tập thể đồng loạt bật sáng rực rỡ, xua tan màn sương lạnh đầu mùa. Bà con từ các cầu thang lục tục kéo xuống sân đông đủ, tiếng guốc mộc, tiếng cười nói râm ran tạo nên bầu không khí náo nức như một ngày hội lớn. Bác Dũng bước lên bục chủ tọa, gõ nhẹ chiếc micro kiểm tra âm thanh rồi cất giọng sang sảng mời toàn thể cư dân ổn định chỗ ngồi. Dưới ánh đèn sáng trưng, Hiền ngồi cạnh Ông Thịnh và em trai Huy ở hàng ghế đầu, ngước nhìn lên tấm biển gỗ Thời Gian treo cao nơi góc tường quen thuộc. Thời khắc quyết định tương lai của tiệm sửa đồng hồ và mái nhà chung đã điểm.",
+          "story_day": 44,
+          "is_flashback": 0,
+          "time_of_day": "evening",
+          "location": "Sân chung khu tập thể",
+          "pov_character": "Hiền",
+          "present": [
+            {
+              "character": "Hiền",
+              "mode": "active"
+            },
+            {
+              "character": "Ông Thịnh",
+              "mode": "active"
+            },
+            {
+              "character": "Huy",
+              "mode": "active"
+            },
+            {
+              "character": "Bác Dũng",
+              "mode": "active"
+            }
+          ],
+          "summary": "Bà con khu tập thể tập trung đông đủ tại sân chung khai mạc cuộc họp biểu quyết.",
+          "story_event": [
+            {
+              "content": "Sân chung khu tập thể bật sáng rực rỡ khi cư dân các tầng kéo xuống dự họp đông đủ.",
+              "participants": [
+                "Hiền",
+                "Bác Dũng"
+              ],
+              "kind": "detail",
+              "quote": "những dây bóng đèn tròn giăng ngang sân chung khu tập thể đồng loạt bật sáng rực rỡ",
+              "importance": 2,
+              "pinned": 0
+            },
+            {
+              "content": "Bác Dũng gõ micro khai mạc hội nghị cư dân quyết định phương án cải tạo khu tập thể.",
+              "participants": [
+                "Bác Dũng",
+                "Ông Thịnh",
+                "Hiền"
+              ],
+              "kind": "action",
+              "quote": "Bác Dũng bước lên bục chủ tọa, gõ nhẹ chiếc micro kiểm tra âm thanh rồi cất giọng sang sảng",
+              "importance": 3,
+              "pinned": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "state_row": [
+    {
+      "subject_character": "Hiền",
+      "attr_key": "mood",
+      "value": "Căng thẳng và đầy âu lo khi vừa nghỉ việc để tiếp quản tiệm đồng hồ của bố",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Hiền",
+      "attr_key": "mood",
+      "value": "Nhẹ lòng và vững tâm hơn sau khi tìm được tiếng nói chung với Khải và phục chế thành công đồng hồ của bố",
+      "valid_from_day": 10,
+      "from_chapter_number": 4,
+      "pinned": 1
+    },
+    {
+      "subject_character": "Hiền",
+      "attr_key": "possession",
+      "value": "Giữ chiếc đồng hồ bỏ túi vỏ bạc mạ khắc hai chữ cái T - L của bố trong túi xách",
+      "valid_from_day": 18,
+      "valid_to_day": 40,
+      "from_chapter_number": 6,
+      "to_chapter_number": 13,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Hiền",
+      "attr_key": "preoccupation",
+      "value": "Học cách cân chỉnh dây tóc và tìm linh kiện thay thế cho chiếc đồng hồ kỷ vật",
+      "valid_from_day": 26,
+      "from_chapter_number": 8,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Hiền",
+      "attr_key": "role",
+      "value": "Thợ chính tiếp quản tiệm sửa đồng hồ Thời Gian dưới chân cầu thang khu tập thể",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Khải",
+      "attr_key": "mood",
+      "value": "Nghiêm nghị và giữ khoảng cách công việc theo phương án dỡ bỏ ki-ốt tầng trệt",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Khải",
+      "attr_key": "mood",
+      "value": "Đồng cảm sâu sắc và quyết tâm bảo tồn không gian sống cho cư dân khu nhà cũ",
+      "valid_from_day": 10,
+      "from_chapter_number": 4,
+      "pinned": 1
+    },
+    {
+      "subject_character": "Khải",
+      "attr_key": "preoccupation",
+      "value": "Tính toán phương án gia cố dầm thép chữ I và lối thoát nạn cứu hỏa cho khu tập thể",
+      "valid_from_day": 3,
+      "from_chapter_number": 2,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Khải",
+      "attr_key": "possession",
+      "value": "Mang theo bản vẽ phối cảnh 3D và hồ sơ thẩm định kỹ thuật độc lập",
+      "valid_from_day": 40,
+      "from_chapter_number": 13,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ông Thịnh",
+      "attr_key": "body",
+      "value": "Đang nằm điều trị suy tim tại khoa Tim mạch Bệnh viện Bạch Mai",
+      "valid_from_day": 1,
+      "valid_to_day": 38,
+      "from_chapter_number": 1,
+      "to_chapter_number": 12,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ông Thịnh",
+      "attr_key": "body",
+      "value": "Sức khỏe hồi phục ổn định, đã xuất viện về nhà nhưng cần nghỉ ngơi kiêng mang vác nặng",
+      "valid_from_day": 38,
+      "from_chapter_number": 12,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ông Thịnh",
+      "attr_key": "possession",
+      "value": "Nhận lại chiếc đồng hồ bỏ túi vỏ bạc kỷ vật hơn ba mươi năm đã được con gái phục chế hoàn hảo",
+      "valid_from_day": 40,
+      "from_chapter_number": 13,
+      "pinned": 1
+    },
+    {
+      "subject_character": "Ông Thịnh",
+      "attr_key": "mood",
+      "value": "Thanh thản và tự hào khi thấy con gái nối nghiệp vững vàng và giữ được tiệm",
+      "valid_from_day": 40,
+      "from_chapter_number": 13,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ngọc Mai",
+      "attr_key": "role",
+      "value": "Chủ quán cà phê Góc Nhỏ, cầu nối thông tin và tiếp tế hậu cần cho cả khu xóm",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ngọc Mai",
+      "attr_key": "preoccupation",
+      "value": "Tìm cách kết nối hỗ trợ Hiền và Khải hoàn thiện phương án giữ lại mặt bằng kinh doanh",
+      "valid_from_day": 3,
+      "from_chapter_number": 2,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ngọc Mai",
+      "attr_key": "mood",
+      "value": "Phấn khởi và tự tin trước sự đồng lòng của bà con hàng xóm",
+      "valid_from_day": 42,
+      "from_chapter_number": 14,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Bác Dũng",
+      "attr_key": "preoccupation",
+      "value": "Chuẩn bị tổ chức cuộc họp toàn thể dân cư biểu quyết phương án cải tạo khu tập thể",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Huy",
+      "attr_key": "role",
+      "value": "Sinh viên năm cuối phụ việc sửa chữa điện tử và chạy xe phụ giúp gia đình",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Anh Tuân",
+      "attr_key": "mood",
+      "value": "Tức tối và chịu sức ép tiến độ giải tỏa mặt bằng từ chủ đầu tư dự án",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Cô Yến",
+      "attr_key": "role",
+      "value": "Điều dưỡng trưởng khoa Tim mạch theo dõi chăm sóc bệnh nhân",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Ông Bách",
+      "attr_key": "habit",
+      "value": "Chiều nào cũng ngồi pha trà ngắm ván cờ dở dưới gốc cây bàng sân chung",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    },
+    {
+      "subject_character": "Chị Thảo",
+      "attr_key": "location",
+      "value": "Sạp hoa quả tươi ở cổng phụ khu tập thể",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "pinned": 0
+    }
+  ],
+  "relation": [
+    {
+      "from_character": "Hiền",
+      "to_character": "Khải",
+      "bond_role": "Chủ ki-ốt đồng hồ — kiến trúc sư khảo sát dự án",
+      "note": "Cảnh giác và khó chịu vì nghĩ Khải muốn dỡ bỏ tiệm của bố.",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Khải",
+      "bond_role": "Chủ ki-ốt đồng hồ — kiến trúc sư khảo sát dự án",
+      "note": "Tin tưởng và cảm mến sự chính trực, tài năng của người kiến trúc sư.",
+      "valid_from_day": 10,
+      "from_chapter_number": 4
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Hiền",
+      "bond_role": "Kiến trúc sư phụ trách khảo sát — chủ ki-ốt đồng hồ",
+      "note": "Tôn trọng nhưng giữ khoảng cách công việc với người chủ ki-ốt.",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Hiền",
+      "bond_role": "Kiến trúc sư phụ trách khảo sát — chủ ki-ốt đồng hồ",
+      "note": "Cảm phục nghị lực, sự hiếu thảo và khéo léo của Hiền.",
+      "valid_from_day": 10,
+      "from_chapter_number": 4
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Con gái út — bố ruột, người truyền nghề sửa đồng hồ",
+      "note": "Kính yêu bố sâu sắc, nguyện hy sinh việc riêng để chăm lo sức khỏe cho bố.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Hiền",
+      "bond_role": "Bố — con gái đang gánh vác tiệm đồng hồ",
+      "note": "Thương con gái vất vả, tự hào vì con hiếu thảo và biết nối nghiệp.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Ngọc Mai",
+      "bond_role": "Bạn thân nối khố từ thời phổ thông",
+      "note": "Bạn thân như ruột thịt, luôn tin tưởng trút bầu tâm sự.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ngọc Mai",
+      "to_character": "Hiền",
+      "bond_role": "Bạn thân nối khố từ thời phổ thông",
+      "note": "Hết lòng che chở, hỗ trợ bạn thân vượt qua giai đoạn sóng gió.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Kiến trúc sư trẻ — người thợ đồng hồ kỳ cựu khu tập thể",
+      "note": "Xem ông Thịnh là một chủ hộ kinh doanh cần khảo sát di dời.",
+      "valid_from_day": 1,
+      "valid_to_day": 26,
+      "from_chapter_number": 1,
+      "to_chapter_number": 8
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Kiến trúc sư trẻ — người thợ đồng hồ kỳ cựu khu tập thể",
+      "note": "Kính trọng nhân cách và tay nghề của người thợ già giàu tự trọng.",
+      "valid_from_day": 26,
+      "from_chapter_number": 8
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Khải",
+      "bond_role": "Người thợ đồng hồ kỳ cựu — kiến trúc sư trẻ",
+      "note": "E ngại người quy hoạch sẽ phá mất ký ức của khu nhà.",
+      "valid_from_day": 1,
+      "valid_to_day": 40,
+      "from_chapter_number": 1,
+      "to_chapter_number": 13
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Khải",
+      "bond_role": "Người thợ đồng hồ kỳ cựu — kiến trúc sư trẻ",
+      "note": "Quý mến sự dũng cảm và tài hoa của người kiến trúc sư trẻ.",
+      "valid_from_day": 40,
+      "from_chapter_number": 13
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Ngọc Mai",
+      "bond_role": "Bạn đồng hành của Hiền — cô chủ quán cà phê hàng xóm",
+      "note": "Quý tính cách xốc vác, vui vẻ và sự tinh tế của cô chủ quán cà phê.",
+      "valid_from_day": 3,
+      "from_chapter_number": 2
+    },
+    {
+      "from_character": "Ngọc Mai",
+      "to_character": "Khải",
+      "bond_role": "Cô chủ quán cà phê, bạn thân Hiền — kiến trúc sư khảo sát",
+      "note": "Ủng hộ Khải và tích cực vun vén cho mối quan hệ giữa anh và Hiền.",
+      "valid_from_day": 3,
+      "from_chapter_number": 2
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Ngọc Mai",
+      "bond_role": "Bác hàng xóm coi như con cháu — bạn thân của Hiền",
+      "note": "Coi Mai như con cháu trong nhà vì sự hiền hậu, nhanh nhẹn.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ngọc Mai",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Bạn thân của Hiền — bác hàng xóm bậc cha chú",
+      "note": "Kính trọng bác Thịnh như người bề trên trong gia đình.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Bác Dũng",
+      "to_character": "Hiền",
+      "bond_role": "Tổ trưởng dân phố — cháu gái giữ nghề trong khu tập thể",
+      "note": "Thương cháu gái hiếu thảo, tạo điều kiện thuận lợi cho tiệm hoạt động.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Bác Dũng",
+      "bond_role": "Cháu gái trong khu tập thể — bác tổ trưởng dân phố",
+      "note": "Kính trọng bác tổ trưởng công tâm, vì việc chung của khu dân cư.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Huy",
+      "to_character": "Hiền",
+      "bond_role": "Em trai đang học đại học — chị gái trụ cột gia đình",
+      "note": "Thương chị gái một mình gánh vác việc nhà, luôn cố gắng đỡ đần.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Huy",
+      "bond_role": "Chị gái gánh vác việc nhà — em trai út",
+      "note": "Thương em trai chăm học, muốn em tập trung tốt nghiệp ra trường.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Anh Tuân",
+      "to_character": "Khải",
+      "bond_role": "Trưởng phòng cấp trên — kiến trúc sư cấp dưới",
+      "note": "Bực bội vì cấp dưới dám chống lệnh và làm chậm tiến độ dự án.",
+      "valid_from_day": 22,
+      "from_chapter_number": 7
+    },
+    {
+      "from_character": "Khải",
+      "to_character": "Anh Tuân",
+      "bond_role": "Kiến trúc sư cấp dưới — trưởng phòng dự án",
+      "note": "Bất đồng sâu sắc với lối tư duy thực dụng áp đặt của cấp trên.",
+      "valid_from_day": 22,
+      "from_chapter_number": 7
+    },
+    {
+      "from_character": "Cô Yến",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Điều dưỡng trưởng phụ trách — bệnh nhân lớn tuổi",
+      "note": "Quý mến tính cách hiền lành, hiểu chuyện của bệnh nhân lớn tuổi.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Cô Yến",
+      "bond_role": "Bệnh nhân — cô điều dưỡng trưởng tận tâm",
+      "note": "Biết ơn sự chăm sóc tận tình của người điều dưỡng trưởng.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ông Bách",
+      "to_character": "Ông Thịnh",
+      "bond_role": "Bạn già tri kỷ cùng khu tập thể mấy chục năm",
+      "note": "Bạn già tri kỷ bên bàn cờ tướng và tách trà sen mấy chục năm nay.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Ông Thịnh",
+      "to_character": "Ông Bách",
+      "bond_role": "Bạn già tri kỷ bên bàn cờ tướng mấy chục năm",
+      "note": "Trân trọng người bạn hữu hiểu chuyện và luôn thăm hỏi khi ốm đau.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Chị Thảo",
+      "to_character": "Hiền",
+      "bond_role": "Hàng xóm lâu năm — cô cháu gái tiệm đồng hồ",
+      "note": "Quý mến cô cháu gái chịu thương chịu khó giữ nghề gia đình.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    },
+    {
+      "from_character": "Hiền",
+      "to_character": "Chị Thảo",
+      "bond_role": "Cháu gái trong ngõ — chị hàng xóm hay giúp đỡ",
+      "note": "Biết ơn sự đùm bọc, sẻ chia mộc mạc của người hàng xóm.",
+      "valid_from_day": 1,
+      "from_chapter_number": 1
+    }
+  ],
+  "character_pair": [
+    {
+      "first_character": "Hiền",
+      "second_character": "Khải",
+      "shared_history": "Quen nhau khi Khải tới khảo sát giải tỏa khu tập thể nơi bố Hiền mở tiệm đồng hồ; qua nhiều lần đối đầu rồi chung sức vẽ phương án giữ lại phần ký ức khu nhà mà hiểu nhau."
+    },
+    {
+      "first_character": "Hiền",
+      "second_character": "Ông Thịnh",
+      "shared_history": "Hai bố con nương tựa vào nhau qua nhiều năm ở tiệm sửa đồng hồ cũ; khi ông Thịnh nhập viện, Hiền nhận giữ tiệm thay bố."
+    },
+    {
+      "first_character": "Hiền",
+      "second_character": "Ngọc Mai",
+      "shared_history": "Bạn thân nối khố từ thời phổ thông, cùng lớn lên và mở tiệm cạnh nhau trong khu tập thể."
+    },
+    {
+      "first_character": "Khải",
+      "second_character": "Ông Thịnh",
+      "shared_history": "Ban đầu chỉ là cán bộ khảo sát và chủ hộ cần di dời; sau khi nghe câu chuyện nghề và sự tự trọng của ông Thịnh, Khải quyết tìm cách giữ lại dấu ấn tiệm đồng hồ."
+    },
+    {
+      "first_character": "Khải",
+      "second_character": "Ngọc Mai",
+      "shared_history": "Quen qua những lần Khải xuống khu tập thể và qua Hiền; Mai vừa là chủ quán cà phê góc phố vừa là người âm thầm vun vén cho hai người."
+    },
+    {
+      "first_character": "Ông Thịnh",
+      "second_character": "Ngọc Mai",
+      "shared_history": "Mai là bạn thân của Hiền từ nhỏ nên thường xuyên sang tiệm giúp đỡ và chăm nom ông Thịnh như người nhà."
+    },
+    {
+      "first_character": "Hiền",
+      "second_character": "Huy",
+      "shared_history": "Chị em ruột mất mẹ sớm; Hiền tự nhận phần gánh vác gia đình và tiệm sửa đồng hồ để em trai yên tâm học đại học."
+    },
+    {
+      "first_character": "Anh Tuân",
+      "second_character": "Khải",
+      "shared_history": "Làm chung phòng dự án nhiều năm; Tuân coi trọng tiến độ và lợi ích giải tỏa nhanh, đối nghịch với lựa chọn bảo tồn của Khải."
+    },
+    {
+      "first_character": "Ông Bách",
+      "second_character": "Ông Thịnh",
+      "shared_history": "Bạn già cùng khu tập thể suốt mấy chục năm, gắn bó qua những ván cờ tướng và chén trà sen mỗi chiều."
+    }
+  ],
+  "character_goal": [
+    {
+      "character": "Hiền",
+      "content": "Tiếp quản và duy trì hoạt động ổn định của tiệm sửa đồng hồ trong lúc bố nằm viện",
+      "status": "achieved",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": 12
+    },
+    {
+      "character": "Hiền",
+      "content": "Tự tay phục chế và thay thế bánh xe cân bằng cho chiếc đồng hồ bỏ túi kỷ vật của bố",
+      "status": "achieved",
+      "opened_chapter_number": 8,
+      "closed_chapter_number": 11
+    },
+    {
+      "character": "Hiền",
+      "content": "Bảo vệ thành công tiệm sửa đồng hồ trong cuộc họp biểu quyết của cư dân khu tập thể",
+      "status": "active",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Khải",
+      "content": "Hoàn thành phương án thiết kế cải tạo bảo tồn được tiệm đồng hồ và thông luồng cứu nạn",
+      "status": "achieved",
+      "opened_chapter_number": 2,
+      "closed_chapter_number": 13
+    },
+    {
+      "character": "Khải",
+      "content": "Thuyết phục hội đồng cư dân và bảo vệ phương án thiết kế trước ban giám đốc công ty",
+      "status": "active",
+      "opened_chapter_number": 7,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Ông Thịnh",
+      "content": "Điều trị phục hồi suy tim ổn định để xuất viện trở về mái nhà khu tập thể",
+      "status": "achieved",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": 12
+    },
+    {
+      "character": "Ông Thịnh",
+      "content": "Truyền lại ngọn lửa nghề cơ khí chính xác và bí quyết làm nghề cho con gái Hiền",
+      "status": "active",
+      "opened_chapter_number": 3,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Ngọc Mai",
+      "content": "Duy trì quán cà phê làm điểm tựa tinh thần và gắn kết bà con lối xóm khu tập thể",
+      "status": "active",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Ngọc Mai",
+      "content": "Góp sức cùng Hiền và Khải hoàn thiện hồ sơ bảo tồn mặt bằng kinh doanh tầng trệt",
+      "status": "achieved",
+      "opened_chapter_number": 4,
+      "closed_chapter_number": 14
+    },
+    {
+      "character": "Bác Dũng",
+      "content": "Tổ chức thành công hội nghị cư dân biểu quyết phương án cải tạo công khai minh bạch",
+      "status": "active",
+      "opened_chapter_number": 7,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Huy",
+      "content": "Hoàn thành đồ án tốt nghiệp Bách khoa và phụ giúp gia đình trang trải tiền thuốc cho bố",
+      "status": "active",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Anh Tuân",
+      "content": "Thúc ép tiến độ giải tỏa mặt bằng tầng trệt để kịp bàn giao cho chủ đầu tư",
+      "status": "active",
+      "opened_chapter_number": 7,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Cô Yến",
+      "content": "Chăm sóc điều trị tận tâm giúp bệnh nhân Thịnh phục hồi chức năng tim mạch ra viện",
+      "status": "achieved",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": 12
+    },
+    {
+      "character": "Ông Bách",
+      "content": "Gìn giữ góc cờ tướng và không gian văn hóa thanh lịch của khu tập thể cũ",
+      "status": "active",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": null
+    },
+    {
+      "character": "Chị Thảo",
+      "content": "Tích lũy đủ vốn buôn bán hoa quả tươi để lo cho con gái ăn học thành tài",
+      "status": "active",
+      "opened_chapter_number": 1,
+      "closed_chapter_number": null
+    }
+  ],
+  "address_term": [
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Khải",
+      "self_term": "tôi",
+      "listener_term": "anh",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4,
+      "usage_note": "Xưng hô giữ khoảng cách phòng thủ trong công việc."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Khải",
+      "self_term": "em",
+      "listener_term": "anh",
+      "valid_from_day": 10,
+      "from_chapter_number": 4,
+      "change_reason": "Chuyển sang xưng em sau khi Khải thức đêm vẽ phương án giúp tiệm.",
+      "usage_note": "Xưng hô thân thiện, tin cậy; lúc giận hoặc tranh luận gay gắt có thể quay lại xưng tôi — anh."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Hiền",
+      "self_term": "tôi",
+      "listener_term": "cô",
+      "valid_from_day": 1,
+      "valid_to_day": 10,
+      "from_chapter_number": 1,
+      "to_chapter_number": 4,
+      "usage_note": "Xưng hô lịch sự với đối tác khảo sát."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Hiền",
+      "self_term": "anh",
+      "listener_term": "em",
+      "valid_from_day": 10,
+      "from_chapter_number": 4,
+      "change_reason": "Gần gũi và chia sẻ như hai người bạn đồng hành.",
+      "usage_note": "Gọi ấm áp, chân tình; lúc căng thẳng bảo vệ quan điểm kỹ thuật có thể quay lại xưng tôi — cô."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Ông Thịnh",
+      "self_term": "con",
+      "listener_term": "bố",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Xưng hô cha con ruột thịt trong gia đình miền Bắc."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Hiền",
+      "self_term": "bố",
+      "listener_term": "con",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Gọi con gái yêu thương."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Ông Thịnh",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Lễ phép với người lớn tuổi trong khu tập thể."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Khải",
+      "self_term": "bác",
+      "listener_term": "cháu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bác gọi cháu ấm áp, tôn trọng."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Ngọc Mai",
+      "self_term": "mình",
+      "listener_term": "cậu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bạn bè cùng trang lứa; lúc riêng tư chỉ có hai đứa có thể xưng tao — mày, trước khách đông người gọi tên lịch thiệp."
+    },
+    {
+      "speaker_character": "Ngọc Mai",
+      "listener_character": "Hiền",
+      "self_term": "tớ",
+      "listener_term": "cậu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bạn thân từ thời phổ thông; lúc riêng tư chỉ có hai đứa hay xưng tao — mày, lúc có khách gọi tên lịch thiệp."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Ngọc Mai",
+      "self_term": "anh",
+      "listener_term": "em",
+      "valid_from_day": 3,
+      "from_chapter_number": 2,
+      "usage_note": "Anh gọi em thân thiện, lịch sự."
+    },
+    {
+      "speaker_character": "Ngọc Mai",
+      "listener_character": "Khải",
+      "self_term": "em",
+      "listener_term": "anh",
+      "valid_from_day": 3,
+      "from_chapter_number": 2,
+      "usage_note": "Em gọi anh niềm nở, cởi mở."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Ngọc Mai",
+      "self_term": "bác",
+      "listener_term": "cháu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bác gọi cháu thân mật như người nhà."
+    },
+    {
+      "speaker_character": "Ngọc Mai",
+      "listener_character": "Ông Thịnh",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Kính trọng bác như người bề trên."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Hiền",
+      "self_term": "bác",
+      "listener_term": "cháu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bác tổ trưởng gọi cháu gái trong khu phố."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Bác Dũng",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Cháu thưa gửi lễ phép với bác tổ trưởng."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Khải",
+      "self_term": "tôi",
+      "listener_term": "cậu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bác tổ trưởng trao đổi công việc với cán bộ kỹ thuật trẻ."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Bác Dũng",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Kính trọng người cao tuổi kiêm đại diện dân cư."
+    },
+    {
+      "speaker_character": "Huy",
+      "listener_character": "Hiền",
+      "self_term": "em",
+      "listener_term": "chị",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Em trai gọi chị gái trong gia đình miền Bắc."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Huy",
+      "self_term": "chị",
+      "listener_term": "em",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Chị gái gọi em trai."
+    },
+    {
+      "speaker_character": "Anh Tuân",
+      "listener_character": "Khải",
+      "self_term": "tôi",
+      "listener_term": "cậu",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Trưởng phòng xưng hô với cấp dưới trong cơ quan."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Anh Tuân",
+      "self_term": "tôi",
+      "listener_term": "anh",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Cấp dưới đối thoại chừng mực với cấp trên."
+    },
+    {
+      "speaker_character": "Cô Yến",
+      "listener_character": "Ông Thịnh",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Điều dưỡng viên xưng hô kính trọng với bệnh nhân lớn tuổi."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Cô Yến",
+      "self_term": "tôi",
+      "listener_term": "cô",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bệnh nhân xưng hô lịch sự với điều dưỡng viên."
+    },
+    {
+      "speaker_character": "Ông Bách",
+      "listener_character": "Ông Thịnh",
+      "self_term": "tôi",
+      "listener_term": "ông",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Hai ông bạn già xưng hô kính trọng, thân mật."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Ông Bách",
+      "self_term": "tôi",
+      "listener_term": "ông",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bạn cờ đồng niên xưng tôi - ông."
+    },
+    {
+      "speaker_character": "Chị Thảo",
+      "listener_character": "Hiền",
+      "self_term": "chị",
+      "listener_term": "em",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Hàng xóm láng giềng xưng hô chị em thân thiện."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Chị Thảo",
+      "self_term": "em",
+      "listener_term": "chị",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Em chào chị xưng hô nhã nhặn."
+    },
+    {
+      "speaker_character": "Huy",
+      "listener_character": "Ông Thịnh",
+      "self_term": "con",
+      "listener_term": "bố",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Con trai xưng con gọi bố."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Huy",
+      "self_term": "bố",
+      "listener_term": "con",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bố gọi con trai út."
+    },
+    {
+      "speaker_character": "Huy",
+      "listener_character": "Khải",
+      "self_term": "em",
+      "listener_term": "anh",
+      "valid_from_day": 18,
+      "from_chapter_number": 6,
+      "usage_note": "Sinh viên xưng em gọi đàn anh kiến trúc sư."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Huy",
+      "self_term": "anh",
+      "listener_term": "em",
+      "valid_from_day": 18,
+      "from_chapter_number": 6,
+      "usage_note": "Gọi em trai của Hiền thân tình."
+    },
+    {
+      "speaker_character": "Huy",
+      "listener_character": "Cô Yến",
+      "self_term": "cháu",
+      "listener_term": "cô",
+      "valid_from_day": 38,
+      "from_chapter_number": 12,
+      "usage_note": "Người nhà bệnh nhân xưng cháu gọi cô điều dưỡng."
+    },
+    {
+      "speaker_character": "Cô Yến",
+      "listener_character": "Huy",
+      "self_term": "cô",
+      "listener_term": "cháu",
+      "valid_from_day": 38,
+      "from_chapter_number": 12,
+      "usage_note": "Điều dưỡng viên gọi người nhà bệnh nhân."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Ông Thịnh",
+      "self_term": "tôi",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Tổ trưởng dân phố gọi người cao tuổi hơn là bác."
+    },
+    {
+      "speaker_character": "Ông Thịnh",
+      "listener_character": "Bác Dũng",
+      "self_term": "tôi",
+      "listener_term": "chú",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Người cao tuổi gọi người ít tuổi hơn là chú."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Ngọc Mai",
+      "self_term": "bác",
+      "listener_term": "cháu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Bác tổ trưởng gọi cô chủ quán trẻ tuổi."
+    },
+    {
+      "speaker_character": "Ngọc Mai",
+      "listener_character": "Bác Dũng",
+      "self_term": "cháu",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Cháu gái chào hỏi bác tổ trưởng."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Ông Bách",
+      "self_term": "tôi",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Tổ trưởng 58 tuổi tôn trọng gọi cụ Bách 65 tuổi là bác."
+    },
+    {
+      "speaker_character": "Ông Bách",
+      "listener_character": "Bác Dũng",
+      "self_term": "tôi",
+      "listener_term": "chú",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Người già gọi tổ trưởng ít tuổi hơn là chú Dũng."
+    },
+    {
+      "speaker_character": "Bác Dũng",
+      "listener_character": "Anh Tuân",
+      "self_term": "tôi",
+      "listener_term": "anh",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Tổ trưởng trao đổi công việc với cán bộ dự án."
+    },
+    {
+      "speaker_character": "Anh Tuân",
+      "listener_character": "Bác Dũng",
+      "self_term": "tôi",
+      "listener_term": "bác",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Cán bộ 38 tuổi gọi tổ trưởng 58 tuổi là bác."
+    },
+    {
+      "speaker_character": "Anh Tuân",
+      "listener_character": "Hiền",
+      "self_term": "tôi",
+      "listener_term": "cô",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Trưởng phòng xưng hô công việc với chủ ki-ốt."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Anh Tuân",
+      "self_term": "tôi",
+      "listener_term": "anh",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Xưng hô giữ khoảng cách khi tranh luận dự án."
+    },
+    {
+      "speaker_character": "Ông Bách",
+      "listener_character": "Hiền",
+      "self_term": "ông",
+      "listener_term": "cháu",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Ông hàng xóm gọi con gái của bạn già."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Ông Bách",
+      "self_term": "cháu",
+      "listener_term": "ông",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Cháu xưng hô lễ phép với ông bạn cờ của bố."
+    },
+    {
+      "speaker_character": "Ông Bách",
+      "listener_character": "Khải",
+      "self_term": "ông",
+      "listener_term": "anh",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Ông lão gọi kiến trúc sư trẻ tuổi."
+    },
+    {
+      "speaker_character": "Khải",
+      "listener_character": "Ông Bách",
+      "self_term": "cháu",
+      "listener_term": "ông",
+      "valid_from_day": 1,
+      "from_chapter_number": 1,
+      "usage_note": "Kính trọng bậc cao niên trong khu tập thể."
+    },
+    {
+      "speaker_character": "Ông Bách",
+      "listener_character": "Anh Tuân",
+      "self_term": "tôi",
+      "listener_term": "anh",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Cụ già đối thoại cứng rắn với trưởng phòng dự án."
+    },
+    {
+      "speaker_character": "Anh Tuân",
+      "listener_character": "Ông Bách",
+      "self_term": "tôi",
+      "listener_term": "bác",
+      "valid_from_day": 22,
+      "from_chapter_number": 7,
+      "usage_note": "Người trung niên gọi người cao tuổi trong cuộc họp."
+    },
+    {
+      "speaker_character": "Cô Yến",
+      "listener_character": "Hiền",
+      "self_term": "cô",
+      "listener_term": "cháu",
+      "valid_from_day": 6,
+      "from_chapter_number": 3,
+      "usage_note": "Điều dưỡng viên gọi con gái bệnh nhân."
+    },
+    {
+      "speaker_character": "Hiền",
+      "listener_character": "Cô Yến",
+      "self_term": "cháu",
+      "listener_term": "cô",
+      "valid_from_day": 6,
+      "from_chapter_number": 3,
+      "usage_note": "Người nhà xưng cháu gọi cô điều dưỡng."
+    }
+  ]
+}

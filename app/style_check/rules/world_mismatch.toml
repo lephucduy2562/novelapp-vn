@@ -1,0 +1,536 @@
+# Bộ luật kiểm văn GĐ5 5.1 — từ, cách xưng sai bối cảnh (07 §12 và 7 luật v0 world_mismatch.toml).
+
+[[rule]]
+id = "BOI_ANCIENT_SCI_001"
+title = "Từ khoa học, đơn vị đo hiện đại trong truyện xưa"
+error_code = "BOI-001"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+downgrade_when = { story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+world_mismatch = true
+applies_when = { temporal_era = ["pre_modern"] }
+phrases = [
+  "stress",
+  "áp lực tâm lý",
+  "trầm cảm",
+  "adrenaline",
+  "hormone",
+  "tế bào",
+  "vi khuẩn",
+  "phần trăm",
+  "ki-lô-mét",
+  "mét vuông",
+  "centimet",
+]
+advice = "Từ khoa học, tâm lý học và đơn vị đo hiện đại lọt vào bối cảnh xưa."
+fix_hint = "Đổi sang cách nói và đơn vị đo hợp thời đại xưa."
+bad_example = "Sân phủ rộng hàng trăm mét vuông chật kín gia nhân."
+good_example = "Sân phủ rộng mấy chục trượng chật kín gia nhân."
+positive_cases = [
+  "Sân phủ rộng hàng trăm mét vuông chật kín gia nhân.",
+  "Thái y lắc đầu bảo vết thương nhiễm vi khuẩn rất nặng.",
+]
+negative_cases = [
+  "Sân phủ rộng mấy chục trượng chật kín gia nhân.",
+  "Thái y lắc đầu bảo vết thương đã nhiễm độc rất nặng.",
+]
+
+[[rule]]
+id = "BOI_ANCIENT_TIME_001"
+title = "Giây, phút trong truyện xưa"
+error_code = "BOI-001"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration", "dialogue", "thought"]
+patterns = ["<num_no_one> {giây | phút}"]
+applies_when = { temporal_era = ["pre_modern"] }
+downgrade_when = { story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Đơn vị thời gian hiện đại (giây, phút) lọt vào bối cảnh xưa."
+fix_hint = "Người xưa không đếm giây, phút. Thường bỏ được; cần thì \"một lúc\", \"hết tuần trà\"."
+bad_example = "Chưa đầy 3 giây sau, mũi tên đã cắm phập vào bia gỗ."
+good_example = "Chỉ trong chớp mắt, mũi tên đã cắm phập vào bia gỗ."
+positive_cases = [
+  "Chưa đầy 3 giây sau, mũi tên đã cắm phập vào bia gỗ.",
+  "Chỉ mất năm phút, đoàn kỵ binh đã tới cổng thành.",
+]
+negative_cases = [
+  "Trong giây lát, mũi tên đã cắm phập vào bia gỗ.",
+  "Nàng chờ giây lát rồi mới bước ra.",
+]
+
+[[rule]]
+id = "BOI_ANCIENT_MOD_001"
+title = "Đồ vật, tiếng lóng thời nay trong truyện xưa"
+aliases = ["WRLD001", "WRLD003", "WRLD004"]
+error_code = "BOI-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+phrases = [
+  "ok",
+  "oke",
+  "ô kê",
+  "okay",
+  "bye",
+  "hello",
+  "sorry",
+  "điện thoại",
+  "internet",
+  "camera",
+  "máy móc",
+  "ni lông",
+  "công tắc",
+  "đồng hồ đeo tay",
+  "xe máy",
+  "ô tô",
+  "deadline",
+  "meeting",
+  "team",
+  "chill",
+  "toxic",
+  "crush",
+  "flex",
+  "check-in",
+  "online",
+  "offline",
+  "u là trời",
+  "đỉnh của chóp",
+  "xỉu up xỉu down",
+  "cạn lời",
+]
+exceptions = [
+  "rơi vãi",
+  "vung vãi",
+  "vương vãi",
+  "vãi thóc",
+  "vãi lúa",
+  "vãi gạo",
+]
+applies_when = { temporal_era = ["pre_modern"] }
+downgrade_when = { story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Đồ vật, tiếng lóng thời nay lọt vào truyện xưa."
+fix_hint = "Thay bằng đồ vật và lời ăn tiếng nói hợp thời xưa."
+bad_example = "Hoàng hậu gật đầu: “Ok, cứ làm như vậy.”"
+good_example = "Hoàng hậu gật đầu: “Được, cứ làm như vậy.”"
+positive_cases = [
+  "Hắn bấm công tắc. “Đẹp vãi!” “Con khum biết ạ.” Hắn bấm công tắc.",
+  "Hắn bấm công tắc. “Con khum biết ạ.” “Đẹp vãi!” Hắn bấm công tắc.",
+  "Hắn bấm công tắc. “Đẹp vãi!” “Con khum biết ạ.” Hắn bấm công tắc. Hắn bấm công tắc. “Đẹp vãi!” “Con khum biết ạ.” Hắn bấm công tắc.",
+]
+negative_cases = [
+  "Hắn bấm công tắc.",
+  "Nó khum hai tay hứng nước.",
+  "Các vãi ngồi tụng kinh.",
+  "Thóc vãi đầy sân.",
+]
+
+[[rule]]
+id = "WRLD005"
+title = "Gọi người nghe là \"bạn\" trong truyện xưa"
+error_code = "V0"
+severity = "observe"
+kind = "phrase"
+text_parts = ["dialogue"]
+phrases = ["bạn"]
+exceptions = [
+  "bạn bè",
+  "bè bạn",
+  "bầu bạn",
+  "bạn cũ",
+  "bạn học",
+  "bạn đồng",
+  "bạn thân",
+  "bạn đời",
+  "bạn hữu",
+  "bạn tù",
+  "bạn già",
+  "người bạn",
+  "kết bạn",
+  "làm bạn",
+  "đồng bạn",
+  "đám bạn",
+  "anh bạn",
+  "cô bạn",
+  "gọi bạn",
+  "kéo bạn",
+  "tìm bạn",
+]
+applies_when = { temporal_era = ["pre_modern"] }
+world_mismatch = true
+advice = "Gọi người nghe là \"bạn\" trong truyện xưa."
+fix_hint = "Đổi sang cách gọi theo bảng xưng hô của hai người."
+bad_example = "Thái giám khom lưng: “Bạn chờ ở đây, để nô tài vào bẩm.”"
+good_example = "Thái giám khom lưng: “Đại nhân chờ ở đây, để nô tài vào bẩm.”"
+positive_cases = ["“Bạn đi đâu đấy?”", "“Tôi chào bạn.”", "“Bạn cứ yên tâm.”"]
+negative_cases = [
+  "Con cu gáy gọi bạn.",
+  "Nó rủ đám bạn ra đồng.",
+  "“Anh bạn nhỏ, lại đây.”",
+  "Hắn là bạn cũ của ta từ thuở thiếu thời.",
+]
+
+[[rule]]
+id = "BOI_MODERN_ARCHAIC_001"
+title = "Cách xưng hô cổ trang trong truyện thời nay"
+aliases = ["WRLD002"]
+error_code = "CONV-004"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+phrases = [
+  "tại hạ",
+  "bổn tọa",
+  "lão phu",
+  "nương tử",
+  "phụ thân",
+  "mẫu thân",
+  "huynh đài",
+  "các hạ",
+]
+applies_when = { temporal_era = ["contemporary_modern"] }
+downgrade_when = { world_rule_mode = ["cultivation_qi_alchemy", "martial_arts"], story_elements = ["transmigration", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Cách xưng hô cổ trang trong truyện thời nay."
+fix_hint = "Dùng cách xưng hô thời nay. Nói đùa thì để yên."
+bad_example = "Anh trưởng phòng chìa tay ra: “Tại hạ là Minh, mới chuyển về đây.”"
+good_example = "Anh trưởng phòng chìa tay ra: “Tôi là Minh, mới chuyển về đây.”"
+positive_cases = [
+  "“Tại hạ xin cáo từ.”",
+  "“Phụ thân đang ở công ty.”",
+  "“Bổn tọa không tiếp khách.”",
+]
+negative_cases = [
+  "Cô nương theo đà xe mà nhún.",
+  "Cô nương nhẹ tay rồi mới kéo.",
+  "Anh trưởng phòng chìa tay ra: “Tôi là Minh, mới chuyển về đây.”",
+  "Cậu sinh viên cười: “Bạn đừng khách sáo.”",
+]
+
+[[rule]]
+id = "BOI_FUTURISTIC_TAI_HA"
+title = "Chữ \"tại hạ\" trong truyện tương lai"
+error_code = "CONV-004"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+downgrade_when = { world_rule_mode = ["cultivation_qi_alchemy", "martial_arts"], story_elements = ["transmigration", "game_world", "multi_world"] }
+world_mismatch = true
+applies_when = { temporal_era = ["futuristic", "apocalypse"], world_rule_mode = ["mundane_realistic"] }
+phrases = ["tại hạ"]
+advice = "Cách xưng cổ trang \"tại hạ\" lọt vào truyện tương lai đời thường."
+fix_hint = "Dùng \"tôi\", \"ta\", \"anh\"… theo quan hệ."
+bad_example = "Kỹ sư trạm vũ trụ gật đầu: “Tại hạ xin tiếp nhận ca trực.”"
+good_example = "Kỹ sư trạm vũ trụ gật đầu: “Tôi xin tiếp nhận ca trực.”"
+positive_cases = [
+  "Kỹ sư trạm vũ trụ gật đầu: “Tại hạ xin tiếp nhận ca trực.”",
+  "Anh thợ máy bảo tại hạ không quen sửa loại van này.",
+]
+negative_cases = [
+  "Kỹ sư trạm vũ trụ gật đầu: “Tôi xin tiếp nhận ca trực.”",
+  "Kỹ sư trạm vũ trụ gật đầu: “Tôi nhận ca trực.”",
+]
+
+[[rule]]
+id = "BOI_WEST_MEASURE_001"
+title = "Trượng, thước, tấc trong truyện phương Tây"
+error_code = "BOI-003"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration"]
+downgrade_when = { story_elements = ["multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["western_euro_american"] }
+patterns = ["<num> {trượng | thước | tấc}"]
+advice = "Đơn vị đo cổ Á Đông (trượng, thước, tấc) đặt vào bối cảnh phương Tây."
+fix_hint = "Đổi sang bước, sải, gang hoặc mét, thước Tây."
+bad_example = "Bức tường đá của tòa lâu đài cao tới mười trượng."
+good_example = "Bức tường đá của tòa lâu đài cao sừng sững."
+positive_cases = [
+  "Bức tường đá của tòa lâu đài cao tới mười trượng.",
+  "Thanh trường kiếm dài ba thước đặt trên bàn gỗ sồi.",
+]
+negative_cases = [
+  "Bức tường đá của tòa lâu đài cao sừng sững.",
+  "Chàng hiệp sĩ rút thanh kiếm dài đặt lên bàn gỗ sồi.",
+]
+
+[[rule]]
+id = "BOI_WEST_TIME_001"
+title = "Giờ Tý, canh ba trong truyện phương Tây"
+error_code = "BOI-003"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+downgrade_when = { story_elements = ["multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["western_euro_american"] }
+phrases = [
+  "canh ba",
+  "canh tư",
+  "giờ tý",
+  "giờ ngọ",
+  "một nén hương",
+  "một tuần trà",
+]
+advice = "Cách tính giờ kiểu Á Đông lọt vào bối cảnh phương Tây."
+fix_hint = "Đổi sang nửa đêm, chính ngọ hoặc khắc, phút hợp cảnh."
+bad_example = "Đoàn kỵ sĩ tập kết tại cổng thành vào đúng giờ Ngọ."
+good_example = "Đoàn kỵ sĩ tập kết tại cổng thành vào đúng giữa trưa."
+positive_cases = [
+  "Đoàn kỵ sĩ tập kết tại cổng thành vào đúng giờ Ngọ.",
+  "Chỉ sau một tuần trà, cánh cửa hầm rượu đã bật mở.",
+]
+negative_cases = [
+  "Đoàn kỵ sĩ tập kết tại cổng thành vào đúng giữa trưa.",
+  "Chỉ một lát sau, cánh cửa hầm rượu đã bật mở.",
+]
+
+[[rule]]
+id = "BOI_WEST_CULTURE_001"
+title = "Cây đa, nước mắm trong truyện phương Tây"
+error_code = "BOI-004"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration"]
+downgrade_when = { story_elements = ["multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["western_euro_american"] }
+phrases = [
+  "bánh chưng",
+  "nước mắm",
+  "cây đa",
+  "lũy tre",
+  "ngày rằm",
+]
+advice = "Hình ảnh, món ăn thuần Việt–Á Đông đặt vào bối cảnh phương Tây."
+fix_hint = "Thay bằng cây cối, món ăn, ngày tháng hợp văn hóa phương Tây."
+bad_example = "Dưới bóng cây đa đầu thị trấn London, cậu bé ngồi gặm mẩu bánh mì."
+good_example = "Dưới bóng cây sồi già đầu thị trấn, cậu bé ngồi gặm mẩu bánh mì."
+positive_cases = [
+  "Dưới bóng cây đa đầu thị trấn, cậu bé ngồi chờ xe ngựa.",
+  "Bữa tối trên lâu đài có mùi nước mắm thoang thoảng.",
+]
+negative_cases = [
+  "Dưới bóng cây sồi già đầu thị trấn, cậu bé ngồi chờ xe ngựa.",
+  "Trăng tròn vành vạnh trên nóc tháp chuông cổ.",
+]
+
+[[rule]]
+id = "WRLD006"
+title = "Cách xưng hô Đông Á trong truyện phương Tây"
+error_code = "BOI-005"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+downgrade_when = { story_elements = ["transmigration", "multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["western_euro_american"] }
+phrases = [
+  "tại hạ",
+  "bổn cung",
+  "trẫm",
+  "sư huynh",
+  "sư đệ",
+  "sư tỷ",
+  "sư muội",
+  "đạo hữu",
+  "bần đạo",
+]
+advice = "Cách xưng Đông Á lọt vào fantasy phương Tây. Dùng \"tôi\", \"ta\", \"thần\", \"ngài\", \"bệ hạ\"… theo vai vế."
+fix_hint = "Dùng \"tôi\", \"ta\", \"thần\", \"ngài\", \"bệ hạ\" theo vai vế."
+bad_example = "Chàng hiệp sĩ cúi chào công chúa: “Tại hạ xin hộ tống người về thành.”"
+good_example = "Chàng hiệp sĩ cúi chào công chúa: “Xin để tôi hộ tống công chúa về thành.”"
+positive_cases = [
+  "Chàng hiệp sĩ cúi chào công chúa: “Tại hạ xin hộ tống người về thành.”",
+  "Gã pháp sư gật đầu với sư huynh bên cạnh.",
+]
+negative_cases = [
+  "Chàng hiệp sĩ cúi chào công chúa: “Xin để tôi hộ tống công chúa về thành.”",
+  "Gã pháp sư gật đầu với người đồng hành bên cạnh.",
+]
+
+[[rule]]
+id = "BOI_VN_ANCIENT_CHINESE_001"
+title = "Xưng hô môn phái trong truyện Việt Nam xưa"
+error_code = "BOI-005"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue"]
+downgrade_when = { story_elements = ["multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["vn_indigenous"], temporal_era = ["pre_modern"], exclude_world_rule_mode = ["cultivation_qi_alchemy", "martial_arts"] }
+phrases = [
+  "sư huynh",
+  "sư muội",
+  "tại hạ",
+]
+advice = "Xưng hô môn phái Trung Hoa lọt vào truyện Việt Nam xưa không có võ công hay tu luyện."
+fix_hint = "Dùng cách xưng thuần Việt xưa."
+bad_example = "Chàng trai chắp tay vái quan huyện: “Tại hạ chỉ là kẻ qua đường.”"
+good_example = "Chàng trai chắp tay vái quan huyện: “Kẻ hèn này chỉ là khách qua đường.”"
+positive_cases = [
+  "Chàng trai chắp tay vái quan huyện: “Tại hạ chỉ là kẻ qua đường.”",
+  "Anh lái đò gọi với theo: “Sư huynh chờ một lát!”",
+]
+negative_cases = [
+  "Chàng trai chắp tay vái quan huyện: “Kẻ hèn này chỉ là khách qua đường.”",
+  "Anh lái đò gọi với theo: “Anh ơi, chờ một lát!”",
+]
+
+[[rule]]
+id = "BOI_VN_ANCIENT_CHINESE_002"
+title = "Chữ tu tiên trong truyện Việt Nam xưa"
+error_code = "BOI-005"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue"]
+downgrade_when = { story_elements = ["multi_world"] }
+world_mismatch = true
+applies_when = { cultural_sphere = ["vn_indigenous"], temporal_era = ["pre_modern"], exclude_world_rule_mode = ["cultivation_qi_alchemy"] }
+phrases = [
+  "đạo hữu",
+  "cảnh giới",
+  "linh khí",
+  "bổn tọa",
+]
+advice = "Chữ tu tiên Trung Hoa lọt vào truyện Việt Nam xưa không phải tu luyện."
+fix_hint = "Dùng từ ngữ thuần Việt xưa."
+bad_example = "Ông đồ nhắc đến linh khí của ngọn núi phía bắc làng."
+good_example = "Ông đồ nhắc đến thế đất lành của ngọn núi phía bắc làng."
+positive_cases = [
+  "Ông từ giữ đền chào khách: “Đạo hữu từ đâu tới?”",
+  "Ông đồ nhắc đến linh khí của ngọn núi phía bắc làng.",
+]
+negative_cases = [
+  "Ông từ giữ đền chào khách: “Quý khách từ đâu tới?”",
+  "Ông đồ nhắc đến thế đất lành của ngọn núi phía bắc làng.",
+]
+
+[[rule]]
+id = "WRLD007"
+title = "Phép thuật, tu luyện trong truyện đời thường"
+error_code = "V0"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration"]
+world_mismatch = true
+applies_when = { world_rule_mode = ["mundane_realistic"], exclude_story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+phrases = [
+  "linh khí",
+  "chân khí",
+  "đan điền",
+  "phép thuật",
+  "ma pháp",
+  "đạo hữu",
+  "tu vi",
+  "trúc cơ",
+  "kim đan",
+  "nguyên anh",
+]
+advice = "Từ tu tiên, phép thuật trong truyện đời thường không có siêu nhiên. Nếu là lối nói ví von hoặc cảnh đóng phim thì bỏ qua."
+fix_hint = "Dùng hình ảnh đời thường trừ khi là lối nói ví von rõ ràng."
+bad_example = "Ông giám đốc vận linh khí vào đan điền rồi mới ký hợp đồng."
+good_example = "Ông giám đốc đọc lại lần nữa rồi mới ký hợp đồng."
+positive_cases = [
+  "Ông giám đốc vận linh khí vào đan điền rồi mới ký hợp đồng.",
+  "Cậu nhân viên đùa như thể có phép thuật biến hồ sơ mất tích.",
+]
+negative_cases = [
+  "Ông giám đốc đọc lại lần nữa rồi mới ký hợp đồng.",
+  "“Chắc ông ấy dùng phép thuật đấy!” Lan cười trong phòng họp.",
+]
+
+[[rule]]
+id = "BOI_ANCIENT_MOD_001_KHUM"
+title = "Tiếng lóng \"khum\" trong truyện xưa"
+aliases = ["WRLD001", "WRLD003", "WRLD004"]
+error_code = "BOI-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["dialogue"]
+phrases = ["khum"]
+exceptions = ["khum tay", "khum hai tay", "tay khum", "khum lại", "khum khum"]
+applies_when = { temporal_era = ["pre_modern"] }
+downgrade_when = { story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Đồ vật, tiếng lóng thời nay lọt vào truyện xưa."
+fix_hint = "Thay bằng đồ vật và lời ăn tiếng nói hợp thời xưa."
+bad_example = "Thằng bé lắc đầu: “Con khum biết ạ.”"
+good_example = "Thằng bé lắc đầu: “Con không biết ạ.”"
+positive_cases = [
+  "“Con khum biết ạ.”",
+  "“Khum đâu, để con làm.”",
+  "“Con khum biết ạ.” “Khum đâu, để con làm.”",
+]
+negative_cases = ["Nó khum hai tay hứng nước.", "“Khum tay lại mà hứng.”"]
+
+[[rule]]
+id = "BOI_ANCIENT_MOD_001_VAI"
+title = "Tiếng lóng \"ngon vãi\" trong truyện xưa"
+aliases = ["WRLD001", "WRLD003", "WRLD004"]
+error_code = "BOI-002"
+severity = "block"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+phrases = [
+  "vãi chưởng",
+  "vãi nồi",
+  "vãi thật",
+  "vãi luôn",
+  "ngon vãi",
+  "đẹp vãi",
+  "đắt vãi",
+  "rẻ vãi",
+  "mệt vãi",
+  "chán vãi",
+  "nhiều vãi",
+  "hay vãi",
+  "ghê vãi",
+  "xấu vãi",
+  "vui vãi",
+  "khó vãi",
+  "to vãi",
+  "nhanh vãi",
+  "xịn vãi",
+]
+exceptions = ["vãi ra", "vãi khắp", "vãi đầy", "vãi xuống"]
+applies_when = { temporal_era = ["pre_modern"] }
+downgrade_when = { story_elements = ["transmigration", "system", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Đồ vật, tiếng lóng thời nay lọt vào truyện xưa."
+fix_hint = "Thay bằng đồ vật và lời ăn tiếng nói hợp thời xưa."
+bad_example = "Gã lính nhai miếng bánh: “Ngon vãi!”"
+good_example = "Gã lính nhai miếng bánh: “Ngon quá!”"
+positive_cases = [
+  "“Ngon vãi!”",
+  "“Mệt vãi, nghỉ thôi.”",
+  "“Ngon vãi!” “Mệt vãi, nghỉ thôi.”",
+]
+negative_cases = ["Các vãi ngồi tụng kinh.", "Thóc vãi đầy sân."]
+
+[[rule]]
+id = "BOI_MODERN_ARCHAIC_001_DUA"
+title = "Gọi \"cô nương\", \"nha đầu\" trong truyện thời nay"
+aliases = ["WRLD002"]
+error_code = "CONV-004"
+severity = "observe"
+kind = "phrase"
+text_parts = ["narration", "dialogue", "thought"]
+phrases = ["cô nương", "tướng công", "nha đầu"]
+exceptions = ["cô nương theo", "cô nương nhẹ", "cô nương tay", "cô nương tựa"]
+applies_when = { temporal_era = ["contemporary_modern"] }
+downgrade_when = { world_rule_mode = ["cultivation_qi_alchemy", "martial_arts"], story_elements = ["transmigration", "game_world", "multi_world"] }
+world_mismatch = true
+advice = "Cách xưng hô cổ trang trong truyện thời nay."
+fix_hint = "Dùng cách xưng hô thời nay. Nói đùa thì để yên."
+bad_example = "Anh giữ cửa thang máy: “Cô nương đi tầng mấy?”"
+good_example = "Anh giữ cửa thang máy: “Em đi tầng mấy?”"
+positive_cases = [
+  "“Dậy đi thôi, cô nương của tôi.”",
+  "“Nha đầu này lớn quá rồi.”",
+  "“Dậy đi thôi, cô nương của tôi.” “Nha đầu này lớn quá rồi.”",
+]
+negative_cases = ["Cô nương theo đà xe mà nhún.", "Cô nương nhẹ tay rồi mới kéo."]

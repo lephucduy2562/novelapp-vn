@@ -1,0 +1,176 @@
+{
+ "add_full": [
+  {
+   "url": "/api/books/1/story_events",
+   "method": "POST",
+   "body": {
+    "content": "Hạnh cất chìa khóa ở mái hiên",
+    "story_day": -12,
+    "day_certainty": "approximate",
+    "time_of_day": "night",
+    "chapter_id": 82,
+    "character_ids": [
+     5,
+     7
+    ],
+    "hidden_witness_ids": [
+     6
+    ],
+    "importance": 3
+   }
+  },
+  {
+   "url": "/api/story_events/900",
+   "method": "PUT",
+   "body": {
+    "pinned": 1
+   }
+  }
+ ],
+ "add_unknown_day": [
+  {
+   "url": "/api/books/1/story_events",
+   "method": "POST",
+   "body": {
+    "content": "Không nhớ ngày",
+    "story_day": null,
+    "day_certainty": "unknown",
+    "time_of_day": null,
+    "chapter_id": null,
+    "character_ids": [],
+    "hidden_witness_ids": [],
+    "importance": 1
+   }
+  }
+ ],
+ "add_offstage_foreshadow": [
+  {
+   "url": "/api/books/1/story_events",
+   "method": "POST",
+   "body": {
+    "content": "Gửi thư",
+    "story_day": 6,
+    "day_certainty": "exact",
+    "time_of_day": null,
+    "chapter_id": null,
+    "character_ids": [
+     6
+    ],
+    "hidden_witness_ids": [],
+    "importance": 2,
+    "offstage": true,
+    "foreshadow_id": 50
+   }
+  }
+ ],
+ "add_offstage_fact": [
+  {
+   "url": "/api/books/1/story_events",
+   "method": "POST",
+   "body": {
+    "content": "Cắt dây",
+    "story_day": 6,
+    "day_certainty": "exact",
+    "time_of_day": null,
+    "chapter_id": null,
+    "character_ids": [],
+    "hidden_witness_ids": [],
+    "importance": 2,
+    "offstage": true,
+    "story_fact_id": 60
+   }
+  }
+ ],
+ "edit_every_field": [
+  {
+   "url": "/api/story_events/13",
+   "method": "PUT",
+   "body": {
+    "content": "Hạnh đốt thư",
+    "story_day": 2,
+    "day_certainty": "approximate",
+    "time_of_day": "morning",
+    "chapter_id": 81,
+    "character_ids": [
+     6
+    ],
+    "hidden_witness_ids": [
+     5
+    ],
+    "importance": 1,
+    "pinned": 0
+   }
+  }
+ ],
+ "edit_clear_day": [
+  {
+   "url": "/api/story_events/16",
+   "method": "PUT",
+   "body": {
+    "story_day": null,
+    "day_certainty": "unknown"
+   }
+  }
+ ],
+ "edit_offstage": [
+  {
+   "url": "/api/story_events/18",
+   "method": "PUT",
+   "body": {
+    "content": "Gửi thư lên huyện",
+    "story_day": 8,
+    "day_certainty": "exact"
+   }
+  }
+ ],
+ "edit_swap_people": [
+  {
+   "url": "/api/story_events/13",
+   "method": "PUT",
+   "body": {
+    "character_ids": [
+     5,
+     6
+    ],
+    "hidden_witness_ids": []
+   }
+  }
+ ],
+ "mark_add": [
+  {
+   "url": "/api/books/1/calendar_marks",
+   "method": "POST",
+   "body": {
+    "story_day": -3,
+    "label": "Giỗ tổ"
+   }
+  }
+ ],
+ "mark_edit": [
+  {
+   "url": "/api/calendar_marks/1",
+   "method": "PUT",
+   "body": {
+    "story_day": 4,
+    "label": "Đêm hội làng"
+   }
+  }
+ ],
+ "mark_move": [
+  {
+   "url": "/api/calendar_marks/1",
+   "method": "PUT",
+   "body": {
+    "story_day": 6,
+    "label": "Đêm hội"
+   }
+  }
+ ],
+ "mark_delete": [
+  {
+   "url": "/api/calendar_marks/1/purge",
+   "method": "POST",
+   "body": null
+  }
+ ]
+}

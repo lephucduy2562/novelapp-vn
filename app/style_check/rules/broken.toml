@@ -1,0 +1,135 @@
+# Bộ luật kiểm văn GĐ5 5.8 — nhóm luật hỏng hẳn HONG-001..HONG-006 (07 §14).
+
+[[rule]]
+id = "HONG_001"
+title = "AI tự nhận là trợ lý"
+error_code = "HONG-001"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "ai_self_reference"
+advice = "Chữ AI tự xưng hoặc nhắc tới lời dặn, nhiệm vụ, người dùng lọt vào văn truyện."
+fix_hint = "Xóa hẳn câu của AI, chỉ giữ văn truyện."
+bad_example = "Dưới đây là chương đã được viết lại theo yêu cầu của bạn. Lan mở cửa bước ra sân."
+good_example = "Lan mở cửa bước ra sân."
+positive_cases = [
+  "Dưới đây là chương truyện sau khi chỉnh sửa. Lan mở cửa bước ra sân.",
+  "Cô ngồi xuống ghế, và theo yêu cầu của bạn, căn phòng trở nên yên ắng lạ thường.",
+]
+negative_cases = [
+  "“Tôi đã xếp lại lịch trực đúng theo yêu cầu của bạn.” anh bình thản đáp.",
+  "[Hệ thống: Nhiệm vụ hoàn thành.]\n\nLan mở cửa bước ra sân.",
+]
+
+[[rule]]
+id = "HONG_002"
+title = "Chữ giữ chỗ chưa viết xong"
+error_code = "HONG-002"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "placeholder_marker"
+exceptions = ["[MẬT]", "[TUYỆT MẬT]", "[KHẨN]"]
+advice = "Chữ giữ chỗ chưa viết xong."
+fix_hint = "Điền chữ cụ thể hợp cảnh hoặc bỏ chỗ giữ chỗ."
+bad_example = "Anh bước vào [tên quán] và gọi TODO một ấm trà nóng."
+good_example = "Anh bước vào quán Trà Cũ và gọi một ấm trà nóng."
+positive_cases = [
+  "Ông [TÊN NHÂN VẬT] bước vào.",
+  "Cô mở [đồ vật] ra xem.",
+  "Ông [TÊN NHÂN VẬT] bước vào. Cô mở [đồ vật] ra xem. Họ tới [địa điểm].",
+]
+negative_cases = [
+  "Bìa hồ sơ đóng dấu [MẬT].",
+  "Phong bì ghi [KHẨN].",
+  "Tờ giấy có dấu [TUYỆT MẬT].",
+  "[Hệ thống: Người chơi nhận được mười điểm kinh nghiệm.]\n\nHắn khẽ chớp mắt nhìn màn hình sáng mờ trước mặt.",
+]
+
+[[rule]]
+id = "HONG_003"
+title = "Lọt ký hiệu kỹ thuật vào truyện"
+error_code = "HONG-003"
+severity = "block"
+kind = "pattern"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "leaked_technical_token"
+advice = "Ký hiệu kỹ thuật (mã luật, số đoạn [n], khóa JSON, M-<n>, ⟦n⟧) lọt vào văn bản."
+fix_hint = "Xóa bỏ mọi ký hiệu kỹ thuật, giữ nguyên văn truyện."
+bad_example = "[12] Lan đặt chén trà xuống bàn (M-3, SAO-001)."
+good_example = "Lan đặt chén trà xuống bàn."
+positive_cases = [
+  "[12] Lan đặt chén trà xuống bàn rồi quay sang nhìn M-3 ngoài cửa.",
+  "⟦4⟧ “Đi thôi,” cậu nói nhỏ, lỗi SAO-001 và scene_index vẫn nằm đó.",
+]
+negative_cases = [
+  "Lan đặt chén trà xuống bàn, nhìn đồng hồ điểm mười hai giờ.",
+  "“Đi thôi,” cậu nói nhỏ rồi khép cánh cửa gỗ lại.",
+]
+
+[[rule]]
+id = "HONG_004"
+title = "Lặp nguyên một đoạn dài"
+error_code = "HONG-004"
+severity = "block"
+kind = "repeat"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "verbatim_long_repeat"
+threshold = 30
+threshold_unit = "per_chapter"
+advice = "Lặp nguyên văn một đoạn dài từ 30 âm tiết trở lên trong cùng chương."
+fix_hint = "Xóa bỏ đoạn lặp thừa hoặc viết lại cho đúng mạch cảnh."
+bad_example = "Cơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong. Cơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong."
+good_example = "Cơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong."
+positive_cases = [
+  "Cơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong.\n\nCơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong.",
+  "Anh bước chậm qua hành lang dài hun hút, ánh đèn vàng vọt hắt lên bức tường bong tróc từng mảng vữa ẩm mốc như nhắc lại buổi tối năm xưa không ai muốn nhớ tới.\n\nNgoài sân gió vẫn thổi.\n\nAnh bước chậm qua hành lang dài hun hút, ánh đèn vàng vọt hắt lên bức tường bong tróc từng mảng vữa ẩm mốc như nhắc lại buổi tối năm xưa không ai muốn nhớ tới.",
+]
+negative_cases = [
+  "Cơn mưa chiều nặng hạt trút xuống mái ngói cũ kỹ khiến cả khoảng sân gạch trước hiên nhà ngập nước nhanh chóng và mùi đất ẩm bốc lên nồng nặc quanh bậc thềm đá rêu phong.",
+  "Anh bước chậm qua hành lang dài hun hút. “Về thôi,” anh nói nhỏ rồi rẽ sang lối cầu thang gỗ.",
+]
+
+[[rule]]
+id = "HONG_005"
+title = "Chương dừng giữa câu"
+error_code = "HONG-005"
+severity = "block"
+kind = "position"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "chapter_incomplete_ending"
+advice = "Chương dừng giữa câu, thiếu dấu câu kết thúc trọn vẹn ở đoạn cuối."
+fix_hint = "Viết trọn câu cuối và kết thúc bằng dấu câu kết (., !, ?, …)."
+bad_example = "Lan đặt chén trà xuống bàn rồi quay sang nhìn"
+good_example = "Lan đặt chén trà xuống bàn rồi quay sang nhìn cậu."
+positive_cases = [
+  "Sáng hôm ấy trời trong. Lan đặt chén trà xuống bàn rồi quay sang nhìn",
+  "Cậu bước ra cổng và khẽ nói: “Chờ anh một chút rồi cùng",
+]
+negative_cases = [
+  "Sáng hôm ấy trời trong. Lan đặt chén trà xuống bàn rồi quay sang nhìn cậu.",
+  "Cậu bước ra cổng và khẽ nói: “Chờ anh một chút nhé!”",
+]
+
+[[rule]]
+id = "HONG_006"
+title = "Chương ngắn bất thường"
+error_code = "HONG-006"
+severity = "observe"
+kind = "position"
+text_parts = ["narration", "dialogue", "thought"]
+check_type = "chapter_below_target_words"
+threshold = 3000
+threshold_unit = "per_chapter"
+advice = "Chương ngắn hơn 70% độ dài đích."
+fix_hint = "Xem lại xem chương có thiếu nhịp hoặc bị tóm tắt quá ngắn không."
+bad_example = "Sáng sớm Lan mở cửa bước ra sân nhìn hàng cau rồi quay vào nhà."
+good_example = "Chương đạt độ dài đủ đầy theo thiết lập sẵn của truyện."
+positive_cases = [
+  "Sáng sớm Lan mở cửa bước ra sân nhìn hàng cau rồi quay vào nhà.",
+  "Cậu ngồi bên hiên uống hết chén trà nguội ngắt rồi đứng dậy đóng cửa.",
+]
+negative_cases = [
+  "Sáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.\n\nSáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.\n\nSáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.\n\nSáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.\n\nSáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.\n\nSáng sớm Lan mở cửa bước ra sân nhìn hàng cau, ngửi mùi đất ẩm sau cơn mưa đêm qua rồi lặng lẽ quét sạch lá rụng dọc lối đi lát gạch cũ.\n\nCô đặt chiếc chổi tre vào góc tường, lấy khăn lau tay rồi bước vào gian bếp đun một ấm nước nóng cho bữa sáng.\n\nMặt trời vừa lên khỏi ngọn tre đầu ngõ, ánh nắng nhạt rọi qua khung cửa sổ gỗ hắt lên mặt bàn chén đĩa đã xếp gọn gàng.\n\nNgoài cổng có tiếng bước chân quen thuộc dừng lại một nhịp trước khi cánh cửa gỗ khẽ kêu cọt kẹt.\n\nLan ngẩng đầu lên nhìn ra ngoài hiên, thấy cậu em trai vừa đi chợ sớm về với chiếc giỏ mây đầy rau xanh trên tay.\n\nHai chị em chia nhau dọn mâm cơm đơn giản đặt giữa nhà, vừa ăn vừa bàn chuyện sửa lại mái ngói trước khi mùa mưa tới.\n\nBuổi trưa nắng gắt hơn, cả xóm im ắng chỉ còn tiếng ve râm ran trên tán phượng cuối con đường đất đỏ.\n\nLan ngồi bên bàn gỗ ghi lại vài dòng sổ sách cho tiệm tạp hóa nhỏ của gia đình, thỉnh thoảng lại liếc nhìn đồng hồ treo tường.\n\nChiều muộn gió từ bờ sông thổi vào mát rượi, lũ trẻ trong ngõ rủ nhau chạy ùa ra bãi đất trống thả diều.\n\nCậu em dắt chiếc xe đạp cũ ra sân kiểm tra lại phanh và xích trước giờ đi làm ca tối ở xưởng cơ khí.\n\nĐèn đường đầu ngõ bật sáng vàng ấm, tiếng rao bán bánh khúc vang lên đều đều dọc con hẻm nhỏ dẫn ra phố lớn.\n\nLan khép cánh cửa chớp, bật ngọn đèn bàn và tiếp tục đọc nốt những trang sổ cũ còn dang dở từ tuần trước.\n\nNgoài sân gió khẽ lay mấy chậu hoa giấy, bóng lá đổ dài lên bức tường vôi đã ngả màu theo năm tháng.\n\nTiếng chuông đồng hồ điểm chín giờ vang lên trầm đục, nhắc cô thu dọn bàn làm việc rồi đi nghỉ sớm.\n\nTrước khi tắt đèn, cô kiểm tra lại chốt cửa chính một lượt cho chắc chắn rồi mới yên tâm bước vào buồng.",
+  "Buổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoang từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.\n\nBuổi chiều tại ga tàu phía nam, dòng người nối đuôi nhau bước qua cửa soát vé dưới mái vòm sắt cao rộng.\n\nMinh kéo chiếc va li sờn góc tiến về phía hàng ghế chờ, rút cuốn sổ tay nhỏ trong túi áo khoác ra kiểm tra lại giờ tàu chạy.\n\nTrên bảng điện tử, các chuyến tàu đường dài lần lượt đổi màu báo hiệu giờ khởi hành sắp tới gần.\n\nMột bác bán nước dạo đẩy chiếc xe inox nhỏ ngang qua, mời khách mấy chai trà xanh mát lạnh.\n\nMinh gật đầu cảm ơn, mua hai chai nước rồi cất một chai vào ngăn bên hông ba lô.\n\nNgoài sân ga, đầu máy diesel rù rì khởi động làm rung nhẹ mặt nền xi măng dưới chân hành khách.\n\nAnh ngước nhìn đồng hồ lớn treo trên cột trụ chính, nhận ra còn gần hai mươi phút nữa mới tới lượt lên toa.\n\nGió chiều mang theo mùi dầu máy và khói than thoang thoảng từ phía đường ray số bốn.\n\nCạnh bên, một gia đình trẻ đang dỗ đứa nhỏ ăn hết hộp xôi gấc trước khi kéo hành lý vào hàng xếp.\n\nTiếng loa thông báo vang lên rõ ràng, nhắc hành khách giữ kỹ tư trang và chuẩn bị vé sẵn sàng.\n\nMinh gấp cuốn sổ tay lại, đứng dậy chỉnh quai ba lô lên vai rồi hòa vào dòng người tiến ra cửa ga.\n\nÁnh nắng cuối ngày chiếu xiên qua lớp kính bụi bặm tạo thành những vệt sáng dài trên sàn gạch.\n\nBước qua bậc lên toa số năm, anh tìm đúng số ghế gần cửa sổ và nhấc chiếc va li lên giá đỡ phía trên.\n\nNgoài khung kính, nhân viên nhà ga thổi còi báo hiệu đóng cửa toa chuẩn bị lăn bánh.\n\nĐoàn tàu từ từ chuyển bánh rời sân ga, bỏ lại dãy phố đông đúc phía sau màn khói mỏng.",
+]

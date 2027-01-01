@@ -1,0 +1,7 @@
+# Da chay thu voi Python 3.12. Chu thich de khong dau vi pip tren Windows co the khong doc duoc chu co dau.
+fastapi==0.162.0
+uvicorn==0.54.0
+httpx==0.28.1
+
+# Chi can khi chay bo kiem thu (mot phan kiem thu giao dien can them Node.js)
+pytest==9.2.0

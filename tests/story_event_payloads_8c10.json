@@ -1,0 +1,97 @@
+{
+ "pin": [
+  {
+   "url": "/api/story_events/16",
+   "method": "PUT",
+   "body": {
+    "pinned": 1
+   }
+  }
+ ],
+ "unpin": [
+  {
+   "url": "/api/story_events/13",
+   "method": "PUT",
+   "body": {
+    "pinned": 0
+   }
+  }
+ ],
+ "important": [
+  {
+   "url": "/api/story_events/16",
+   "method": "PUT",
+   "body": {
+    "importance": 3
+   }
+  },
+  {
+   "url": "/api/story_events/12",
+   "method": "PUT",
+   "body": {
+    "importance": 3
+   }
+  }
+ ],
+ "trash_undo": [
+  {
+   "url": "/api/story_events/11",
+   "method": "DELETE",
+   "body": null
+  },
+  {
+   "url": "/api/story_events/11/undelete",
+   "method": "POST",
+   "body": null
+  }
+ ],
+ "restore": [
+  {
+   "url": "/api/story_events/20/undelete",
+   "method": "POST",
+   "body": null
+  }
+ ],
+ "purge": [
+  {
+   "url": "/api/story_events/20/purge",
+   "method": "POST",
+   "body": null
+  }
+ ],
+ "edit_text": [
+  {
+   "url": "/api/story_events/13",
+   "method": "PUT",
+   "body": {
+    "content": "Hạnh giấu thư dưới gối"
+   }
+  }
+ ],
+ "edit_day": [
+  {
+   "url": "/api/story_events/21",
+   "method": "PUT",
+   "body": {
+    "story_day": -5,
+    "day_certainty": "approximate"
+   }
+  }
+ ],
+ "add": [
+  {
+   "url": "/api/books/1/story_events",
+   "method": "POST",
+   "body": {
+    "content": "Việc mới",
+    "story_day": 7,
+    "day_certainty": "exact",
+    "time_of_day": null,
+    "chapter_id": 84,
+    "character_ids": [],
+    "hidden_witness_ids": [],
+    "importance": 2
+   }
+  }
+ ]
+}

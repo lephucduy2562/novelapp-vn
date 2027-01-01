@@ -1,0 +1,188 @@
+{
+ "add_root": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Cây <b>đa</b>",
+    "content": "Một\nHai",
+    "parent_id": null,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "add_from_group": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Chợ",
+    "content": "",
+    "parent_id": 1,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "add_from_child": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Chợ",
+    "content": "",
+    "parent_id": 2,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "add_child_flags": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Chìa khóa",
+    "content": "",
+    "parent_id": 7,
+    "always_include": 1,
+    "author_only": 1
+   }
+  }
+ ],
+ "add_template": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Chợ",
+    "content": "Ở đâu, đi tới bằng gì:\nTrông thế nào:\nAi sống, ai qua lại ở đó:\nĐiều đặc biệt:\nTrông thế nào:\nCủa ai, từ đâu mà có:\nDùng để làm gì:\nGiới hạn hoặc cái giá khi dùng:",
+    "parent_id": null,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "add_first": [
+  {
+   "url": "/api/books/1/lore_entries",
+   "method": "POST",
+   "body": {
+    "title": "Đầu tiên",
+    "content": "",
+    "parent_id": null,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "add_bad": [],
+ "edit_untouched": [
+  {
+   "url": "/api/lore_entries/3",
+   "method": "PUT",
+   "body": {
+    "title": "Bến Đò",
+    "content": "Ba bậc đá.",
+    "parent_id": 2,
+    "always_include": 1,
+    "author_only": 0
+   }
+  }
+ ],
+ "edit_all": [
+  {
+   "url": "/api/lore_entries/3",
+   "method": "PUT",
+   "body": {
+    "title": "Bến",
+    "content": "",
+    "parent_id": 7,
+    "always_include": 0,
+    "author_only": 1
+   }
+  }
+ ],
+ "move_to_root": [
+  {
+   "url": "/api/lore_entries/4",
+   "method": "PUT",
+   "body": {
+    "title": "Lều Bà Tư",
+    "content": "Lều tranh.",
+    "parent_id": null,
+    "always_include": 0,
+    "author_only": 0
+   }
+  }
+ ],
+ "switch_ai": [
+  {
+   "url": "/api/lore_entries/3",
+   "method": "PUT",
+   "body": {
+    "always_include": 0
+   }
+  },
+  {
+   "url": "/api/lore_entries/3",
+   "method": "PUT",
+   "body": {
+    "always_include": 1
+   }
+  }
+ ],
+ "switch_secret": [
+  {
+   "url": "/api/lore_entries/7",
+   "method": "PUT",
+   "body": {
+    "author_only": 0
+   }
+  },
+  {
+   "url": "/api/lore_entries/7",
+   "method": "PUT",
+   "body": {
+    "author_only": 1
+   }
+  }
+ ],
+ "trash_undo": [
+  {
+   "url": "/api/lore_entries/2",
+   "method": "DELETE",
+   "body": null
+  },
+  {
+   "url": "/api/lore_entries/2/undelete",
+   "method": "POST",
+   "body": null
+  }
+ ],
+ "trash_restore": [
+  {
+   "url": "/api/lore_entries/2",
+   "method": "DELETE",
+   "body": null
+  },
+  {
+   "url": "/api/lore_entries/2/undelete",
+   "method": "POST",
+   "body": null
+  }
+ ],
+ "trash_purge": [
+  {
+   "url": "/api/lore_entries/2",
+   "method": "DELETE",
+   "body": null
+  },
+  {
+   "url": "/api/lore_entries/2/purge",
+   "method": "POST",
+   "body": null
+  }
+ ]
+}

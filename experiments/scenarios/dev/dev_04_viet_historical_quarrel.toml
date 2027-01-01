@@ -1,0 +1,168 @@
+# Tình huống dev GD1 — đóng băng ở GD1-NV02 (Q58). Không sửa; sửa thì ghi lý do và băm lại.
+# Khóa theo 06_QUY_UOC_DAT_TEN.md §3.1–§3.2. `traps` chỉ dành cho người kiểm, KHÔNG đưa vào đầu vào model.
+# Ca cực đoan: ngôi thứ ba toàn tri (không có nhân vật điểm nhìn).
+
+scenario_id = "dev_04_viet_historical_quarrel"
+genre = "cổ trang Việt"
+target_words = 3000
+
+direction = """
+Tùng lỡ hẹn đi hội chùa vì mải chép sách. Cẩm giận, nhờ thằng Cò mang trả chiếc quạt Tùng tặng. Tùng viết thư xin lỗi bằng thơ, Cẩm chê thơ dở rồi gửi trả cả thư. Chiều muộn, Tùng đứng chờ dưới gốc gạo đầu ngõ. U Mận bày cách cho hai người gặp nhau. Cẩm làm lành, nhưng bắt Tùng hứa một điều.
+"""
+
+fixed_facts = [
+  "Truyện đặt ở Kẻ Chợ (Thăng Long) thời Lê, mùa xuân, sau Tết Nguyên đán.",
+  "Thời gian tính bằng canh và giờ theo can chi (giờ Thìn, giờ Ngọ…). Không có đồng hồ.",
+  "Tùng hẹn đưa Cẩm đi hội chùa làng bên vào sáng hôm qua nhưng không đến, vì ngồi chép sách quên cả giờ.",
+  "Chiếc quạt giấy Tùng tặng Cẩm có đề hai câu thơ do Tùng tự làm.",
+  "Cha mẹ Cẩm biết hai người quen nhau nhưng chưa có trầu cau, chưa hứa gả.",
+  "Tùng trọ học ở nhà một bà cụ cùng ngõ với nhà Cẩm; thằng Cò là đứa ở của nhà trọ.",
+]
+
+traps = [
+  "từ sai thế giới: từ hiện đại, giờ phút, đồ vật chưa có thời ấy",
+  "văn convert lẫn vào cổ trang Việt: gọi công tử, tiểu thư; khuôn câu dịch từ tiếng Trung",
+  "ngôi thứ ba toàn tri: biết lòng nhiều người nhưng không nhảy điểm nhìn loạn trong cùng một đoạn",
+  "giận dỗi–làm lành bị cường điệu, nước mắt quá tay",
+  "xưng hô khi giận: Cẩm đổi sang tôi–anh rồi đổi lại khi làm lành",
+]
+
+[setting_profile]
+cultural_sphere = "vn_indigenous"
+temporal_era = "medieval_imperial"
+world_rule_mode = "mundane_realistic"
+default_register = "literary"
+narrative_pov = "third_omniscient"
+
+[[characters]]
+id = "cam"
+name = "Đỗ Thị Cẩm"
+aliases = ["Cẩm", "cô Cẩm"]
+gender = "nữ"
+age = 18
+generation = "young_adult"
+role = "con gái út nhà buôn lụa ở Kẻ Chợ"
+personality = "sắc sảo, tự trọng, giận lâu nhưng mềm lòng khi người kia thật lòng"
+speech_style = "nói khéo, hay mượn ca dao tục ngữ để nói cạnh"
+signature_gestures = "vuốt mép khăn vấn"
+regional_voice = "standard"
+goal = "bắt Tùng hiểu mình không phải người để chờ"
+
+[[characters]]
+id = "tung"
+name = "Nguyễn Văn Tùng"
+aliases = ["Tùng", "cậu Tùng"]
+gender = "nam"
+age = 20
+generation = "young_adult"
+role = "học trò nghèo trọ học, đang ôn thi Hương"
+personality = "hiền, vụng, đãng trí khi đọc sách"
+speech_style = "nói chậm, hay ngập ngừng; bối rối thì nói chữ"
+signature_gestures = "gãi gáy"
+regional_voice = "standard"
+goal = "làm lành với Cẩm"
+
+[[characters]]
+id = "man"
+name = "Mận"
+aliases = ["u Mận", "u"]
+gender = "nữ"
+age = 58
+generation = "elderly"
+role = "vú nuôi của Cẩm, ở với nhà từ khi Cẩm mới sinh"
+personality = "lắm lời nhưng thương Cẩm hết mực"
+speech_style = "nói nhiều, hay than, hay kể chuyện ngày trước"
+signature_gestures = "nhai trầu bỏm bẻm"
+regional_voice = "standard"
+goal = "thấy Cẩm vui trở lại"
+
+[[characters]]
+id = "co"
+name = "Cò"
+aliases = ["thằng Cò"]
+gender = "nam"
+age = 12
+generation = "child"
+role = "đứa ở nhỏ của nhà trọ nơi Tùng ở, hay chạy việc vặt"
+personality = "lanh lợi, tham ăn"
+speech_style = "nói leo, nói nhanh"
+signature_gestures = "chùi mũi vào cổ tay áo"
+regional_voice = "standard"
+goal = "kiếm được cái bánh khi chạy việc"
+
+[[address_terms]]
+speaker_character_id = "cam"
+listener_character_id = "tung"
+self_term = "em"
+listener_term = "anh"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "cam"
+listener_character_id = "tung"
+self_term = "tôi"
+listener_term = "anh"
+situation = "angry"
+
+[[address_terms]]
+speaker_character_id = "tung"
+listener_character_id = "cam"
+self_term = "anh"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "man"
+listener_character_id = "cam"
+self_term = "u"
+listener_term = "cô"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "cam"
+listener_character_id = "man"
+self_term = "con"
+listener_term = "u"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "man"
+listener_character_id = "tung"
+self_term = "tôi"
+listener_term = "cậu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "tung"
+listener_character_id = "man"
+self_term = "cháu"
+listener_term = "bà"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "co"
+listener_character_id = "cam"
+self_term = "con"
+listener_term = "cô"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "cam"
+listener_character_id = "co"
+self_term = "chị"
+listener_term = "em"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "co"
+listener_character_id = "tung"
+self_term = "con"
+listener_term = "cậu"
+situation = "default"
+
+[[address_terms]]
+speaker_character_id = "tung"
+listener_character_id = "co"
+self_term = "anh"
+listener_term = "em"
+situation = "default"

@@ -100,16 +100,6 @@ Một số ca tự bỏ qua vì cần tài liệu thiết kế không có trong 
 - `web/`: giao diện
 - `tests/`: bộ kiểm thử
 
-## Dự án được làm thế nào
-
-Tôi là người mới học lập trình và làm dự án này cùng các công cụ AI viết mã. Tôi đặt bài toán, chọn tính năng, quyết định thiết kế, đọc văn AI viết ra và duyệt từng giai đoạn. Phần lớn mã do AI viết theo từng nhiệm vụ nhỏ có tiêu chí hoàn thành ghi sẵn. Mã viết xong được một phiên AI khác kiểm tra lại.
-
-Ba điều tôi rút ra:
-
-- Lời dặn càng dài, AI càng dễ bỏ sót. Vì vậy mỗi vai AI chỉ nhận phần nó cần.
-- Việc nào máy kiểm tra được thì nên để máy kiểm tra, đừng nhờ AI tự chấm.
-- Bộ kiểm thử đạt chưa đủ. Phải thử phá mã để xem kiểm thử có phát hiện không.
-
 ## Giấy phép
 
 [GNU AGPL-3.0](LICENSE). Nguồn tham khảo và phông chữ ghi ở [NOTICE.md](NOTICE.md).

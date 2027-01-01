@@ -4,6 +4,8 @@
 
 App dùng được đủ các bước từ lập truyện tới xuất bản thảo, và vẫn đang được thử thêm để cải thiện văn phong.
 
+**[Mở bản xem thử trên web](https://lephucduy2562.github.io/novelapp-vn/)**: xem app với truyện mẫu, không cần cài. Bản này không lưu và không gọi AI, xem trên máy tính là đẹp nhất.
+
 ![Màn Tủ sách, mỗi cuốn truyện là một hòn núi](docs/images/shelf.jpg)
 
 ## App giải quyết chuyện gì

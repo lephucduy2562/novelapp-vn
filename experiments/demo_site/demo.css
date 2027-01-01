@@ -1,0 +1,40 @@
+/* Chỉ có ở bản xem thử trên web: dải báo và các mục không cho xem. */
+
+.demo-bar {
+  position: fixed;
+  right: var(--sp-5);
+  bottom: var(--sp-4);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  font-size: var(--t-sm);
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pop);
+}
+
+.demo-bar a {
+  color: var(--accent-text);
+}
+
+/* Lần gọi AI, Cài đặt, Công cụ (sao lưu), Đăng xuất chỉ có nghĩa khi chạy app trên máy */
+#app-nav [data-nav-key="ai_calls"],
+#app-nav [data-nav-key="tools"],
+#app-nav [data-nav-key^="settings_"],
+#app-nav #btn-logout,
+#app-root button[hidden],
+#ui-menu button[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .demo-bar {
+    left: var(--sp-3);
+    right: var(--sp-3);
+    justify-content: space-between;
+  }
+}

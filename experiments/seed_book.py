@@ -56,10 +56,12 @@ from app.world import (
     close_character_goal,
     close_plot_unit,
     create_address_term,
+    create_calendar_mark,
     create_character,
     create_character_goal,
     create_character_pair,
     create_event_link,
+    create_fixed_fact,
     create_foreshadow,
     create_foreshadow_event,
     create_lore_entry,
@@ -94,6 +96,8 @@ _ALLOWED_TOP_KEYS: frozenset[str] = frozenset(
         "calendar_note",
         "book",
         "setting_profile",
+        "fixed_fact",
+        "calendar_mark",
         "character",
         "lore_entry",
         "plot_unit",
@@ -126,6 +130,8 @@ _ALLOWED_SETTING_PROFILE_KEYS: frozenset[str] = frozenset(
         "custom_year_template",
     }
 )
+_ALLOWED_FIXED_FACT_KEYS: frozenset[str] = frozenset({"content", "author_only"})
+_ALLOWED_CALENDAR_MARK_KEYS: frozenset[str] = frozenset({"story_day", "label"})
 _ALLOWED_CHARACTER_KEYS: frozenset[str] = frozenset(
     {
         "name",
@@ -137,6 +143,7 @@ _ALLOWED_CHARACTER_KEYS: frozenset[str] = frozenset(
         "core_json",
         "dialogue_color_slot",
         "now_text",
+        "notes",
     }
 )
 _ALLOWED_LORE_ENTRY_KEYS: frozenset[str] = frozenset(
@@ -156,8 +163,10 @@ _ALLOWED_PLOT_UNIT_KEYS: frozenset[str] = frozenset(
         "status",
         "summary",
         "consolidated",
+        "cast",
     }
 )
+_ALLOWED_CAST_KEYS: frozenset[str] = frozenset({"focus", "may_appear", "absent"})
 _ALLOWED_PLOT_THREAD_KEYS: frozenset[str] = frozenset(
     {
         "key",
@@ -202,6 +211,9 @@ _ALLOWED_FORESHADOW_KEYS: frozenset[str] = frozenset(
         "due_by_chapter_number",
         "story_fact_key",
         "key_terms",
+        "remind_every",
+        "nurture_min_plants",
+        "nurture_min_chapters",
     }
 )
 _ALLOWED_FORESHADOW_EVENT_KEYS: frozenset[str] = frozenset(
@@ -240,7 +252,16 @@ _ALLOWED_EVENT_LINK_KEYS: frozenset[str] = frozenset(
     {"story_event_key", "target_table", "target_key", "action"}
 )
 _ALLOWED_CHAPTER_KEYS: frozenset[str] = frozenset(
-    {"number", "title", "plot_unit_title", "chapter_summary", "one_line", "hanging", "scene"}
+    {
+        "number",
+        "title",
+        "plot_unit_title",
+        "chapter_summary",
+        "one_line",
+        "hanging",
+        "scene",
+        "speaker",
+    }
 )
 _ALLOWED_SCENE_KEYS: frozenset[str] = frozenset(
     {
@@ -253,8 +274,10 @@ _ALLOWED_SCENE_KEYS: frozenset[str] = frozenset(
         "present",
         "summary",
         "story_event",
+        "hard_fact",
     }
 )
+_ALLOWED_HARD_FACT_KEYS: frozenset[str] = frozenset({"kind", "content", "quote"})
 _ALLOWED_PRESENT_KEYS: frozenset[str] = frozenset({"character", "mode"})
 _ALLOWED_STORY_EVENT_KEYS: frozenset[str] = frozenset(
     {
@@ -595,6 +618,10 @@ def _validate_character_list(
             if not isinstance(now_val, str) or len(_to_nfc(now_val).strip()) > 800:
                 errors.append(f"{prefix}.now_text: phải là chuỗi tối đa 800 ký tự.")
 
+        if "notes" in raw_ch and raw_ch["notes"] is not None:
+            if not isinstance(raw_ch["notes"], str):
+                errors.append(f"{prefix}.notes: phải là chuỗi.")
+
     return char_temp_by_cf
 
 
@@ -693,6 +720,65 @@ def _validate_setting_profile(
                 )
 
 
+def _validate_fixed_facts_and_marks(data: dict[str, Any], errors: list[str]) -> None:
+    for section, allowed in (
+        ("fixed_fact", _ALLOWED_FIXED_FACT_KEYS),
+        ("calendar_mark", _ALLOWED_CALENDAR_MARK_KEYS),
+    ):
+        rows = data.get(section)
+        if rows is None:
+            continue
+        if not isinstance(rows, list):
+            errors.append(f"{section}: phải là danh sách.")
+            continue
+        seen_days: set[int] = set()
+        for idx, item in enumerate(rows):
+            prefix = f"{section}[{idx}]"
+            if not isinstance(item, dict):
+                errors.append(f"{prefix}: phải là đối tượng JSON.")
+                continue
+            _check_unknown_keys(item, allowed, prefix, errors)
+            text_key = "content" if section == "fixed_fact" else "label"
+            text = item.get(text_key)
+            if not isinstance(text, str) or not _to_nfc(text).strip():
+                errors.append(f"{prefix}.{text_key}: bắt buộc là chuỗi không rỗng.")
+            if section == "fixed_fact":
+                if item.get("author_only") is not None:
+                    _check_flag_01(item["author_only"], f"{prefix}.author_only", errors)
+                continue
+            day = item.get("story_day")
+            if not _is_int(day):
+                errors.append(f"{prefix}.story_day: bắt buộc là số nguyên.")
+            elif day in seen_days:
+                errors.append(f"{prefix}.story_day: trùng ngày {day}.")
+            else:
+                seen_days.add(day)
+
+
+def _build_speakers_and_hard_facts(
+    chap: dict[str, Any],
+    char_ref_by_cf: dict[str, str],
+) -> dict[str, Any]:
+    """Đổi `speaker` (tên người nói theo thứ tự câu thoại, null = chưa rõ) và `hard_fact` sang khuôn biên niên."""
+    return {
+        "speakers": [
+            {"dialogue_index": d_idx, "character": char_ref_by_cf.get(_norm_name_cf(name), name)}
+            for d_idx, name in enumerate(chap.get("speaker") or [], start=1)
+            if name is not None
+        ],
+        "hard_facts": [
+            {
+                "scene_index": s_idx,
+                "kind": fact.get("kind"),
+                "text": fact.get("content"),
+                "quote": fact.get("quote"),
+            }
+            for s_idx, sc in enumerate(chap["scene"], start=1)
+            for fact in sc.get("hard_fact") or []
+        ],
+    }
+
+
 def _build_temp_summary_for_validation(
     chap: dict[str, Any],
     char_temp_by_cf: dict[str, str],
@@ -710,6 +796,11 @@ def _build_temp_summary_for_validation(
     sum_scenes: list[dict[str, Any]] = []
     sum_events: list[dict[str, Any]] = []
     scene_texts: list[str] = []
+    speakers = chap.get("speaker") or []
+    if not isinstance(speakers, list) or any(
+        name is not None and not isinstance(name, str) for name in speakers
+    ):
+        return None
 
     for s_idx, sc in enumerate(scenes, start=1):
         if not isinstance(sc, dict):
@@ -717,6 +808,9 @@ def _build_temp_summary_for_validation(
         for req_s in ("text", "location", "time_of_day", "summary"):
             if not isinstance(sc.get(req_s), str):
                 return None
+        hard_facts = sc.get("hard_fact") or []
+        if not isinstance(hard_facts, list) or any(not isinstance(x, dict) for x in hard_facts):
+            return None
         present = sc.get("present")
         events = sc.get("story_event")
         if not isinstance(present, list) or not isinstance(events, list):
@@ -787,7 +881,7 @@ def _build_temp_summary_for_validation(
             "location": scenes[-1]["location"],
             "hanging": chap["hanging"],
         },
-        "speakers": [],
+        **_build_speakers_and_hard_facts(chap, char_temp_by_cf),
     }
     return summary_dict, "\n\n***\n\n".join(scene_texts)
 
@@ -840,6 +934,13 @@ def _validate_chapters(
             if req_str not in raw_chap or not isinstance(raw_chap[req_str], str):
                 errors.append(f"{c_prefix}.{req_str}: bắt buộc là chuỗi.")
 
+        raw_speakers = raw_chap.get("speaker")
+        if raw_speakers is not None and (
+            not isinstance(raw_speakers, list)
+            or any(name is not None and not isinstance(name, str) for name in raw_speakers)
+        ):
+            errors.append(f"{c_prefix}.speaker: phải là danh sách tên nhân vật hoặc null.")
+
         raw_scenes = raw_chap.get("scene")
         if not isinstance(raw_scenes, list) or len(raw_scenes) < 1:
             errors.append(f"{c_prefix}.scene: phải là danh sách có ít nhất 1 cảnh.")
@@ -888,6 +989,17 @@ def _validate_chapters(
 
             if "summary" not in raw_sc or not isinstance(raw_sc["summary"], str):
                 errors.append(f"{s_prefix}.summary: bắt buộc là chuỗi.")
+
+            raw_hard_facts = raw_sc.get("hard_fact")
+            if raw_hard_facts is not None and not isinstance(raw_hard_facts, list):
+                errors.append(f"{s_prefix}.hard_fact: phải là danh sách.")
+            else:
+                for h_idx, raw_hf in enumerate(raw_hard_facts or []):
+                    h_prefix = f"{s_prefix}.hard_fact[{h_idx}]"
+                    if not isinstance(raw_hf, dict):
+                        errors.append(f"{h_prefix}: phải là đối tượng JSON.")
+                        continue
+                    _check_unknown_keys(raw_hf, _ALLOWED_HARD_FACT_KEYS, h_prefix, errors)
 
             present_cfs: set[str] = set()
             raw_present = raw_sc.get("present")
@@ -1538,6 +1650,21 @@ def _validate_gd7_sections(
                     )
                 if "consolidated" in item and item["consolidated"] is not None:
                     _check_flag_01(item["consolidated"], f"{prefix}.consolidated", errors)
+                if "cast" in item and item["cast"] is not None:
+                    cast = item["cast"]
+                    if lvl != "act" or not isinstance(cast, dict) or set(cast) != _ALLOWED_CAST_KEYS:
+                        errors.append(
+                            f"{prefix}.cast: chỉ đặt ở hồi, đủ ba khóa focus, may_appear, absent."
+                        )
+                    else:
+                        for role_key, names in cast.items():
+                            if not isinstance(names, list) or any(
+                                not isinstance(name, str) or _norm_name_cf(name) not in char_temp_by_cf
+                                for name in names
+                            ):
+                                errors.append(
+                                    f"{prefix}.cast.{role_key}: phải là danh sách tên nhân vật đã khai."
+                                )
 
     # plot_thread
     if "plot_thread" in data and data["plot_thread"] is not None:
@@ -1652,6 +1779,9 @@ def _validate_gd7_sections(
                     "resolved_chapter_number",
                     "earliest_chapter_number",
                     "due_by_chapter_number",
+                    "remind_every",
+                    "nurture_min_plants",
+                    "nurture_min_chapters",
                 ):
                     if ch_k in item:
                         _check_optional_positive_int(item.get(ch_k), f"{prefix}.{ch_k}", errors)
@@ -1866,6 +1996,7 @@ def _validate_seed(data: Any) -> tuple[list[str], list[str]]:
     schema = load_character_card_schema()
     char_temp_by_cf = _validate_character_list(data.get("character"), schema, errors)
     _validate_setting_profile(data.get("setting_profile"), char_temp_by_cf, errors)
+    _validate_fixed_facts_and_marks(data, errors)
 
     raw_sp = data.get("setting_profile")
     pov_char_cf = (
@@ -1951,6 +2082,7 @@ def _seed_book_with_stats(
                 "tier",
                 "core_json",
                 "dialogue_color_slot",
+                "notes",
             ):
                 if field_key in raw_ch and raw_ch[field_key] is not None:
                     char_payload[field_key] = raw_ch[field_key]
@@ -1994,6 +2126,13 @@ def _seed_book_with_stats(
         if raw_sp.get("custom_year_template") is not None:
             sp_payload["custom_year_template"] = raw_sp["custom_year_template"]
         update_setting_profile(connection, book_id, sp_payload)
+
+        for raw_fact in data.get("fixed_fact") or []:
+            create_fixed_fact(
+                connection, book_id, raw_fact["content"], int(raw_fact.get("author_only") or 0)
+            )
+        for raw_mark in data.get("calendar_mark") or []:
+            create_calendar_mark(connection, book_id, raw_mark)
 
         # Bước 4b: sổ thiết lập (lore_entry)
         raw_lores = list(data.get("lore_entry") or [])
@@ -2048,6 +2187,11 @@ def _seed_book_with_stats(
                 for field_key in ("purpose", "start_state", "end_state", "turn", "planned_chapters", "stage_notes"):
                     if field_key in raw_pu and raw_pu[field_key] is not None:
                         pu_payload[field_key] = raw_pu[field_key]
+                if raw_pu.get("cast") is not None:
+                    pu_payload["cast_json"] = {
+                        role_key: [_resolve_cid(name) for name in names]
+                        for role_key, names in raw_pu["cast"].items()
+                    }
                 created_pu = create_plot_unit(connection, book_id, pu_payload)
                 unit_id_by_cf[title_cf] = int(created_pu["id"])
                 if level_name == "arc":
@@ -2104,6 +2248,7 @@ def _seed_book_with_stats(
                 close_plot_unit(connection, arc_id)
 
         known_char_refs = [f"C-{cid}" for cid in char_ids_in_order]
+        char_ref_by_cf = {cf: f"C-{cid}" for cf, cid in char_id_by_cf.items()}
         total_scenes = 0
         total_events = 0
         chapter_id_by_num: dict[int, int] = {}
@@ -2182,7 +2327,7 @@ def _seed_book_with_stats(
                     "location": scenes[-1]["location"],
                     "hanging": raw_chap["hanging"],
                 },
-                "speakers": [],
+                **_build_speakers_and_hard_facts(raw_chap, char_ref_by_cf),
             }
 
             if raw_chap.get("plot_unit_title") is not None:
@@ -2271,6 +2416,7 @@ def _seed_book_with_stats(
             db_events = connection.execute(
                 "SELECT id, scene_index, quote FROM story_event "
                 "WHERE chapter_id = ? AND chapter_version_id = ? AND deleted = 0 "
+                "AND hard_fact_kind IS NULL "
                 "ORDER BY scene_index ASC, id ASC",
                 (chapter_id, chapter_version_id),
             ).fetchall()
@@ -2312,6 +2458,15 @@ def _seed_book_with_stats(
 
             total_scenes += len(scenes)
             total_events += len(file_events_flat)
+
+        # Khi mọi hồi trong file đã đóng, tạo chương làm app tự mở một hồi trống: bỏ hồi đó
+        if raw_units:
+            connection.execute(
+                "DELETE FROM plot_unit WHERE book_id = ? AND level = 'act' AND title = '' "
+                "AND id NOT IN (SELECT plot_unit_id FROM chapter WHERE plot_unit_id IS NOT NULL)",
+                (book_id,),
+            )
+            connection.commit()
 
         # Gộp hồi cho các hồi đã đóng và đánh dấu consolidated
         for act_cf, act_id in consolidated_acts:
@@ -2495,6 +2650,9 @@ def _seed_book_with_stats(
                 "earliest_chapter_number",
                 "due_by_chapter_number",
                 "long_running",
+                "remind_every",
+                "nurture_min_plants",
+                "nurture_min_chapters",
             ):
                 if copy_key in item and item[copy_key] is not None:
                     fs_payload[copy_key] = item[copy_key]
@@ -2613,6 +2771,10 @@ def _seed_book_with_stats(
             if item.get("action") is not None:
                 link_payload["action"] = item["action"]
             create_event_link(connection, se_id, link_payload)
+
+        # Tính lại độ quan trọng sau khi đã có đủ liên kết sự kiện
+        for chapter_id in chapter_id_by_num.values():
+            derive_after_save(connection, chapter_id)
 
         refresh_story_event_status(connection, book_id)
         connection.commit()

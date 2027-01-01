@@ -34,18 +34,22 @@ Nguyên tắc chính: **mã giữ sự thật, AI phán đoán và viết.** Vi�
 
 - **Sổ truyện:** nhân vật, quan hệ, sự kiện, tuyến truyện, chi tiết cài cắm và bảng ai biết gì đều nằm trong SQLite. App tìm lại chuyện cũ bằng truy vấn có cấu trúc kết hợp tìm toàn văn (FTS5).
 - **Bộ luật máy:** 85 luật tìm câu khuôn sáo, chỗ lặp, câu dịch cứng và từ không hợp bối cảnh. Tác giả tắt được từng luật.
-- **Chốt an toàn khi sửa văn:** bản sửa bị loại nếu ngắn quá mức hoặc làm mất đoạn, mất lời thoại. Khi đó chương giữ bản nháp.
+- **Chốt an toàn khi sửa văn:** bản sửa bị loại nếu ngắn quá mức hoặc mất quá nhiều đoạn, quá nhiều lời thoại. Khi đó chương giữ bản nháp.
 - **Tác giả quyết định:** AI không viết chương khi dàn ý chưa được duyệt. Chương nào cũng sửa tay được.
+
+Ví dụ bảng ai biết gì: mỗi bí mật có danh sách người đã biết và chương mà người đọc được biết.
+
+![Màn Ai biết gì, mỗi dòng là một bí mật của truyện](docs/images/story_facts.jpg)
 
 ## Vài màn của app
 
 | Nhân vật: tâm trạng, mục tiêu sau từng chương | Biên niên: sự kiện theo ngày trong truyện |
 | --- | --- |
 | ![Màn Nhân vật](docs/images/characters.jpg) | ![Màn Biên niên](docs/images/story_events.jpg) |
-| **Trang đọc, nền tối** | **Bộ luật máy** |
+| **Trang đọc: mỗi người nói một màu** | **Bộ luật máy** |
 | ![Trang đọc chương truyện](docs/images/reader.jpg) | ![Màn Bộ luật máy](docs/images/style_rules.jpg) |
 
-Nội dung trong ảnh là hai truyện mẫu đi kèm app.
+Nội dung trong ảnh là truyện mẫu đi kèm app, "Tiếng chuông khản": năm chương do AI viết bằng chính app này, từ cốt truyện và nhân vật dựng sẵn, sau đó sửa vài chỗ bằng tay.
 
 ## Công nghệ
 
@@ -71,7 +75,7 @@ python -m venv .venv
 
 App chạy ở <http://127.0.0.1:8899>. Lần đầu mở, bạn đặt mật khẩu rồi làm theo trang Bắt đầu. Không có khóa API thì vẫn tạo sách và viết tay được, chỉ chưa dùng được phần AI.
 
-Muốn có sẵn một truyện mẫu để xem, chạy thêm lệnh này:
+Muốn có sẵn truyện mẫu "Tiếng chuông khản" để xem, chạy thêm lệnh này:
 
 ```powershell
 .venv\Scripts\python.exe -m experiments.seed_book experiments/seed/sample_story.json

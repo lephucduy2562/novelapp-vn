@@ -337,8 +337,8 @@ def _mutate_short_chapter_summary(d: dict[str, Any]) -> None:
     assert len(d["chapter"][0]["chapter_summary"]) < 400
 
 
-def _mutate_character_notes_unknown_key(d: dict[str, Any]) -> None:
-    d["character"][0]["notes"] = "Ghi chú không được phép."
+def _mutate_character_unknown_key(d: dict[str, Any]) -> None:
+    d["character"][0]["secret_note"] = "Ghi chú không được phép."
 
 
 def _mutate_pov_not_in_present(d: dict[str, Any]) -> None:
@@ -367,7 +367,7 @@ def _mutate_wrong_format_version(d: dict[str, Any]) -> None:
         (_mutate_extra_disallowed_core_key, "character[2].core_json.identity"),
         (_mutate_scene_only_one_event, "chapter[0]"),
         (_mutate_short_chapter_summary, "chapter[0]"),
-        (_mutate_character_notes_unknown_key, "character[0].notes"),
+        (_mutate_character_unknown_key, "character[0].secret_note"),
         (_mutate_pov_not_in_present, "chapter[0].scene[0].pov_character"),
         (_mutate_wrong_format_version, "format_version"),
     ],
@@ -416,7 +416,7 @@ def test_seed_cli_success_and_error(tmp_path: Path) -> None:
     assert _count_rows(db_path, "book") == 1
 
     bad_data = _load_mini_story()
-    bad_data["character"][0]["notes"] = "Bị cấm"
+    bad_data["character"][0]["secret_note"] = "Bị cấm"
     bad_file = _write_json(tmp_path / "bad_cli.json", bad_data)
     err_res = subprocess.run(
         [
@@ -433,7 +433,7 @@ def test_seed_cli_success_and_error(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert err_res.returncode == 1
-    assert "character[0].notes" in (err_res.stderr + err_res.stdout)
+    assert "character[0].secret_note" in (err_res.stderr + err_res.stdout)
     assert _count_rows(db_path, "book") == 1
 
     malformed = tmp_path / "broken.json"
@@ -489,43 +489,84 @@ def test_seed_midway_failure_purges_partial_book(
 _SAMPLE_STORY_PATH = _REPO_ROOT / "experiments" / "seed" / "sample_story.json"
 
 
-def test_seed_sample_story_6_12b(tmp_path: Path) -> None:
-    """Truyện mẫu 6.12b: đúng số lượng theo kế hoạch, hồ sơ 5 mảng / hộp ba ý, nạp được, không cảnh báo thẻ."""
+def test_seed_sample_story_full_ledger(tmp_path: Path) -> None:
+    """Truyện mẫu đi kèm app (Q290): đúng số lượng, hồ sơ đúng khuôn, mọi sổ nạp đủ, không cảnh báo thẻ."""
     data = json.loads(_SAMPLE_STORY_PATH.read_text(encoding="utf-8"))
     tiers = [c["tier"] for c in data["character"]]
-    assert (tiers.count("main"), tiers.count("support"), tiers.count("extra")) == (4, 6, 10)
-    assert len(data["chapter"]) == 15
+    assert (tiers.count("main"), tiers.count("support"), tiers.count("extra")) == (2, 5, 2)
+    assert [ch["number"] for ch in data["chapter"]] == [1, 2, 3, 4, 5]
+    assert [ch["title"] for ch in data["chapter"]] == [
+        "Xà gỗ trống",
+        "Người bán chiếu",
+        "Vệt bánh xe",
+        "Tờ giấy dập",
+        "Ba hồi chuông",
+    ]
     scenes = [s for ch in data["chapter"] for s in ch["scene"]]
     for chap in data["chapter"]:
         assert 2 <= len(chap["scene"]) <= 4, chap["number"]
     five_keys = {"identity", "knowledge_voice", "inner_nature", "appearance", "backstory"}
     for c in data["character"]:
-        assert "choice_rule" not in c
-        if c["tier"] in ("main", "support"):
-            assert set(c["core_json"].keys()) == five_keys, c["name"]
-        elif c["tier"] == "extra":
-            assert set(c["core_json"].keys()) == {"snapshot"}, c["name"]
-    assert sum(s["is_flashback"] for s in scenes) >= 2
+        if c["tier"] == "extra":
+            assert set(c["core_json"]) == {"snapshot"}, c["name"]
+        elif c["name"] == "Người làng bên":
+            # Người chỉ được nhắc tới, AI ghi khi viết: chưa có hồ sơ, chỉ có ghi chú
+            assert c["core_json"] == {} and c["notes"]
+        else:
+            assert set(c["core_json"]) == five_keys, c["name"]
     events = [e for s in scenes for e in s["story_event"]]
+    hard_facts = [f for s in scenes for f in s.get("hard_fact", [])]
     assert {e["kind"] for e in events} == {"action", "talk", "decision", "reveal", "change", "detail"}
-    assert sum(1 for e in events if e["kind"] == "detail") >= 12
-    assert {e["importance"] for e in events if "importance" in e} == {1, 2, 3}
-    assert sum(1 for e in events if e.get("pinned") == 1) >= 4
 
     db_path = tmp_path / "sample.db"
     book_id, stats = seed_module._seed_book_with_stats(_SAMPLE_STORY_PATH, db_path)
     assert stats["card_warnings"] == []
+    table_by_section = {
+        "character": "character",
+        "fixed_fact": "fixed_fact",
+        "calendar_mark": "calendar_mark",
+        "lore_entry": "lore_entry",
+        "plot_unit": "plot_unit",
+        "plot_thread": "plot_thread",
+        "story_fact": "story_fact",
+        "foreshadow": "foreshadow",
+        "foreshadow_event": "foreshadow_event",
+        "character_knowledge": "character_knowledge",
+        "event_link": "event_link",
+        "chapter": "chapter",
+        "state_row": "state_row",
+        "relation": "relation",
+        "character_pair": "character_pair",
+        "character_goal": "character_goal",
+        "address_term": "address_term",
+    }
+    for section, table in table_by_section.items():
+        assert data[section], section
+        assert _count_rows(db_path, table) == len(data[section]), section
+    assert _count_rows(db_path, "scene") == len(scenes)
+    assert _count_rows(db_path, "story_event") == (
+        len(events) + len(hard_facts) + len(data["story_event"])
+    )
+    assert _count_rows(db_path, "dialogue_speaker") == sum(
+        name is not None for ch in data["chapter"] for name in ch["speaker"]
+    )
+
     conn = open_database(db_path)
     try:
-        assert len(list_characters(conn, book_id)) == 20
-        n_chapters = conn.execute(
-            "SELECT COUNT(*) FROM chapter WHERE book_id = ? AND deleted = 0", (book_id,)
-        ).fetchone()[0]
-        assert n_chapters == 15
-        n_events = conn.execute(
-            "SELECT COUNT(*) FROM story_event WHERE book_id = ? AND deleted = 0", (book_id,)
-        ).fetchone()[0]
-        assert n_events == len(events)
+        # Kết truyện: Cẩm biết đủ bốn sự thật đầu, mọi tuyến truyện đã khép
+        known = {
+            row["label"]
+            for row in conn.execute(
+                "SELECT sf.label FROM character_knowledge ck "
+                "JOIN story_fact sf ON sf.id = ck.story_fact_id "
+                "JOIN character c ON c.id = ck.character_id "
+                "WHERE sf.book_id = ? AND c.name = 'Cẩm' AND ck.status = 'knows'",
+                (book_id,),
+            )
+        }
+        assert {f["label"] for f in data["story_fact"][:4]} <= known
+        assert {
+            row["status"] for row in conn.execute("SELECT status FROM plot_thread WHERE book_id = ?", (book_id,))
+        } == {"done"}
     finally:
         conn.close()
-
